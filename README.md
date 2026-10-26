@@ -1,0 +1,143 @@
+# MIS 552 Platform Project (Group 1)
+
+**Working idea: FixFair**, a Tucson home repair marketplace. *Working name, not locked yet.*
+
+| | |
+|---|---|
+| Team | Dami Ojo, Sruti Bandlamuri, Reid Pomerich, Sharaan Thayanithi (D2L Group 1) |
+| Course | MIS 552 AI for Digital Platforms, Fall 2026, Prof. Hong Zhang |
+| Status | Skeleton, Oct 25 2026. No app code yet. |
+| Topic status | **Not locked.** On Oct 20 the team was asked to pick FixFair (A) or TrialBridge (B). Sharaan voted A, Dami leans A. Sruti and Reid have not voted yet. If the team picks B, this README gets rewritten; the repo name is neutral on purpose. |
+| Proposal | One page, required, ungraded. D2L group dropbox "Platform Project Proposal" closes **Sun Nov 8, 11:59 PM**. The brief says Nov 1. **Team target: post by Sun Nov 1.** |
+| Final | Report PDF, code and slides due **Sun Dec 13, 11:59 PM**. Presentations Mon Dec 7 or Wed Dec 9. |
+
+## 1. The problem
+
+People who own or rent a home often can't tell which trade they need. They don't know what a fair price is, and they describe the problem badly, so pros waste trips on vague requests. Pros pay for leads that go nowhere. Landlords need lots of small jobs done quickly, and they need licensed pros when the law calls for one. In Arizona, a job of $1,000 or more (labor plus materials), or any job that needs a permit, requires a Registrar of Contractors license (A.R.S. 32-1121).
+
+**One-line pitch:** snap a photo of what is broken. FixFair turns it into a job card, checks it for safety, shows a fair price range from similar past Tucson jobs and matches a local pro. Then two agents settle the quote, and a person approves before any (mock) money moves.
+
+## 2. Users (stakeholders)
+
+| Stakeholder | Goal | Pain point | Served by |
+|---|---|---|---|
+| Homeowners and renters | Get it fixed fast at a fair price | Can't describe the problem; can't judge quotes | Snap & Scope, Fair Price, Booking Agent |
+| Service pros | Good-fit jobs, less unpaid scoping | Vague requests, wasted leads | Job cards, Negotiation |
+| Landlords and property managers | Many jobs, compliant pros | Volume and license risk | Booking Agent, license check |
+| Platform trust and safety team | A safe, honest marketplace | Unsafe DIY advice, fake reviews, unlicensed work | Safety judge, review queue |
+| AZ Registrar of Contractors (indirect) | License law followed | Unlicensed work over the limit | Compliance gate |
+
+*The stakeholder analysis is the team's own work under the course AI policy. This table is a starting draft for the team to argue with.*
+
+## 3. Five AI features, one per chapter (draft)
+
+| Ch. | Feature | What it does | Serves |
+|---|---|---|---|
+| 2 | Snap & Scope | Vision model turns a photo plus one sentence into a structured job card (trade, issue, severity, hours, parts, safety flags). If the photo is unclear, it asks for a wider shot. | Homeowners, pros |
+| 3 | Safety & Triage | Few-shot labels (emergency, urgent, routine, DIY-safe) with JSON output, then an LLM judge. A gas smell or exposed wiring never gets DIY advice and goes to a licensed pro. Also parses search text into filters ("leaky sink, Saturday, under $250"). | Homeowners, trust team |
+| 4 | Find a Pro + Fair Price | Hybrid search (BM25 + embeddings) over about 40 synthetic pros, with a "why this match" line. RAG over about 60 synthetic past jobs gives a price range with cited comparables. | Homeowners, new pros |
+| 5 | Booking Agent | Shows its plan for human approval first, then runs a ReAct loop over mock tools: search_pros, check_availability, get_price_range, check_license, hold_slot. The trace renders as a timeline. Hard step cap. | Homeowners, landlords |
+| 6 | Quote Negotiation | A homeowner agent and a pro agent trade 3+ messages over a shared deal (scope, price, time). Any deal of $1,000+ with an unlicensed pro gets blocked. An approval gate sits before the mock deposit, plus a monitoring view. | Homeowners, pros |
+
+**Cross-component interactions (the brief needs 3+):**
+1. Snap & Scope job card > Safety judge > only cards that pass go live (badge on the card)
+2. Job card fields > search query > Find a Pro results
+3. Retrieval index and price range > tools inside the Booking Agent (visible in the trace)
+4. Fair price range > opening anchor for the negotiation; agreed terms > license check before the deposit
+
+**Governance (Ch. 7), draft:** risk register (unsafe DIY advice, price gaps by neighborhood, prompt injection hidden in pro bios, PII in addresses and phone numbers, faked portfolio photos). Two safeguards work in the demo: PII redaction before every API call, and a delimiter plus instruction-hierarchy injection defense that our own test bios attack. Never automated: refunds and disputes, bans, license verification, and any gas, electrical-panel or structural job.
+
+## 4. Data sources (all synthetic, per the brief)
+
+| Data | How we make it |
+|---|---|
+| 40 pro profiles, 60 past jobs with prices, 30+ cost-guide chunks | Written with an LLM from a spec, then checked by hand. Stored as JSON (no database, per Prof. Zhang Sep 16) |
+| 16 to 30 test jobs with gold labels | Written and labeled by the team. Used to measure extraction accuracy and to find the 2+ failure cases the report needs |
+| About 30 job photos | Generated locally with SD-Turbo (same tool as HW1), so no licensing question |
+| Labor-rate realism | Public BLS Arizona wage figures, used only to calibrate synthetic prices. No record is copied |
+| Licensing rule | A short rulebook we write ourselves that summarizes A.R.S. 32-1121, so the compliance check can cite it |
+
+**Not allowed:** scraping Thumbtack, Angi, Yelp or any live site; real emails, payments or bookings. Every state-changing tool is a mock over local files.
+
+## 5. Architecture sketch
+
+```
+            photo + sentence                    search text
+                  |                                  |
+          [Ch2 Snap & Scope] --job card-->  [Ch3 Safety judge + query parser]
+                  |                                  |
+                  v                                  v
+        (passes judge only)  ------------>  [Ch4 Find a Pro + Fair Price]
+                                             one embedding index, BM25 hybrid
+                                                     |
+                                    tools: search_pros, get_price_range
+                                                     v
+                                   [Ch5 Booking Agent]  plan -> approve -> ReAct (cap)
+                                                     |
+                                     price anchor + chosen pro
+                                                     v
+                         [Ch6 Homeowner agent <-> Pro agent]  shared deal state
+                                                     |
+                               license check ($1,000 rule) -> APPROVAL GATE -> mock deposit
+  -------------------------------------------------------------------------------------------
+  [Ch7 Governance layer] PII redaction before every call | injection defense | review queue
+                         | monitoring (median quote by ZIP) | cost log
+  [Model gateway] cached mode (no key, replays recorded runs) | live mode (OPENAI_API_KEY env var)
+  [Streamlit app] 6 tabs: Snap & Scope | Safety Check | Find a Pro | Booking Agent | Negotiate | Trust & Governance
+```
+
+## 6. Milestones
+
+| By | What | Lead (suggested, not agreed) |
+|---|---|---|
+| Tue Oct 27 | Team locks the idea (FixFair or TrialBridge). GitHub usernames in, collaborators added | All |
+| Wed Oct 28 | Ask Prof. Zhang at office hours (2 to 3 PM, McClelland 430T) whether the context is acceptable | Dami |
+| Thu Oct 29 | Each owner sends 2 or 3 lines on their feature: what it does, which chapter, who it serves | Each owner |
+| Fri Oct 30 | One-page proposal draft shared in the Teams chat | Dami assembles |
+| **Sun Nov 1** | **Proposal posted to the D2L group dropbox** (D2L closes Nov 8; Dami is away Nov 5 to 9) | Any member |
+| Nov 2 to 8 | Data spec and synthetic data v1; app shell with 6 tabs in cached mode; Ch. 2 and Ch. 3 features v1 | Sruti, Dami |
+| Nov 9 to 15 | Ch. 4 retrieval v1; Ch. 5 agent v1 with trace and plan approval | Reid, Sharaan |
+| Mon Nov 16 | In-class feedback session: show v1, write down every comment | All |
+| Nov 16 to 22 | Ch. 6 negotiation v1; all interactions fire in the UI (HW3 due Nov 22, light week) | Sharaan, Reid |
+| Nov 23 to 29 | Governance layer done; two failure cases written up; first recorded cached runs | Dami, all |
+| Nov 30 to Dec 6 | Final cached runs, report draft, slides, full rehearsal Sun Dec 6 | All |
+| Dec 7 or 9 | Present (18 to 20 min + 5 Q&A; live demo of 3+ features incl. an agent trace and an approval gate) | All |
+| Sun Dec 13 | Submit report PDF, code and slides (aim Fri Dec 11) | Any member |
+
+## 7. Who does what (suggested on Oct 16, not agreed)
+
+| Person | Suggested piece |
+|---|---|
+| Sruti Bandlamuri | Ch. 2 Snap & Scope, synthetic data and photos |
+| Reid Pomerich | Ch. 4 Find a Pro + Fair Price, retrieval evaluation |
+| Sharaan Thayanithi | Ch. 5 Booking Agent, Ch. 6 Quote Negotiation |
+| Dami Ojo | Ch. 3 Safety & Triage + judge, Ch. 7 governance, app shell and integration, proposal and report assembly, AI-use log |
+
+## 8. Rules we build by (from the brief)
+
+- 5+ features (one each from Ch. 2 to 6), 3+ LLM agents with their own system prompts, 3+ interactions visible in the UI
+- Streamlit app with 5+ tabs. Output shows as cards, tables and badges, never raw JSON. Evidence and citations stay visible. Agent traces render as timelines. Approval gates are real buttons
+- **Cached demo mode:** the app launches and demos every feature with no API key. Live mode reads `OPENAI_API_KEY` from the environment. Never commit a key
+- Every agent loop has a hard step cap. Mock tools only
+- `prompts.md` holds every system prompt and at least two documented iterations. `AI_USE_LOG.md` records the tools and prompts used (the report's AI-use disclosure is built from it)
+- Reused homework code (HW1 judge, HW2 retrieval and citation check, the Oct prototype's PII and injection modules) is allowed, but it has to be disclosed
+
+## 9. Folder layout
+
+```
+app/        Streamlit app (empty until the shell is built)
+data/       synthetic JSON + images
+cache/      recorded runs for cached demo mode
+tests/      gold-labeled test jobs and evaluation scripts
+docs/       planning notes, including docs/skills.md (extraction + UI methods)
+prompts.md  every system prompt + iterations
+AI_USE_LOG.md
+```
+
+## 10. Run (once the app exists)
+
+```bash
+pip install -r requirements.txt
+streamlit run app/app.py          # cached mode, no key needed
+export OPENAI_API_KEY=...          # live mode only
+```

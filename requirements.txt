@@ -1,0 +1,8 @@
+# Starting set. Pin versions once the app runs.
+streamlit>=1.50
+openai>=1.40
+pydantic>=2.7
+pandas
+sentence-transformers
+faiss-cpu
+rank-bm25
