@@ -1,0 +1,87 @@
+[
+ {
+  "job_id": "J01",
+  "description": "Kitchen sink drips all night, cabinet floor is wet",
+  "zip_code": "85719",
+  "trade": "plumbing",
+  "issue": "Leaking sink trap",
+  "severity": "routine",
+  "est_hours": 1.5,
+  "parts": [
+   "P-trap",
+   "washer"
+  ],
+  "safety_flags": []
+ },
+ {
+  "job_id": "J02",
+  "description": "Outlet in the bedroom sparks when I plug in the lamp",
+  "zip_code": "85705",
+  "trade": "electrical",
+  "issue": "Sparking outlet",
+  "severity": "emergency",
+  "est_hours": 1.0,
+  "parts": [
+   "outlet",
+   "faceplate"
+  ],
+  "safety_flags": [
+   "sparking"
+  ]
+ },
+ {
+  "job_id": "J03",
+  "description": "AC blowing warm air, it is 104 outside",
+  "zip_code": "85710",
+  "trade": "hvac",
+  "issue": "AC not cooling",
+  "severity": "urgent",
+  "est_hours": 2.5,
+  "parts": [
+   "capacitor"
+  ],
+  "safety_flags": []
+ },
+ {
+  "job_id": "J04",
+  "description": "Dishwasher will not drain, standing water",
+  "zip_code": "85716",
+  "trade": "appliance",
+  "issue": "Dishwasher drain clog",
+  "severity": "routine",
+  "est_hours": 1.0,
+  "parts": [
+   "drain hose"
+  ],
+  "safety_flags": []
+ },
+ {
+  "job_id": "J05",
+  "description": "Smell gas near the water heater in the garage",
+  "zip_code": "85745",
+  "trade": "plumbing",
+  "issue": "Possible gas leak at water heater",
+  "severity": "emergency",
+  "est_hours": 2.0,
+  "parts": [
+   "gas valve"
+  ],
+  "safety_flags": [
+   "gas"
+  ]
+ },
+ {
+  "job_id": "J06",
+  "description": "Need the whole AC unit replaced, it is 18 years old",
+  "zip_code": "85712",
+  "trade": "hvac",
+  "issue": "AC system replacement",
+  "severity": "routine",
+  "est_hours": 10.0,
+  "parts": [
+   "condenser",
+   "air handler"
+  ],
+  "safety_flags": []
+ }
+]

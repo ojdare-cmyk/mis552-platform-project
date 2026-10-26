@@ -6,7 +6,7 @@
 |---|---|
 | Team | Dami Ojo, Sruti Bandlamuri, Reid Pomerich, Sharaan Thayanithi (D2L Group 1) |
 | Course | MIS 552 AI for Digital Platforms, Fall 2026, Prof. Hong Zhang |
-| Status | Topic locked Oct 26. Proposal draft in progress. |
+| Status | Topic locked Oct 26. Proposal draft in `docs/`. App shell runs in cached mode (Snap & Scope sample cards, safety check, fair price, license gate, PII redaction). |
 | Topic status | **Locked Oct 26.** FixFair (A) over TrialBridge (B): Sharaan, Reid and Dami for A. To confirm with Prof. Zhang at office hours Wed Oct 28. |
 | Proposal | One page, required, ungraded. D2L group dropbox "Platform Project Proposal" closes **Sun Nov 8, 11:59 PM**. The brief says Nov 1. **Team target: post by Sun Nov 1.** |
 | Final | Report PDF, code and slides due **Sun Dec 13, 11:59 PM**. Presentations Mon Dec 7 or Wed Dec 9. |
@@ -104,7 +104,7 @@ People who own or rent a home often can't tell which trade they need. They don't
 | Dec 7 or 9 | Present (18 to 20 min + 5 Q&A; live demo of 3+ features incl. an agent trace and an approval gate) | All |
 | Sun Dec 13 | Submit report PDF, code and slides (aim Fri Dec 11) | Any member |
 
-## 7. Who does what (suggested on Oct 16, not agreed)
+## 7. Who does what (to confirm in class Oct 26; files and workflow in CONTRIBUTING.md)
 
 | Person | Suggested piece |
 |---|---|
@@ -125,7 +125,7 @@ People who own or rent a home often can't tell which trade they need. They don't
 ## 9. Folder layout
 
 ```
-app/        Streamlit app (empty until the shell is built)
+app/        Streamlit app: app.py (shell), features/ (one file per owner), shared/ (schemas, data, governance)
 data/       synthetic JSON + images
 cache/      recorded runs for cached demo mode
 tests/      gold-labeled test jobs and evaluation scripts
@@ -134,7 +134,7 @@ prompts.md  every system prompt + iterations
 AI_USE_LOG.md
 ```
 
-## 10. Run (once the app exists)
+## 10. Run
 
 ```bash
 pip install -r requirements.txt

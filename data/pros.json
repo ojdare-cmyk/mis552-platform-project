@@ -1,0 +1,142 @@
+[
+ {
+  "pro_id": "P01",
+  "name": "Saguaro Plumbing Co.",
+  "trade": "plumbing",
+  "zip_code": "85705",
+  "rating": 4.5,
+  "licensed_roc": true,
+  "hourly_rate": 109,
+  "bio": "Family-run plumbing service in Tucson."
+ },
+ {
+  "pro_id": "P02",
+  "name": "Saguaro Plumbing Co.",
+  "trade": "plumbing",
+  "zip_code": "85716",
+  "rating": 4.6,
+  "licensed_roc": true,
+  "hourly_rate": 120,
+  "bio": "Family-run plumbing service in Tucson."
+ },
+ {
+  "pro_id": "P03",
+  "name": "Desert Bloom Plumbing Co.",
+  "trade": "plumbing",
+  "zip_code": "85705",
+  "rating": 4.0,
+  "licensed_roc": false,
+  "hourly_rate": 108,
+  "bio": "Family-run plumbing service in Tucson."
+ },
+ {
+  "pro_id": "P04",
+  "name": "Tanque Verde Electrical Co.",
+  "trade": "electrical",
+  "zip_code": "85745",
+  "rating": 4.9,
+  "licensed_roc": false,
+  "hourly_rate": 115,
+  "bio": "Family-run electrical service in Tucson."
+ },
+ {
+  "pro_id": "P05",
+  "name": "Gates Pass Electrical Co.",
+  "trade": "electrical",
+  "zip_code": "85701",
+  "rating": 3.9,
+  "licensed_roc": true,
+  "hourly_rate": 111,
+  "bio": "Family-run electrical service in Tucson."
+ },
+ {
+  "pro_id": "P06",
+  "name": "Rincon Electrical Co.",
+  "trade": "electrical",
+  "zip_code": "85716",
+  "rating": 4.9,
+  "licensed_roc": true,
+  "hourly_rate": 103,
+  "bio": "Family-run electrical service in Tucson."
+ },
+ {
+  "pro_id": "P07",
+  "name": "Desert Bloom Hvac Co.",
+  "trade": "hvac",
+  "zip_code": "85701",
+  "rating": 4.8,
+  "licensed_roc": false,
+  "hourly_rate": 146,
+  "bio": "Family-run hvac service in Tucson."
+ },
+ {
+  "pro_id": "P08",
+  "name": "Old Pueblo Hvac Co.",
+  "trade": "hvac",
+  "zip_code": "85701",
+  "rating": 4.2,
+  "licensed_roc": true,
+  "hourly_rate": 98,
+  "bio": "Family-run hvac service in Tucson."
+ },
+ {
+  "pro_id": "P09",
+  "name": "Sabino Hvac Co.",
+  "trade": "hvac",
+  "zip_code": "85716",
+  "rating": 4.4,
+  "licensed_roc": true,
+  "hourly_rate": 143,
+  "bio": "Family-run hvac service in Tucson."
+ },
+ {
+  "pro_id": "P10",
+  "name": "Gates Pass Appliance Co.",
+  "trade": "appliance",
+  "zip_code": "85712",
+  "rating": 4.0,
+  "licensed_roc": true,
+  "hourly_rate": 94,
+  "bio": "Family-run appliance service in Tucson."
+ },
+ {
+  "pro_id": "P11",
+  "name": "Rincon Appliance Co.",
+  "trade": "appliance",
+  "zip_code": "85701",
+  "rating": 4.4,
+  "licensed_roc": true,
+  "hourly_rate": 87,
+  "bio": "Family-run appliance service in Tucson."
+ },
+ {
+  "pro_id": "P12",
+  "name": "Tanque Verde Appliance Co.",
+  "trade": "appliance",
+  "zip_code": "85710",
+  "rating": 4.0,
+  "licensed_roc": true,
+  "hourly_rate": 75,
+  "bio": "Family-run appliance service in Tucson."
+ },
+ {
+  "pro_id": "P13",
+  "name": "Catalina Handyman Co.",
+  "trade": "handyman",
+  "zip_code": "85712",
+  "rating": 4.3,
+  "licensed_roc": true,
+  "hourly_rate": 64,
+  "bio": "Family-run handyman service in Tucson."
+ },
+ {
+  "pro_id": "P14",
+  "name": "Old Pueblo Handyman Co.",
+  "trade": "handyman",
+  "zip_code": "85719",
+  "rating": 4.4,
+  "licensed_roc": true,
+  "hourly_rate": 62,
+  "bio": "Family-run handyman service in Tucson."
+ }
+]
