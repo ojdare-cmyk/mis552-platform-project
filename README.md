@@ -88,21 +88,20 @@ People who own or rent a home often can't tell which trade they need. They don't
 
 ## 6. Milestones
 
-| By | What | Who |
-|---|---|---|
-| Tue Oct 27 | Team locks the idea (FixFair or TrialBridge). GitHub usernames in, collaborators added | All |
-| Wed Oct 28 | Ask Prof. Zhang at office hours (2 to 3 PM, McClelland 430T) whether the context is acceptable | Whoever claims it |
-| Thu Oct 29 | Each owner sends 2 or 3 lines on their feature: what it does, which chapter, who it serves | Each owner |
-| Fri Oct 30 | One-page proposal draft shared in the Teams chat | Whoever claims it |
-| **Sun Nov 1** | **Proposal posted to the D2L group dropbox** (D2L closes Nov 8; Dami is away Nov 5 to 9) | Any member |
-| Nov 2 to 8 | Data spec and synthetic data v1; app shell with 6 tabs in cached mode; Ch. 2 and Ch. 3 features v1 | Whoever claims it |
-| Nov 9 to 15 | Ch. 4 retrieval v1; Ch. 5 agent v1 with trace and plan approval | Whoever claims it |
-| Mon Nov 16 | In-class feedback session: show v1, write down every comment | All |
-| Nov 16 to 22 | Ch. 6 negotiation v1; all interactions fire in the UI (HW3 due Nov 22, light week) | Whoever claims it |
-| Nov 23 to 29 | Governance layer done; two failure cases written up; first recorded cached runs | Whoever claims it |
-| Nov 30 to Dec 6 | Final cached runs, report draft, slides, full rehearsal Sun Dec 6 | All |
-| Dec 7 or 9 | Present (18 to 20 min + 5 Q&A; live demo of 3+ features incl. an agent trace and an approval gate) | All |
-| Sun Dec 13 | Submit report PDF, code and slides (aim Fri Dec 11) | Any member |
+These are shared checkpoints, also set up as GitHub milestones. Nobody is assigned to one and no feature has to come first: claim a part, then set the milestone you're aiming for on its issue.
+
+| By | Checkpoint |
+|---|---|
+| Thu Oct 29 | Everyone has picked a part and sent 2 or 3 lines on it (issue #1) |
+| Wed Oct 28 | Topic checked with Prof. Zhang at office hours (2 to 3 PM, McClelland 430T) |
+| **Sun Nov 1** | **Proposal posted to the D2L group dropbox** (D2L closes Nov 8; Dami is away Nov 5 to 9) |
+| Sun Nov 8 | First pieces running: data spec agreed, at least one feature in the app |
+| Mon Nov 16 | v1 of every part, shown at the in-class feedback session |
+| Sun Nov 22 | All cross-component interactions fire in the UI (HW3 due Nov 22) |
+| Sun Nov 29 | Governance safeguards, two failure cases, cached runs recorded |
+| Sun Dec 6 | Report draft, slides, full rehearsal |
+| Dec 7 or 9 | Present (18 to 20 min + 5 Q&A; live demo of 3+ features incl. an agent trace and an approval gate) |
+| Sun Dec 13 | Submit report PDF, code and slides (aim Fri Dec 11) |
 
 ## 7. Who does what
 
