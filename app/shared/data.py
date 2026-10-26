@@ -1,4 +1,4 @@
-"""Loads the synthetic data in data/. Owner of the data: Sruti."""
+"""Loads the synthetic data in data/. Owner: open, claim it on GitHub."""
 import json
 from pathlib import Path
 from app.shared.schemas import JobCard, Pro, PastJob

@@ -1,4 +1,4 @@
-"""Ch7 governance layer. Owner: Dami.
+"""Ch7 governance layer. Owner: open, claim it on GitHub.
 Every model call goes through redact() first. The $1,000 license rule lives here."""
 import re
 

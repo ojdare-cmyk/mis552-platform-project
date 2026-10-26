@@ -88,30 +88,25 @@ People who own or rent a home often can't tell which trade they need. They don't
 
 ## 6. Milestones
 
-| By | What | Lead (suggested, not agreed) |
+| By | What | Who |
 |---|---|---|
 | Tue Oct 27 | Team locks the idea (FixFair or TrialBridge). GitHub usernames in, collaborators added | All |
-| Wed Oct 28 | Ask Prof. Zhang at office hours (2 to 3 PM, McClelland 430T) whether the context is acceptable | Dami |
+| Wed Oct 28 | Ask Prof. Zhang at office hours (2 to 3 PM, McClelland 430T) whether the context is acceptable | Whoever claims it |
 | Thu Oct 29 | Each owner sends 2 or 3 lines on their feature: what it does, which chapter, who it serves | Each owner |
-| Fri Oct 30 | One-page proposal draft shared in the Teams chat | Dami assembles |
+| Fri Oct 30 | One-page proposal draft shared in the Teams chat | Whoever claims it |
 | **Sun Nov 1** | **Proposal posted to the D2L group dropbox** (D2L closes Nov 8; Dami is away Nov 5 to 9) | Any member |
-| Nov 2 to 8 | Data spec and synthetic data v1; app shell with 6 tabs in cached mode; Ch. 2 and Ch. 3 features v1 | Sruti, Dami |
-| Nov 9 to 15 | Ch. 4 retrieval v1; Ch. 5 agent v1 with trace and plan approval | Reid, Sharaan |
+| Nov 2 to 8 | Data spec and synthetic data v1; app shell with 6 tabs in cached mode; Ch. 2 and Ch. 3 features v1 | Whoever claims it |
+| Nov 9 to 15 | Ch. 4 retrieval v1; Ch. 5 agent v1 with trace and plan approval | Whoever claims it |
 | Mon Nov 16 | In-class feedback session: show v1, write down every comment | All |
-| Nov 16 to 22 | Ch. 6 negotiation v1; all interactions fire in the UI (HW3 due Nov 22, light week) | Sharaan, Reid |
-| Nov 23 to 29 | Governance layer done; two failure cases written up; first recorded cached runs | Dami, all |
+| Nov 16 to 22 | Ch. 6 negotiation v1; all interactions fire in the UI (HW3 due Nov 22, light week) | Whoever claims it |
+| Nov 23 to 29 | Governance layer done; two failure cases written up; first recorded cached runs | Whoever claims it |
 | Nov 30 to Dec 6 | Final cached runs, report draft, slides, full rehearsal Sun Dec 6 | All |
 | Dec 7 or 9 | Present (18 to 20 min + 5 Q&A; live demo of 3+ features incl. an agent trace and an approval gate) | All |
 | Sun Dec 13 | Submit report PDF, code and slides (aim Fri Dec 11) | Any member |
 
-## 7. Who does what (to confirm in class Oct 26; files and workflow in CONTRIBUTING.md)
+## 7. Who does what
 
-| Person | Suggested piece |
-|---|---|
-| Sruti Bandlamuri | Ch. 2 Snap & Scope, synthetic data and photos |
-| Reid Pomerich | Ch. 4 Find a Pro + Fair Price, retrieval evaluation |
-| Sharaan Thayanithi | Ch. 5 Booking Agent, Ch. 6 Quote Negotiation |
-| Dami Ojo | Ch. 3 Safety & Triage + judge, Ch. 7 governance, app shell and integration, proposal and report assembly, AI-use log |
+Nobody is assigned. Each person picks the part they want by claiming its issue on GitHub. The live list of parts and who has claimed them is in CONTRIBUTING.md.
 
 ## 8. Rules we build by (from the brief)
 

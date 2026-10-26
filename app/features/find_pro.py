@@ -1,5 +1,5 @@
 """Find a Pro + Fair Price: hybrid search (BM25 + embeddings) with why-this-match, RAG price range with cited comparables.
-Owner: Reid Pomerich  |  Chapter 4
+Owner: open, claim it on GitHub  |  Chapter 4
 Status: stub. Replace the cached logic with the real model call; keep the signature."""
 from statistics import quantiles
 from app.shared.schemas import JobCard, Pro, PastJob, PriceRange

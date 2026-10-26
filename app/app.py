@@ -1,4 +1,4 @@
-"""FixFair app shell. Owner: Dami (shell and integration).
+"""FixFair app shell.
 Each tab calls one feature module in app/features/. Cached demo mode needs no API key."""
 import sys
 from pathlib import Path
@@ -32,7 +32,7 @@ tabs = st.tabs([":material/photo_camera: Snap & Scope", ":material/health_and_sa
 
 with tabs[0]:
     st.subheader("Snap & Scope (Ch. 2)")
-    st.caption("Owner: Sruti. Today: sample job cards. Next: a photo plus one sentence goes to a vision model.")
+    st.caption("Today: sample job cards. Next: a photo plus one sentence goes to a vision model.")
     card = st.selectbox("Sample job", jobs, format_func=lambda j: f"{j.job_id}: {j.description}")
     st.session_state.card = card
     with st.container(border=True):
@@ -47,7 +47,7 @@ with tabs[0]:
 
 with tabs[1]:
     st.subheader("Safety & Triage (Ch. 3)")
-    st.caption("Owner: Dami. Today: rule-based stand-in. Next: few-shot JSON labels plus an LLM judge.")
+    st.caption("Today: rule-based stand-in. Next: few-shot JSON labels plus an LLM judge.")
     card = st.session_state.card
     r = triage(card)
     with st.container(border=True):
@@ -59,7 +59,7 @@ with tabs[1]:
 
 with tabs[2]:
     st.subheader("Find a pro + fair price (Ch. 4)")
-    st.caption("Owner: Reid. Today: same-trade match and quartile price range. Next: BM25 + embeddings and RAG.")
+    st.caption("Today: same-trade match and quartile price range. Next: BM25 + embeddings and RAG.")
     card = st.session_state.card
     pr = price_range(card, past)
     if pr:
@@ -76,12 +76,12 @@ with tabs[2]:
 
 with tabs[3]:
     st.subheader("Booking agent (Ch. 5)")
-    st.info("Owner: Sharaan. Plan, human approval, then a ReAct loop over five mock tools with a trace timeline. Arrives Nov 9 to 15.",
+    st.info("Plan, human approval, then a ReAct loop over five mock tools with a trace timeline. Arrives Nov 9 to 15.",
             icon=":material/schedule:")
 
 with tabs[4]:
     st.subheader("Quote negotiation (Ch. 6)")
-    st.info("Owner: Sharaan. A homeowner agent and a pro agent settle the quote; approval gate before the mock deposit. Arrives Nov 16 to 22.",
+    st.info("A homeowner agent and a pro agent settle the quote; approval gate before the mock deposit. Arrives Nov 16 to 22.",
             icon=":material/schedule:")
     st.markdown("**The license gate already works:**")
     price = st.number_input("Agreed price ($)", value=1200, step=50)
@@ -91,6 +91,6 @@ with tabs[4]:
 
 with tabs[5]:
     st.subheader("Trust & governance (Ch. 7)")
-    st.caption("Owner: Dami. PII redaction runs before every model call.")
+    st.caption("PII redaction runs before every model call.")
     txt = st.text_area("Try it", "Call me at 520-555-0134 or jo@example.com, I'm at 1200 Speedway Blvd.")
     st.code(redact(txt), language=None)

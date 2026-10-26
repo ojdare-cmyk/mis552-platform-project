@@ -1,12 +1,25 @@
 # How we work (Group 1)
 
-## Who owns what (split to confirm in class Oct 26)
-| Person | Feature | Your file | Your issue |
+## Pick your part (nobody is assigned)
+Every part is open. Pick the one you want:
+1. Open the **Issues** tab and find the part you want (each issue is labeled with its chapter).
+2. Comment "I'll take this" and assign yourself (Assignees > assign yourself).
+3. One person per part to start. If two people want the same one, sort it out in the group chat or pair up on it.
+4. The parts that nobody picks get shared out at the end, so speak up early.
+
+| Part | Chapter | File(s) | Claimed by |
 |---|---|---|---|
-| Sruti | Ch. 2 Snap & Scope + synthetic data | `app/features/snap_scope.py`, `data/` | see Issues tab |
-| Dami | Ch. 3 Safety & Triage, Ch. 7 governance, app shell | `app/features/safety_triage.py`, `app/shared/governance.py`, `app/app.py` | |
-| Reid | Ch. 4 Find a Pro + Fair Price | `app/features/find_pro.py` | |
-| Sharaan | Ch. 5 Booking Agent, Ch. 6 Negotiation | `app/features/booking_agent.py`, `app/features/negotiation.py` | |
+| Snap & Scope (photo to job card) | 2 | `app/features/snap_scope.py` | open |
+| Synthetic data and photos | all | `data/`, `app/shared/data.py` | open |
+| Safety & Triage + judge | 3 | `app/features/safety_triage.py` | open |
+| Find a Pro + Fair Price | 4 | `app/features/find_pro.py` | open |
+| Booking Agent | 5 | `app/features/booking_agent.py` | open |
+| Quote Negotiation | 6 | `app/features/negotiation.py` | open |
+| Governance layer | 7 | `app/shared/governance.py` | open |
+| App shell and integration | all | `app/app.py` | open |
+| Proposal and report assembly | all | `docs/` | open |
+
+Update this table when you claim a part.
 
 Work in your own file. Shared shapes live in `app/shared/schemas.py`; change them only after the group agrees.
 

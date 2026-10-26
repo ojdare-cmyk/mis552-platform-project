@@ -1,5 +1,5 @@
 """Safety & Triage: few-shot labels, JSON output, LLM judge before a card goes live.
-Owner: Dami Ojo  |  Chapter 3
+Owner: open, claim it on GitHub  |  Chapter 3
 Status: stub. Replace the cached logic with the real model call; keep the signature."""
 from app.shared.schemas import JobCard, TriageResult
 
