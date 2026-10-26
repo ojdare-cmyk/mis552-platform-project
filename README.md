@@ -92,8 +92,8 @@ These are shared checkpoints, also set up as GitHub milestones. Nobody is assign
 
 | By | Checkpoint |
 |---|---|
-| Thu Oct 29 | Everyone has picked a part and sent 2 or 3 lines on it (issue #1) |
 | Wed Oct 28 | Topic checked with Prof. Zhang at office hours (2 to 3 PM, McClelland 430T) |
+| Thu Oct 29 | Everyone has picked a part and sent 2 or 3 lines on it (issue #1) |
 | **Sun Nov 1** | **Proposal posted to the D2L group dropbox** (D2L closes Nov 8; Dami is away Nov 5 to 9) |
 | Sun Nov 8 | First pieces running: data spec agreed, at least one feature in the app |
 | Mon Nov 16 | v1 of every part, shown at the in-class feedback session |
