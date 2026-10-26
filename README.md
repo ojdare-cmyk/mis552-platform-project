@@ -1,13 +1,13 @@
 # MIS 552 Platform Project (Group 1)
 
-**Working idea: FixFair**, a Tucson home repair marketplace. *Working name, not locked yet.*
+**Working idea: FixFair**, a Tucson home repair marketplace. *Locked Oct 26, 2026 (Sharaan and Reid voted A; Dami A).*
 
 | | |
 |---|---|
 | Team | Dami Ojo, Sruti Bandlamuri, Reid Pomerich, Sharaan Thayanithi (D2L Group 1) |
 | Course | MIS 552 AI for Digital Platforms, Fall 2026, Prof. Hong Zhang |
-| Status | Skeleton, Oct 25 2026. No app code yet. |
-| Topic status | **Not locked.** On Oct 20 the team was asked to pick FixFair (A) or TrialBridge (B). Sharaan voted A, Dami leans A. Sruti and Reid have not voted yet. If the team picks B, this README gets rewritten; the repo name is neutral on purpose. |
+| Status | Topic locked Oct 26. Proposal draft in progress. |
+| Topic status | **Locked Oct 26.** FixFair (A) over TrialBridge (B): Sharaan, Reid and Dami for A. To confirm with Prof. Zhang at office hours Wed Oct 28. |
 | Proposal | One page, required, ungraded. D2L group dropbox "Platform Project Proposal" closes **Sun Nov 8, 11:59 PM**. The brief says Nov 1. **Team target: post by Sun Nov 1.** |
 | Final | Report PDF, code and slides due **Sun Dec 13, 11:59 PM**. Presentations Mon Dec 7 or Wed Dec 9. |
 
