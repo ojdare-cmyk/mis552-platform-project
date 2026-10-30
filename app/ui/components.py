@@ -1,0 +1,186 @@
+"""Reusable FixFair UI pieces. Native Streamlit only (no custom CSS), so light and dark both work.
+
+Every page uses the same header, the same job card and the same pro card, so the six feature
+owners' work looks like one product (brief section 7: "one design language").
+"""
+from __future__ import annotations
+
+import altair as alt
+import pandas as pd
+import streamlit as st
+
+from app.shared import data
+from app.shared.schemas import JobCard, PastJob, Pro
+
+TRADE_ICON = {
+    "plumbing": ":material/plumbing:",
+    "electrical": ":material/electrical_services:",
+    "hvac": ":material/mode_fan:",
+    "appliance": ":material/kitchen:",
+    "handyman": ":material/handyman:",
+    "roofing": ":material/roofing:",
+}
+SEV_COLOR = {"emergency": "red", "urgent": "orange", "routine": "blue", "diy_safe": "green"}
+
+# The demo path, in the order the presentation walks it. (page file, short title, chapter, icon)
+STEPS = [
+    ("app_pages/snap_scope.py", "Snap & scope", "Ch. 2", ":material/add_a_photo:"),
+    ("app_pages/safety.py", "Safety check", "Ch. 3", ":material/health_and_safety:"),
+    ("app_pages/find_pro.py", "Find a pro", "Ch. 4", ":material/travel_explore:"),
+    ("app_pages/booking.py", "Booking agent", "Ch. 5", ":material/smart_toy:"),
+    ("app_pages/negotiate.py", "Negotiate", "Ch. 6", ":material/handshake:"),
+    ("app_pages/governance.py", "Trust & governance", "Ch. 7", ":material/policy:"),
+]
+
+# Cross-component interactions (README section 3). Numbered once, shown as badges where they fire.
+INTERACTIONS = {
+    1: "Snap & Scope job card > Safety judge > only passing cards go live",
+    2: "Job card fields > search query > Find a Pro results",
+    3: "Find a Pro search and Fair Price range > tools inside the Booking Agent",
+    4: "Fair price range > negotiation anchor; agreed terms > license check before deposit",
+}
+
+
+def md(text: str) -> str:
+    """Escape dollar signs so Streamlit markdown does not read "$300 to $400" as LaTeX math."""
+    return str(text).replace("$", "\\$")
+
+
+@st.cache_data
+def load_all():
+    return data.sample_jobs(), data.pros(), data.past_jobs()
+
+
+def current_job() -> JobCard:
+    jobs, _, _ = load_all()
+    jid = st.session_state.get("job_id", jobs[0].job_id)
+    return next((j for j in jobs if j.job_id == jid), jobs[0])
+
+
+def mark_visited(page: str) -> None:
+    st.session_state.setdefault("visited", set()).add(page)
+
+
+def page_header(title: str, chapter: str, icon: str, pitch: str, owner_issue: int | None = None,
+                status: str = "cached") -> None:
+    """Title, chapter badge and a one-line explanation of what this page proves."""
+    st.title(title, icon=icon)
+    with st.container(horizontal=True, gap="small"):
+        st.badge(chapter, icon=":material/school:", color="primary")
+        if status == "placeholder":
+            st.badge(f"UI placeholder until issue #{owner_issue}", icon=":material/construction:", color="gray",
+                     help="The screen is final; the logic behind it is a cached stand-in until the owner ships it.")
+        elif status == "working":
+            st.badge("Working in cached mode", icon=":material/check_circle:", color="green")
+        if owner_issue and status != "placeholder":
+            st.badge(f"Owner: GitHub issue #{owner_issue}", icon=":material/link:", color="gray")
+    st.caption(pitch)
+
+
+def interactions_row(items: list[tuple[int, str]]) -> None:
+    """Row of interaction badges with their plain-language meaning."""
+    with st.container(horizontal=True, gap="small"):
+        for n, label in items:
+            st.badge(f"Interaction {n}: {label}", icon=":material/hub:", color="violet", help=INTERACTIONS[n])
+
+
+def job_card(card: JobCard, live: bool | None = None, compact: bool = False) -> None:
+    """The structured job card from Snap & Scope. Cards, not JSON."""
+    with st.container(border=True):
+        st.markdown(f"### {TRADE_ICON.get(card.trade, ':material/build:')} {card.issue}")
+        st.caption(f"“{card.description}”")
+        with st.container(horizontal=True, gap="small"):
+            st.badge(card.trade.capitalize(), icon=":material/build:", color="gray")
+            st.badge(card.severity.capitalize(), color=SEV_COLOR.get(card.severity, "gray"))
+            st.badge(f"ZIP {card.zip_code}", icon=":material/location_on:", color="gray")
+            for f in card.safety_flags:
+                st.badge(f"Safety flag: {f}", icon=":material/warning:", color="red")
+            if live is True:
+                st.badge("Live: passed the safety judge", icon=":material/verified:", color="green")
+            elif live is False:
+                st.badge("Held back by the safety judge", icon=":material/gpp_bad:", color="red")
+        if not compact:
+            c1, c2, c3 = st.columns(3)
+            c1.metric("Estimated time", f"{card.est_hours:g} h")
+            c2.metric("Parts", len(card.parts), help=", ".join(card.parts) or "none")
+            c3.metric("Job ID", card.job_id)
+            if card.parts:
+                st.caption("Parts: " + ", ".join(card.parts))
+
+
+def initials(name: str) -> str:
+    words = [w for w in name.replace(".", "").split() if w.lower() not in {"co", "llc", "inc"}]
+    return "".join(w[0] for w in words[:2]).upper()
+
+
+def pro_card(pro: Pro, why: str, rank: int | None = None, flagged: str | None = None,
+             typical: float | None = None) -> None:
+    """A pro with rating, rate, license badge and a grounded 'why this match' line."""
+    with st.container(border=True):
+        left, mid, right = st.columns([0.9, 5, 1.6], vertical_alignment="center")
+        with left:
+            st.markdown(f"## {initials(pro.name)}")
+        with mid:
+            title = f"**{pro.name}**" + (f"  ·  #{rank}" if rank else "")
+            st.markdown(title)
+            st.caption(md(f":material/star: {pro.rating}  ·  ${pro.hourly_rate:,.0f}/hr  ·  ZIP {pro.zip_code}  ·  {pro.pro_id}"))
+            with st.container(horizontal=True, gap="small"):
+                if pro.licensed_roc:
+                    st.badge("ROC licensed", icon=":material/verified:", color="green")
+                else:
+                    st.badge("No ROC license: jobs under $1,000 only", icon=":material/warning:", color="orange")
+                if flagged:
+                    st.badge(flagged, icon=":material/shield:", color="red")
+        with right:
+            if typical:
+                st.metric("Typical quote", f"${typical:,.0f}")
+        st.caption(md(f":material/lightbulb: **Why this match:** {why}"))
+
+
+def price_band_chart(low: float, high: float, comps: list[PastJob]) -> None:
+    """Fair price range as a band with every cited comparable plotted on it."""
+    if not comps:
+        return
+    df = pd.DataFrame([{"Job": j.job_id, "Issue": j.issue, "ZIP": j.zip_code, "Price": j.final_price,
+                        "Inside range": "Inside range" if low <= j.final_price <= high else "Outside range"} for j in comps])
+    lo_x = min(df.Price.min(), low) * 0.9
+    hi_x = max(df.Price.max(), high) * 1.05
+    band = alt.Chart(pd.DataFrame({"low": [low], "high": [high]})).mark_rect(opacity=0.18, cornerRadius=6).encode(
+        x=alt.X("low:Q", scale=alt.Scale(domain=[lo_x, hi_x]), title="Final price of a past Tucson job ($)"),
+        x2="high:Q")
+    med = alt.Chart(pd.DataFrame({"m": [df.Price.median()]})).mark_rule(strokeDash=[4, 3], size=2).encode(x="m:Q")
+    pts = alt.Chart(df).mark_circle(size=170, opacity=0.9).encode(
+        x="Price:Q",
+        y=alt.Y("Job:N", title=None, sort="x"),
+        color=alt.Color("Inside range:N", legend=alt.Legend(title=None, orient="bottom")),
+        tooltip=["Job", "Issue", "ZIP", alt.Tooltip("Price:Q", format="$,.0f")],
+    )
+    st.altair_chart((band + med + pts).properties(height=max(160, 38 * len(df))), width="stretch")
+
+
+def comparables_table(comps: list[PastJob]) -> None:
+    df = pd.DataFrame([{"Citation": f"[{j.job_id}]", "Issue": j.issue, "ZIP": j.zip_code, "Final price": j.final_price}
+                       for j in comps])
+    st.dataframe(df, hide_index=True, width="stretch",
+                 column_config={"Final price": st.column_config.NumberColumn(format="$%d")})
+
+
+def args_line(args: dict) -> str:
+    return "  ·  ".join(f"{k} = **{v}**" for k, v in args.items())
+
+
+def next_step_link(current_file: str) -> None:
+    """Footer link to the next page on the guided demo path."""
+    files = [s[0] for s in STEPS]
+    if current_file in files:
+        i = files.index(current_file)
+        if i + 1 < len(STEPS):
+            f, t, ch, ic = STEPS[i + 1]
+            st.space("small")
+            st.page_link(f, label=f"Next on the demo path: {t} ({ch})", icon=":material/arrow_forward:")
+        else:
+            st.page_link("app_pages/home.py", label="Back to the start", icon=":material/home:")
+
+
+def chapter_footer() -> None:
+    st.caption("Synthetic data, mock tools, no real bookings, messages or payments. MIS 552 Group 1.")

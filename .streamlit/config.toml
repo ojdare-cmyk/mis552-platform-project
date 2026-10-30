@@ -1,2 +1,61 @@
+# FixFair theme: Tucson desert palette (terracotta, saguaro green, adobe sand, monsoon sky).
+# Light and dark are both defined, so the viewer can switch in Settings.
+# Fonts load from Google Fonts: Fraunces for headings, Inter for body, JetBrains Mono for code.
+
 [theme]
-primaryColor = "#C2410C"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "Fraunces:https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+codeFontSize = "0.85rem"
+baseFontSize = 15
+headingFontWeights = [650, 600, 600, 600, 600, 600]
+baseRadius = "medium"
+buttonRadius = "medium"
+showWidgetBorder = true
+linkUnderline = false
+
+[theme.light]
+primaryColor = "#B5502B"
+backgroundColor = "#FFFCF7"
+secondaryBackgroundColor = "#F6EEE3"
+textColor = "#2A211B"
+borderColor = "#E5D6C3"
+linkColor = "#9C4322"
+codeBackgroundColor = "#F6EEE3"
+dataframeHeaderBackgroundColor = "#F6EEE3"
+greenColor = "#3D7A55"
+orangeColor = "#C77700"
+yellowColor = "#B88A00"
+redColor = "#B3261E"
+blueColor = "#2E6F8E"
+violetColor = "#7B5EA7"
+grayColor = "#7A6E64"
+chartCategoricalColors = ["#B5502B", "#3D7A55", "#2E6F8E", "#C77700", "#7B5EA7", "#7A6E64"]
+
+[theme.light.sidebar]
+backgroundColor = "#F6EEE3"
+secondaryBackgroundColor = "#EDE1D1"
+borderColor = "#E5D6C3"
+
+[theme.dark]
+primaryColor = "#D2643A"
+backgroundColor = "#191512"
+secondaryBackgroundColor = "#26201B"
+textColor = "#F2E9DE"
+borderColor = "#3B3029"
+linkColor = "#F0A57F"
+codeBackgroundColor = "#221C17"
+dataframeHeaderBackgroundColor = "#26201B"
+greenColor = "#6FBF8B"
+orangeColor = "#E9A23B"
+yellowColor = "#E2C044"
+redColor = "#EF6B5E"
+blueColor = "#6BB3D6"
+violetColor = "#B49BDB"
+grayColor = "#A89A8E"
+chartCategoricalColors = ["#E07A4B", "#6FBF8B", "#6BB3D6", "#E9A23B", "#B49BDB", "#A89A8E"]
+
+[theme.dark.sidebar]
+backgroundColor = "#14110E"
+secondaryBackgroundColor = "#221C17"
+borderColor = "#3B3029"
