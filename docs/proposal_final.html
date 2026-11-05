@@ -1,0 +1,40 @@
+<h1>FixFair: Platform Project Proposal</h1>
+<p class="meta">MIS 552, Group 1: Dami Ojo, Sruti Bandlamuri, Reid Pomerich, Sharaan Thayanithi</p>
+
+<h2>The platform</h2>
+<p>Most of us have stood over a leaking pipe with no idea who to call or what a fair price is. Homeowners and renters in Tucson describe the problem badly, so pros waste trips on vague requests and pay for leads that go nowhere. There is also a rule most people never hear about: in Arizona, any job of $1,000 or more needs a Registrar of Contractors license (A.R.S. 32-1121). FixFair is a home repair marketplace that fixes the first ten minutes of that experience. You snap a photo of what is broken, and FixFair turns it into a clear job card, checks it for safety, shows a fair price from similar past Tucson jobs, and matches a local pro. A person approves every step before any (mock) money moves.</p>
+
+<h2>Who it serves</h2>
+<table>
+<tr><th>Group</th><th>What they want</th><th>What gets in the way</th><th>Feature that helps</th></tr>
+<tr><td>Homeowners and renters</td><td>Get it fixed fast at a fair price</td><td>Can't describe the problem or judge a quote</td><td>Snap &amp; Scope, Fair Price, Booking Agent</td></tr>
+<tr><td>Service pros</td><td>Jobs that fit their trade</td><td>Vague requests, wasted trips</td><td>Job cards, Quote Negotiation</td></tr>
+<tr><td>Landlords and property managers</td><td>Many small jobs, compliant pros</td><td>Volume and license risk</td><td>Booking Agent, license check</td></tr>
+<tr><td>Trust and safety team</td><td>A safe, honest marketplace</td><td>Unsafe DIY advice, unlicensed work</td><td>Safety &amp; Triage judge</td></tr>
+</table>
+
+<h2>Five AI features, one per chapter</h2>
+<table>
+<tr><th>Ch.</th><th>Feature</th><th>How it works, and why that technique fits</th></tr>
+<tr><td>2</td><td>Snap &amp; Scope</td><td>A vision model reads a photo and one sentence into a structured job card (trade, issue, severity, hours, safety flags). If the photo is too blurry, it asks for a wider shot. We prompt and retrieve instead of fine tuning, because our data is small and prices change.</td></tr>
+<tr><td>3</td><td>Safety &amp; Triage</td><td>A few-shot prompt with fixed labels (emergency, urgent, routine, DIY-safe) returns JSON, and a separate judge checks it before the user sees it. Gas, sparking wires and sagging ceilings never get DIY advice.</td></tr>
+<tr><td>4</td><td>Find a Pro + Fair Price</td><td>Hybrid search (MiniLM embeddings in FAISS plus BM25) finds pros with a "why this match" line. RAG over past jobs gives a price range and shows the jobs it came from.</td></tr>
+<tr><td>5</td><td>Booking Agent</td><td>The agent shows its plan, you approve it, then it works through five mock tools (search pros, check availability, price, license, hold a slot) with a hard cap of 8 steps. Every step shows on a timeline.</td></tr>
+<tr><td>6</td><td>Quote Negotiation</td><td>A homeowner agent and a pro agent trade offers over one shared deal. If the price hits $1,000, the license check runs, and an unlicensed pro blocks the deal. Nothing gets paid until a person approves.</td></tr>
+</table>
+
+<h2>How the pieces feed each other</h2>
+<ol>
+<li>The Snap &amp; Scope job card goes to the safety judge, and only cards that pass go live.</li>
+<li>The job card fills in the search for Find a Pro.</li>
+<li>The search and the price range are tools the Booking Agent calls, and you can see them in its trace.</li>
+<li>The fair price range is where the negotiation starts, and the agreed deal goes through the license check before the deposit.</li>
+</ol>
+
+<h2>Safety and data</h2>
+<p>Two safeguards already work in the demo: phone numbers, emails and addresses get stripped before any model call, and a defense against instructions hidden in pro bios, which we attack with our own test bios. Refunds, disputes, bans and any gas, electrical panel or structural job always go to a person. All data is synthetic and nothing is scraped. The demo has 14 pros and 41 past jobs today, and we are growing that to about 40 pros and 60 jobs, plus a small set of test jobs with known answers to measure each feature. It runs on gpt-4o-mini, and a cached mode replays recorded runs so it works with no API key.</p>
+
+<div class="pagebreak"></div>
+<h2>What we have built so far</h2>
+<p class="cap">The app runs in Streamlit with one page per feature. These screenshots are from the cached demo mode, which runs with no API key.</p>
+<table class="grid"><tr><td class="g"><img src="screenshots/02 find a pro and fair price.jpg"><p class="cap">Find a Pro and Fair Price: matched pros with "why this match" and a price range from past Tucson jobs.</p></td><td class="g"><img src="screenshots/03 booking agent plan approved and trace.jpg"><p class="cap">Booking Agent: the plan you approve, then the step-by-step trace of each tool call.</p></td></tr><tr><td class="g"><img src="screenshots/04 negotiation two agents shared deal (light).jpg"><p class="cap">Quote Negotiation: the homeowner and pro agents trading offers over one shared deal.</p></td><td class="g"><img src="screenshots/05 governance injection defense.jpg"><p class="cap">Trust &amp; Governance: our own attack on a pro bio, caught and stripped before ranking.</p></td></tr></table>
