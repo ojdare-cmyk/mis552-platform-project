@@ -119,7 +119,9 @@ Nobody is assigned. Each person picks the part they want by claiming its issue o
 ## 9. Folder layout
 
 ```
-app/        Streamlit app: app.py (shell), features/ (one file per owner), shared/ (schemas, data, governance)
+app/        Streamlit app: app.py (navigation + sidebar), app_pages/ (one page per feature, in demo order),
+            ui/ (shared cards, charts, badges; cached stand-ins until each feature lands),
+            features/ (one file per owner), shared/ (schemas, data, governance)
 data/       synthetic JSON + images
 cache/      recorded runs for cached demo mode
 tests/      gold-labeled test jobs and evaluation scripts
@@ -134,4 +136,7 @@ AI_USE_LOG.md
 pip install -r requirements.txt
 streamlit run app/app.py          # cached mode, no key needed
 export OPENAI_API_KEY=...          # live mode only
+python -m pytest tests/test_ui.py -q   # headless check: every page, both gates, the step cap
 ```
+
+The UI (branch `frontend-ui`) has seven pages: Start here, then one per chapter from 2 to 7. Pages call the owner's function in `app/features/` first and fall back to a cached replay in `app/ui/demo_runs.py` only while that function still raises `NotImplementedError`, so replacing a stub needs no UI change. Keep the return shapes in `app/shared/schemas.py`. What Prof. Zhang asked for and where the UI meets it: `docs/ui_requirements_checklist.md`. Design sources: `docs/inspiration.md`.

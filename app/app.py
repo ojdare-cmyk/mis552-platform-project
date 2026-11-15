@@ -1,96 +1,69 @@
-"""FixFair app shell.
-Each tab calls one feature module in app/features/. Cached demo mode needs no API key."""
+"""FixFair: Tucson home repair marketplace. MIS 552 Platform Project, Group 1.
+
+Entry point. Run from the repo root:
+    streamlit run app/app.py
+Cached demo mode needs no API key. Live mode reads OPENAI_API_KEY from the environment.
+
+Pages live in app/app_pages/ (one per feature, in demo order). Shared UI pieces live in
+app/ui/components.py; cached stand-ins for unfinished features live in app/ui/demo_runs.py.
+"""
+import os
 import sys
 from pathlib import Path
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import streamlit as st
-from app.shared import data
-from app.shared.governance import license_check, redact
-from app.features.safety_triage import triage
-from app.features.find_pro import search_pros, price_range
 
-st.set_page_config(page_title="FixFair", page_icon=":material/handyman:", layout="wide")
+from app.ui.components import STEPS, load_all
 
-@st.cache_data
-def load():
-    return data.sample_jobs(), data.pros(), data.past_jobs()
+st.set_page_config(page_title="FixFair", page_icon=":material/home_repair_service:", layout="wide")
 
-jobs, pros, past = load()
+# ---- session state, initialised once, shared by every page ---------------------------------
+jobs, pros, past = load_all()
+st.session_state.setdefault("job_id", jobs[0].job_id)
+st.session_state.setdefault("visited", set())
+st.session_state.setdefault("plan_status", {})      # job_id -> "pending" | "approved" | "rejected"
+st.session_state.setdefault("traces", {})           # job_id -> list[TraceStep]
+st.session_state.setdefault("holds", [])            # mock slot holds (never real)
+st.session_state.setdefault("deals", {})            # job_id -> negotiation result
+st.session_state.setdefault("deposits", [])         # mock deposits, only after a person approves
 
+LIVE = bool(os.environ.get("OPENAI_API_KEY"))
+
+# ---- navigation: top bar, in the order of the demo -----------------------------------------
+home = st.Page("app_pages/home.py", title="Start here", icon=":material/home:", default=True)
+pages = [home] + [st.Page(f, title=f"{t}", icon=ic) for f, t, ch, ic in STEPS]
+nav = st.navigation(pages, position="top")
+for (f, *_), pg in zip(STEPS, pages[1:]):     # mark the page being opened now, so the sidebar is current
+    if nav.url_path == pg.url_path:
+        st.session_state.visited.add(f)
+
+# ---- sidebar: app identity, mode, and the one global choice (which job we are following) ---
 with st.sidebar:
-    st.title("FixFair")
-    st.caption("Tucson home repair marketplace")
-    st.badge("Cached demo mode, sample data", icon=":material/cloud_off:", color="gray")
-    st.caption("MIS 552 Group 1: Dami, Sruti, Reid, Sharaan")
+    st.markdown("## :material/home_repair_service: FixFair")
+    st.caption("Tucson home repair, scoped and priced fairly")
+    if LIVE:
+        st.badge("Live mode: key found in environment", icon=":material/bolt:", color="orange")
+    else:
+        st.badge("Cached demo mode: no API key", icon=":material/cloud_off:", color="gray")
 
-SEV = {"emergency": "red", "urgent": "orange", "routine": "blue"}
+    st.selectbox(
+        "Job we are following",
+        [j.job_id for j in jobs],
+        key="job_id",
+        format_func=lambda jid: next(f"{j.job_id} · {j.issue}" for j in jobs if j.job_id == jid),
+        help="Every page works on this job, so you can watch one request travel through all five features.",
+    )
 
-tabs = st.tabs([":material/photo_camera: Snap & Scope", ":material/health_and_safety: Safety check",
-                ":material/search: Find a pro", ":material/smart_toy: Booking agent",
-                ":material/handshake: Negotiate", ":material/policy: Trust & governance"])
+    st.markdown("**Demo path**")
+    visited = st.session_state.visited
+    for f, t, ch, ic in STEPS:
+        done = f in visited
+        st.page_link(f, label=f"{ch}  {t}", icon=":material/check_circle:" if done else ic)
+    st.progress(len([s for s in STEPS if s[0] in visited]) / len(STEPS),
+                text=f"{len([s for s in STEPS if s[0] in visited])} of {len(STEPS)} steps visited")
 
-with tabs[0]:
-    st.subheader("Snap & Scope (Ch. 2)")
-    st.caption("Today: sample job cards. Next: a photo plus one sentence goes to a vision model.")
-    card = st.selectbox("Sample job", jobs, format_func=lambda j: f"{j.job_id}: {j.description}")
-    st.session_state.card = card
-    with st.container(border=True):
-        st.markdown(f"**{card.issue}**")
-        with st.container(horizontal=True):
-            st.badge(card.trade, icon=":material/build:")
-            st.badge(card.severity, color=SEV[card.severity])
-            st.badge(f"ZIP {card.zip_code}", color="gray")
-            for f in card.safety_flags:
-                st.badge(f"Safety: {f}", icon=":material/warning:", color="red")
-        st.caption(f"About {card.est_hours:g} hours. Parts: {', '.join(card.parts) or 'none'}")
+    st.caption("MIS 552 Group 1: Dami, Sruti, Reid, Sharaan. Synthetic data and mock tools only.")
 
-with tabs[1]:
-    st.subheader("Safety & Triage (Ch. 3)")
-    st.caption("Today: rule-based stand-in. Next: few-shot JSON labels plus an LLM judge.")
-    card = st.session_state.card
-    r = triage(card)
-    with st.container(border=True):
-        st.markdown(f"**{card.issue}**")
-        st.badge(r.label, color="red" if r.label == "emergency" else "green")
-        st.write(r.reason)
-        if r.label == "emergency":
-            st.error("No DIY advice. This job goes to a licensed pro only.", icon=":material/block:")
-
-with tabs[2]:
-    st.subheader("Find a pro + fair price (Ch. 4)")
-    st.caption("Today: same-trade match and quartile price range. Next: BM25 + embeddings and RAG.")
-    card = st.session_state.card
-    pr = price_range(card, past)
-    if pr:
-        st.metric("Fair price range", f"${pr.low:,.0f} to ${pr.high:,.0f}")
-        with st.expander(f"Based on {len(pr.comparables)} past Tucson jobs"):
-            st.table([{"Job": j.job_id, "Issue": j.issue, "ZIP": j.zip_code, "Price": f"${j.final_price:,.0f}"}
-                      for j in past if j.job_id in pr.comparables])
-    for p, why in search_pros(card, pros):
-        with st.container(border=True):
-            st.markdown(f"**{p.name}**  ·  {p.rating} :material/star:  ·  ${p.hourly_rate}/hr")
-            st.badge("ROC licensed" if p.licensed_roc else "No ROC license",
-                     color="green" if p.licensed_roc else "orange")
-            st.caption(f"Why this match: {why}")
-
-with tabs[3]:
-    st.subheader("Booking agent (Ch. 5)")
-    st.info("Plan, human approval, then a ReAct loop over five mock tools with a trace timeline. Arrives Nov 9 to 15.",
-            icon=":material/schedule:")
-
-with tabs[4]:
-    st.subheader("Quote negotiation (Ch. 6)")
-    st.info("A homeowner agent and a pro agent settle the quote; approval gate before the mock deposit. Arrives Nov 16 to 22.",
-            icon=":material/schedule:")
-    st.markdown("**The license gate already works:**")
-    price = st.number_input("Agreed price ($)", value=1200, step=50)
-    licensed = st.toggle("Pro holds an ROC license", value=False)
-    ok, msg = license_check(price, licensed)
-    (st.success if ok else st.error)(msg)
-
-with tabs[5]:
-    st.subheader("Trust & governance (Ch. 7)")
-    st.caption("PII redaction runs before every model call.")
-    txt = st.text_area("Try it", "Call me at 520-555-0134 or jo@example.com, I'm at 1200 Speedway Blvd.")
-    st.code(redact(txt), language=None)
+nav.run()

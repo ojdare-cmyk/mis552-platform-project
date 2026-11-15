@@ -6,3 +6,5 @@ pandas
 sentence-transformers
 faiss-cpu
 rank-bm25
+altair
+pytest   # only for tests/test_ui.py
