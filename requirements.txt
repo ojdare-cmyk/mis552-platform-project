@@ -1,5 +1,5 @@
 # Starting set. Pin versions once the app runs.
-streamlit>=1.50
+streamlit>=1.67   # the UI uses st.title(icon=...); 1.58 fails, 1.67 passes every test
 openai>=1.40
 pydantic>=2.7
 pandas
@@ -7,4 +7,5 @@ sentence-transformers
 faiss-cpu
 rank-bm25
 altair
-pytest   # only for tests/test_ui.py
+pytest   # tests/
+# scripts/make_photos.py only (photos are already committed): diffusers, torch

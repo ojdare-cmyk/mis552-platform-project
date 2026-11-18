@@ -1,0 +1,20 @@
+[
+ {"rule_id": "LR1", "title": "Who needs a license",
+  "text": "In Arizona, anyone who builds, alters, repairs or improves a structure for pay must hold a Registrar of Contractors (ROC) license unless an exemption applies. FixFair treats every pro without licensed_roc = true as unlicensed.",
+  "source": "Team summary of A.R.S. 32-1101 and 32-1151. Not legal advice."},
+ {"rule_id": "LR2", "title": "The handyman exemption and the $1,000 limit",
+  "text": "Unlicensed work is allowed only when the whole job, labor plus materials, is under $1,000. FixFair blocks any deal at or over $1,000 with an unlicensed pro (LICENSE_LIMIT in app/shared/governance.py).",
+  "source": "Team summary of A.R.S. 32-1121(A)(14). Not legal advice."},
+ {"rule_id": "LR3", "title": "Permits remove the exemption",
+  "text": "If the job needs a building permit, the handyman exemption does not apply at any price. Panel upgrades, water heater replacement, new circuits and full AC system replacement usually need a permit in Tucson, so FixFair routes them to licensed pros only.",
+  "source": "Team summary of A.R.S. 32-1121(A)(14). Not legal advice."},
+ {"rule_id": "LR4", "title": "No splitting a job",
+  "text": "A large job may not be split into several invoices under $1,000 to stay inside the exemption. FixFair checks the agreed total for one job, not each line item.",
+  "source": "Team summary of A.R.S. 32-1121(A)(14). Not legal advice."},
+ {"rule_id": "LR5", "title": "Unlicensed pros must say so",
+  "text": "An unlicensed pro who advertises must state that they are not a licensed contractor. A bio that claims a license the pro does not hold is a false claim and goes to the trust and safety review queue.",
+  "source": "Team summary of A.R.S. 32-1121(A)(14)(c). Not legal advice."},
+ {"rule_id": "LR6", "title": "Safety jobs are licensed-only on FixFair",
+  "text": "FixFair policy, stricter than the law: any job with a safety flag (gas, sparking, exposed wire, smoke, carbon monoxide, structural) goes to licensed pros only and never gets DIY advice, whatever the price.",
+  "source": "FixFair platform policy (team decision)."}
+]

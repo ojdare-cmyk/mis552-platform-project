@@ -51,8 +51,14 @@ def load_all():
     return data.sample_jobs(), data.pros(), data.past_jobs()
 
 
-def current_job() -> JobCard:
+def all_jobs() -> list[JobCard]:
+    """Recorded sample jobs plus any card the user scoped on the Snap & scope page this session."""
     jobs, _, _ = load_all()
+    return jobs + list(st.session_state.get("custom_cards", {}).values())
+
+
+def current_job() -> JobCard:
+    jobs = all_jobs()
     jid = st.session_state.get("job_id", jobs[0].job_id)
     return next((j for j in jobs if j.job_id == jid), jobs[0])
 

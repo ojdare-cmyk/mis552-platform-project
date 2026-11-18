@@ -4,286 +4,1060 @@
   "trade": "plumbing",
   "issue": "Leaking sink trap",
   "zip_code": "85705",
-  "final_price": 320.0
+  "final_price": 320.0,
+  "description": "Replaced the P-trap and washers under a kitchen sink that dripped into the cabinet.",
+  "hours": 1.5,
+  "labor_cost": 172.0,
+  "parts_cost": 148.0,
+  "parts": [
+   "P-trap",
+   "washers"
+  ],
+  "pro_id": "P15",
+  "date": "2025-03-31",
+  "license_required": false
  },
  {
   "job_id": "H002",
   "trade": "plumbing",
   "issue": "Running toilet",
   "zip_code": "85704",
-  "final_price": 202.0
+  "final_price": 202.0,
+  "description": "Replaced the flapper and fill valve on a toilet that ran all night.",
+  "hours": 1.0,
+  "labor_cost": 109.0,
+  "parts_cost": 93.0,
+  "parts": [
+   "flapper",
+   "fill valve"
+  ],
+  "pro_id": "P01",
+  "date": "2025-03-01",
+  "license_required": false
  },
  {
   "job_id": "H003",
   "trade": "plumbing",
   "issue": "Leaking faucet",
   "zip_code": "85712",
-  "final_price": 412.0
+  "final_price": 412.0,
+  "description": "Replaced cartridge and O-rings on a dripping single-handle faucet.",
+  "hours": 1.5,
+  "labor_cost": 202.0,
+  "parts_cost": 210.0,
+  "parts": [
+   "cartridge",
+   "O-rings"
+  ],
+  "pro_id": "P16",
+  "date": "2025-04-26",
+  "license_required": false
  },
  {
   "job_id": "H004",
   "trade": "plumbing",
   "issue": "Leaking sink trap",
   "zip_code": "85705",
-  "final_price": 346.0
+  "final_price": 346.0,
+  "description": "Replaced the P-trap and washers under a kitchen sink that dripped into the cabinet.",
+  "hours": 1.5,
+  "labor_cost": 180.0,
+  "parts_cost": 166.0,
+  "parts": [
+   "P-trap",
+   "washers"
+  ],
+  "pro_id": "P02",
+  "date": "2025-05-12",
+  "license_required": false
  },
  {
   "job_id": "H005",
   "trade": "plumbing",
   "issue": "Leaking faucet",
   "zip_code": "85710",
-  "final_price": 382.0
+  "final_price": 382.0,
+  "description": "Replaced cartridge and O-rings on a dripping single-handle faucet.",
+  "hours": 1.5,
+  "labor_cost": 164.0,
+  "parts_cost": 218.0,
+  "parts": [
+   "cartridge",
+   "O-rings"
+  ],
+  "pro_id": "P01",
+  "date": "2025-06-17",
+  "license_required": false
  },
  {
   "job_id": "H006",
   "trade": "plumbing",
   "issue": "Leaking faucet",
   "zip_code": "85719",
-  "final_price": 356.0
+  "final_price": 356.0,
+  "description": "Replaced cartridge and O-rings on a dripping single-handle faucet.",
+  "hours": 1.5,
+  "labor_cost": 180.0,
+  "parts_cost": 176.0,
+  "parts": [
+   "cartridge",
+   "O-rings"
+  ],
+  "pro_id": "P02",
+  "date": "2025-07-25",
+  "license_required": false
  },
  {
   "job_id": "H007",
   "trade": "plumbing",
   "issue": "Clogged drain",
   "zip_code": "85745",
-  "final_price": 317.0
+  "final_price": 317.0,
+  "description": "Cleared a slow shower drain with a cable auger and cleaned the trap.",
+  "hours": 1.0,
+  "labor_cost": 125.0,
+  "parts_cost": 192.0,
+  "parts": [
+   "drain cover"
+  ],
+  "pro_id": "P19",
+  "date": "2025-04-18",
+  "license_required": false
  },
  {
   "job_id": "H008",
   "trade": "plumbing",
   "issue": "Clogged drain",
   "zip_code": "85701",
-  "final_price": 209.0
+  "final_price": 209.0,
+  "description": "Cleared a slow shower drain with a cable auger and cleaned the trap.",
+  "hours": 1.0,
+  "labor_cost": 109.0,
+  "parts_cost": 100.0,
+  "parts": [
+   "drain cover"
+  ],
+  "pro_id": "P01",
+  "date": "2025-04-09",
+  "license_required": false
  },
  {
   "job_id": "H009",
   "trade": "electrical",
   "issue": "Breaker trips",
   "zip_code": "85716",
-  "final_price": 146.0
+  "final_price": 146.0,
+  "description": "Traced a kitchen circuit overload, moved the microwave to its own 20A circuit.",
+  "hours": 1.5,
+  "labor_cost": 120.0,
+  "parts_cost": 26.0,
+  "parts": [
+   "20A breaker",
+   "12-gauge wire"
+  ],
+  "pro_id": "P22",
+  "date": "2025-03-25",
+  "license_required": false
  },
  {
   "job_id": "H010",
   "trade": "electrical",
   "issue": "Dead outlet",
   "zip_code": "85710",
-  "final_price": 199.0
+  "final_price": 199.0,
+  "description": "Found a tripped upstream GFCI and replaced a worn outlet.",
+  "hours": 0.75,
+  "labor_cost": 86.0,
+  "parts_cost": 113.0,
+  "parts": [
+   "outlet"
+  ],
+  "pro_id": "P04",
+  "date": "2025-03-10",
+  "license_required": false
  },
  {
   "job_id": "H011",
   "trade": "electrical",
   "issue": "Ceiling fan install",
   "zip_code": "85716",
-  "final_price": 157.0
+  "final_price": 157.0,
+  "description": "Installed a ceiling fan on a new fan-rated box, reused the light switch.",
+  "hours": 1.25,
+  "labor_cost": 139.0,
+  "parts_cost": 18.0,
+  "parts": [
+   "fan-rated box"
+  ],
+  "pro_id": "P05",
+  "date": "2025-05-31",
+  "license_required": false
  },
  {
   "job_id": "H012",
   "trade": "electrical",
   "issue": "Dead outlet",
   "zip_code": "85712",
-  "final_price": 222.0
+  "final_price": 222.0,
+  "description": "Found a tripped upstream GFCI and replaced a worn outlet.",
+  "hours": 0.75,
+  "labor_cost": 60.0,
+  "parts_cost": 162.0,
+  "parts": [
+   "outlet"
+  ],
+  "pro_id": "P22",
+  "date": "2025-03-28",
+  "license_required": false
  },
  {
   "job_id": "H013",
   "trade": "electrical",
   "issue": "Breaker trips",
   "zip_code": "85704",
-  "final_price": 149.0
+  "final_price": 149.0,
+  "description": "Traced a kitchen circuit overload, moved the microwave to its own 20A circuit.",
+  "hours": 1.0,
+  "labor_cost": 122.0,
+  "parts_cost": 27.0,
+  "parts": [
+   "20A breaker",
+   "12-gauge wire"
+  ],
+  "pro_id": "P23",
+  "date": "2025-06-04",
+  "license_required": false
  },
  {
   "job_id": "H014",
   "trade": "electrical",
   "issue": "Dead outlet",
   "zip_code": "85705",
-  "final_price": 364.0
+  "final_price": 364.0,
+  "description": "Found a tripped upstream GFCI and replaced a worn outlet.",
+  "hours": 0.75,
+  "labor_cost": 60.0,
+  "parts_cost": 304.0,
+  "parts": [
+   "outlet"
+  ],
+  "pro_id": "P22",
+  "date": "2025-06-01",
+  "license_required": false
  },
  {
   "job_id": "H015",
   "trade": "electrical",
   "issue": "Ceiling fan install",
   "zip_code": "85745",
-  "final_price": 136.0
+  "final_price": 136.0,
+  "description": "Installed a ceiling fan on a new fan-rated box, reused the light switch.",
+  "hours": 1.0,
+  "labor_cost": 118.0,
+  "parts_cost": 18.0,
+  "parts": [
+   "fan-rated box"
+  ],
+  "pro_id": "P20",
+  "date": "2025-03-02",
+  "license_required": false
  },
  {
   "job_id": "H016",
   "trade": "electrical",
   "issue": "Breaker trips",
   "zip_code": "85745",
-  "final_price": 172.0
+  "final_price": 172.0,
+  "description": "Traced a kitchen circuit overload, moved the microwave to its own 20A circuit.",
+  "hours": 1.25,
+  "labor_cost": 152.0,
+  "parts_cost": 20.0,
+  "parts": [
+   "20A breaker",
+   "12-gauge wire"
+  ],
+  "pro_id": "P23",
+  "date": "2025-04-27",
+  "license_required": false
  },
  {
   "job_id": "H017",
   "trade": "hvac",
   "issue": "Capacitor replacement",
   "zip_code": "85716",
-  "final_price": 488.0
+  "final_price": 488.0,
+  "description": "Replaced a bulged dual-run capacitor on the AC condenser; system cooling again.",
+  "hours": 1.0,
+  "labor_cost": 143.0,
+  "parts_cost": 345.0,
+  "parts": [
+   "dual-run capacitor"
+  ],
+  "pro_id": "P09",
+  "date": "2025-09-09",
+  "license_required": false
  },
  {
   "job_id": "H018",
   "trade": "hvac",
   "issue": "Capacitor replacement",
   "zip_code": "85745",
-  "final_price": 744.0
+  "final_price": 744.0,
+  "description": "Replaced a bulged dual-run capacitor on the AC condenser; system cooling again.",
+  "hours": 1.0,
+  "labor_cost": 105.0,
+  "parts_cost": 639.0,
+  "parts": [
+   "dual-run capacitor"
+  ],
+  "pro_id": "P27",
+  "date": "2025-12-03",
+  "license_required": false
  },
  {
   "job_id": "H019",
   "trade": "hvac",
   "issue": "AC not cooling",
   "zip_code": "85701",
-  "final_price": 341.0
+  "final_price": 341.0,
+  "description": "Diagnosed warm air: failed contactor and low airflow. Replaced the contactor and filter.",
+  "hours": 2.0,
+  "labor_cost": 292.0,
+  "parts_cost": 49.0,
+  "parts": [
+   "contactor",
+   "filter"
+  ],
+  "pro_id": "P07",
+  "date": "2025-11-21",
+  "license_required": false
  },
  {
   "job_id": "H020",
   "trade": "hvac",
   "issue": "AC not cooling",
   "zip_code": "85716",
-  "final_price": 282.0
+  "final_price": 282.0,
+  "description": "Diagnosed warm air: failed contactor and low airflow. Replaced the contactor and filter.",
+  "hours": 1.75,
+  "labor_cost": 256.0,
+  "parts_cost": 26.0,
+  "parts": [
+   "contactor",
+   "filter"
+  ],
+  "pro_id": "P07",
+  "date": "2025-10-22",
+  "license_required": false
  },
  {
   "job_id": "H021",
   "trade": "hvac",
   "issue": "Thermostat swap",
   "zip_code": "85704",
-  "final_price": 458.0
+  "final_price": 458.0,
+  "description": "Swapped an old thermostat for a programmable one and tested heat and cool.",
+  "hours": 1.0,
+  "labor_cost": 146.0,
+  "parts_cost": 312.0,
+  "parts": [
+   "thermostat"
+  ],
+  "pro_id": "P07",
+  "date": "2025-08-12",
+  "license_required": false
  },
  {
   "job_id": "H022",
   "trade": "hvac",
   "issue": "Capacitor replacement",
   "zip_code": "85712",
-  "final_price": 251.0
+  "final_price": 251.0,
+  "description": "Replaced a bulged dual-run capacitor on the AC condenser; system cooling again.",
+  "hours": 1.0,
+  "labor_cost": 143.0,
+  "parts_cost": 108.0,
+  "parts": [
+   "dual-run capacitor"
+  ],
+  "pro_id": "P09",
+  "date": "2025-10-27",
+  "license_required": false
  },
  {
   "job_id": "H023",
   "trade": "hvac",
   "issue": "Capacitor replacement",
   "zip_code": "85719",
-  "final_price": 586.0
+  "final_price": 586.0,
+  "description": "Replaced a bulged dual-run capacitor on the AC condenser; system cooling again.",
+  "hours": 1.0,
+  "labor_cost": 138.0,
+  "parts_cost": 448.0,
+  "parts": [
+   "dual-run capacitor"
+  ],
+  "pro_id": "P28",
+  "date": "2025-07-11",
+  "license_required": false
  },
  {
   "job_id": "H024",
   "trade": "hvac",
   "issue": "Thermostat swap",
   "zip_code": "85745",
-  "final_price": 580.0
+  "final_price": 580.0,
+  "description": "Swapped an old thermostat for a programmable one and tested heat and cool.",
+  "hours": 1.0,
+  "labor_cost": 98.0,
+  "parts_cost": 482.0,
+  "parts": [
+   "thermostat"
+  ],
+  "pro_id": "P08",
+  "date": "2025-06-06",
+  "license_required": false
  },
  {
   "job_id": "H025",
   "trade": "appliance",
   "issue": "Dishwasher drain clog",
   "zip_code": "85710",
-  "final_price": 149.0
+  "final_price": 149.0,
+  "description": "Cleared a clogged dishwasher drain hose and filter; tested a full cycle.",
+  "hours": 1.0,
+  "labor_cost": 75.0,
+  "parts_cost": 74.0,
+  "parts": [
+   "drain hose"
+  ],
+  "pro_id": "P12",
+  "date": "2025-06-25",
+  "license_required": false
  },
  {
   "job_id": "H026",
   "trade": "appliance",
   "issue": "Dryer not heating",
   "zip_code": "85704",
-  "final_price": 316.0
+  "final_price": 316.0,
+  "description": "Replaced a blown thermal fuse and heating element on an electric dryer.",
+  "hours": 1.5,
+  "labor_cost": 141.0,
+  "parts_cost": 175.0,
+  "parts": [
+   "thermal fuse",
+   "heating element"
+  ],
+  "pro_id": "P10",
+  "date": "2025-02-16",
+  "license_required": false
  },
  {
   "job_id": "H027",
   "trade": "appliance",
   "issue": "Dishwasher drain clog",
   "zip_code": "85719",
-  "final_price": 110.0
+  "final_price": 110.0,
+  "description": "Cleared a clogged dishwasher drain hose and filter; tested a full cycle.",
+  "hours": 1.0,
+  "labor_cost": 72.0,
+  "parts_cost": 38.0,
+  "parts": [
+   "drain hose"
+  ],
+  "pro_id": "P29",
+  "date": "2025-04-29",
+  "license_required": false
  },
  {
   "job_id": "H028",
   "trade": "appliance",
   "issue": "Dishwasher drain clog",
   "zip_code": "85719",
-  "final_price": 301.0
+  "final_price": 301.0,
+  "description": "Cleared a clogged dishwasher drain hose and filter; tested a full cycle.",
+  "hours": 1.0,
+  "labor_cost": 75.0,
+  "parts_cost": 226.0,
+  "parts": [
+   "drain hose"
+  ],
+  "pro_id": "P12",
+  "date": "2025-04-20",
+  "license_required": false
  },
  {
   "job_id": "H029",
   "trade": "appliance",
   "issue": "Fridge ice maker",
   "zip_code": "85710",
-  "final_price": 216.0
+  "final_price": 216.0,
+  "description": "Replaced the ice maker water inlet valve; ice production restored.",
+  "hours": 1.0,
+  "labor_cost": 89.0,
+  "parts_cost": 127.0,
+  "parts": [
+   "inlet valve"
+  ],
+  "pro_id": "P30",
+  "date": "2025-03-19",
+  "license_required": false
  },
  {
   "job_id": "H030",
   "trade": "appliance",
   "issue": "Dishwasher drain clog",
   "zip_code": "85710",
-  "final_price": 239.0
+  "final_price": 239.0,
+  "description": "Cleared a clogged dishwasher drain hose and filter; tested a full cycle.",
+  "hours": 1.0,
+  "labor_cost": 68.0,
+  "parts_cost": 171.0,
+  "parts": [
+   "drain hose"
+  ],
+  "pro_id": "P31",
+  "date": "2025-06-21",
+  "license_required": false
  },
  {
   "job_id": "H031",
   "trade": "appliance",
   "issue": "Fridge ice maker",
   "zip_code": "85705",
-  "final_price": 215.0
+  "final_price": 215.0,
+  "description": "Replaced the ice maker water inlet valve; ice production restored.",
+  "hours": 1.0,
+  "labor_cost": 68.0,
+  "parts_cost": 147.0,
+  "parts": [
+   "inlet valve"
+  ],
+  "pro_id": "P31",
+  "date": "2025-04-19",
+  "license_required": false
  },
  {
   "job_id": "H032",
   "trade": "appliance",
   "issue": "Dishwasher drain clog",
   "zip_code": "85712",
-  "final_price": 242.0
+  "final_price": 242.0,
+  "description": "Cleared a clogged dishwasher drain hose and filter; tested a full cycle.",
+  "hours": 1.0,
+  "labor_cost": 75.0,
+  "parts_cost": 167.0,
+  "parts": [
+   "drain hose"
+  ],
+  "pro_id": "P12",
+  "date": "2025-06-02",
+  "license_required": false
  },
  {
   "job_id": "H033",
   "trade": "handyman",
   "issue": "Door rehang",
   "zip_code": "85705",
-  "final_price": 174.0
+  "final_price": 174.0,
+  "description": "Rehung a sagging interior door, new hinges and strike plate.",
+  "hours": 1.5,
+  "labor_cost": 93.0,
+  "parts_cost": 81.0,
+  "parts": [
+   "hinges",
+   "strike plate"
+  ],
+  "pro_id": "P14",
+  "date": "2025-05-21",
+  "license_required": false
  },
  {
   "job_id": "H034",
   "trade": "handyman",
   "issue": "Drywall patch",
   "zip_code": "85704",
-  "final_price": 243.0
+  "final_price": 243.0,
+  "description": "Patched a doorknob hole in drywall, textured and painted to match.",
+  "hours": 1.5,
+  "labor_cost": 93.0,
+  "parts_cost": 150.0,
+  "parts": [
+   "drywall patch",
+   "texture"
+  ],
+  "pro_id": "P14",
+  "date": "2025-04-29",
+  "license_required": false
  },
  {
   "job_id": "H035",
   "trade": "handyman",
   "issue": "Door rehang",
   "zip_code": "85701",
-  "final_price": 159.0
+  "final_price": 159.0,
+  "description": "Rehung a sagging interior door, new hinges and strike plate.",
+  "hours": 1.5,
+  "labor_cost": 96.0,
+  "parts_cost": 63.0,
+  "parts": [
+   "hinges",
+   "strike plate"
+  ],
+  "pro_id": "P13",
+  "date": "2025-04-01",
+  "license_required": false
  },
  {
   "job_id": "H036",
   "trade": "handyman",
   "issue": "Door rehang",
   "zip_code": "85716",
-  "final_price": 174.0
+  "final_price": 174.0,
+  "description": "Rehung a sagging interior door, new hinges and strike plate.",
+  "hours": 1.5,
+  "labor_cost": 82.0,
+  "parts_cost": 92.0,
+  "parts": [
+   "hinges",
+   "strike plate"
+  ],
+  "pro_id": "P32",
+  "date": "2025-04-22",
+  "license_required": false
  },
  {
   "job_id": "H037",
   "trade": "handyman",
   "issue": "Door rehang",
   "zip_code": "85705",
-  "final_price": 109.0
+  "final_price": 109.0,
+  "description": "Rehung a sagging interior door, new hinges and strike plate.",
+  "hours": 1.5,
+  "labor_cost": 96.0,
+  "parts_cost": 13.0,
+  "parts": [
+   "hinges",
+   "strike plate"
+  ],
+  "pro_id": "P13",
+  "date": "2025-05-21",
+  "license_required": false
  },
  {
   "job_id": "H038",
   "trade": "handyman",
   "issue": "Drywall patch",
   "zip_code": "85745",
-  "final_price": 154.0
+  "final_price": 154.0,
+  "description": "Patched a doorknob hole in drywall, textured and painted to match.",
+  "hours": 1.5,
+  "labor_cost": 96.0,
+  "parts_cost": 58.0,
+  "parts": [
+   "drywall patch",
+   "texture"
+  ],
+  "pro_id": "P13",
+  "date": "2025-05-09",
+  "license_required": false
  },
  {
   "job_id": "H039",
   "trade": "handyman",
   "issue": "Drywall patch",
   "zip_code": "85710",
-  "final_price": 254.0
+  "final_price": 254.0,
+  "description": "Patched a doorknob hole in drywall, textured and painted to match.",
+  "hours": 1.5,
+  "labor_cost": 90.0,
+  "parts_cost": 164.0,
+  "parts": [
+   "drywall patch",
+   "texture"
+  ],
+  "pro_id": "P35",
+  "date": "2025-06-23",
+  "license_required": false
  },
  {
   "job_id": "H040",
   "trade": "handyman",
   "issue": "Door rehang",
   "zip_code": "85705",
-  "final_price": 86.0
+  "final_price": 86.0,
+  "description": "Rehung a sagging interior door, new hinges and strike plate.",
+  "hours": 1.25,
+  "labor_cost": 72.0,
+  "parts_cost": 14.0,
+  "parts": [
+   "hinges",
+   "strike plate"
+  ],
+  "pro_id": "P33",
+  "date": "2025-01-22",
+  "license_required": false
  },
  {
   "job_id": "H041",
   "trade": "hvac",
   "issue": "AC system replacement",
   "zip_code": "85712",
-  "final_price": 7800.0
+  "final_price": 7800.0,
+  "description": "Replaced an 18-year-old 3-ton split system: condenser, air handler and line set. Permit pulled.",
+  "hours": 10.0,
+  "labor_cost": 1380.0,
+  "parts_cost": 6420.0,
+  "parts": [
+   "condenser",
+   "air handler",
+   "line set"
+  ],
+  "pro_id": "P28",
+  "date": "2025-09-11",
+  "license_required": true
+ },
+ {
+  "job_id": "H042",
+  "trade": "roofing",
+  "issue": "Monsoon roof leak",
+  "zip_code": "85710",
+  "final_price": 640.0,
+  "description": "Found and sealed a failed roof penetration after a monsoon storm; replaced damaged underlayment.",
+  "hours": 3.0,
+  "labor_cost": 285.0,
+  "parts_cost": 355.0,
+  "parts": [
+   "underlayment",
+   "roof sealant"
+  ],
+  "pro_id": "P36",
+  "date": "2025-11-10",
+  "license_required": false
+ },
+ {
+  "job_id": "H043",
+  "trade": "roofing",
+  "issue": "Monsoon roof leak",
+  "zip_code": "85718",
+  "final_price": 820.0,
+  "description": "Found and sealed a failed roof penetration after a monsoon storm; replaced damaged underlayment.",
+  "hours": 3.0,
+  "labor_cost": 210.0,
+  "parts_cost": 610.0,
+  "parts": [
+   "underlayment",
+   "roof sealant"
+  ],
+  "pro_id": "P40",
+  "date": "2025-07-13",
+  "license_required": false
+ },
+ {
+  "job_id": "H044",
+  "trade": "roofing",
+  "issue": "Monsoon roof leak",
+  "zip_code": "85706",
+  "final_price": 495.0,
+  "description": "Found and sealed a failed roof penetration after a monsoon storm; replaced damaged underlayment.",
+  "hours": 3.0,
+  "labor_cost": 276.0,
+  "parts_cost": 219.0,
+  "parts": [
+   "underlayment",
+   "roof sealant"
+  ],
+  "pro_id": "P39",
+  "date": "2025-11-13",
+  "license_required": false
+ },
+ {
+  "job_id": "H045",
+  "trade": "roofing",
+  "issue": "Cracked or missing roof tiles",
+  "zip_code": "85742",
+  "final_price": 455.0,
+  "description": "Replaced cracked and slipped clay tiles and re-fastened the course.",
+  "hours": 2.5,
+  "labor_cost": 238.0,
+  "parts_cost": 217.0,
+  "parts": [
+   "clay tiles",
+   "tile clips"
+  ],
+  "pro_id": "P36",
+  "date": "2025-08-17",
+  "license_required": false
+ },
+ {
+  "job_id": "H046",
+  "trade": "roofing",
+  "issue": "Cracked or missing roof tiles",
+  "zip_code": "85750",
+  "final_price": 590.0,
+  "description": "Replaced cracked and slipped clay tiles and re-fastened the course.",
+  "hours": 2.5,
+  "labor_cost": 230.0,
+  "parts_cost": 360.0,
+  "parts": [
+   "clay tiles",
+   "tile clips"
+  ],
+  "pro_id": "P39",
+  "date": "2025-08-02",
+  "license_required": false
+ },
+ {
+  "job_id": "H047",
+  "trade": "roofing",
+  "issue": "Flat roof recoat",
+  "zip_code": "85713",
+  "final_price": 3850.0,
+  "description": "Power-washed and recoated a flat roof with two coats of elastomeric. Over the $1,000 limit, licensed roofer.",
+  "hours": 12.0,
+  "labor_cost": 1056.0,
+  "parts_cost": 2794.0,
+  "parts": [
+   "elastomeric coating",
+   "fabric tape"
+  ],
+  "pro_id": "P38",
+  "date": "2025-08-27",
+  "license_required": true
+ },
+ {
+  "job_id": "H048",
+  "trade": "roofing",
+  "issue": "Roof flashing repair",
+  "zip_code": "85704",
+  "final_price": 710.0,
+  "description": "Resealed and replaced rusted flashing around a chimney and a vent stack.",
+  "hours": 3.0,
+  "labor_cost": 315.0,
+  "parts_cost": 395.0,
+  "parts": [
+   "flashing",
+   "roof sealant"
+  ],
+  "pro_id": "P37",
+  "date": "2025-11-12",
+  "license_required": false
+ },
+ {
+  "job_id": "H049",
+  "trade": "plumbing",
+  "issue": "Water heater replacement",
+  "zip_code": "85741",
+  "final_price": 1720.0,
+  "description": "Removed a failed 40-gallon gas water heater and installed a new one with a new gas valve and expansion tank. Permit pulled.",
+  "hours": 6.0,
+  "labor_cost": 654.0,
+  "parts_cost": 1066.0,
+  "parts": [
+   "40-gal water heater",
+   "expansion tank",
+   "gas valve"
+  ],
+  "pro_id": "P01",
+  "date": "2025-07-20",
+  "license_required": true
+ },
+ {
+  "job_id": "H050",
+  "trade": "plumbing",
+  "issue": "Water heater replacement",
+  "zip_code": "85711",
+  "final_price": 1890.0,
+  "description": "Removed a failed 40-gallon gas water heater and installed a new one with a new gas valve and expansion tank. Permit pulled.",
+  "hours": 6.0,
+  "labor_cost": 654.0,
+  "parts_cost": 1236.0,
+  "parts": [
+   "40-gal water heater",
+   "expansion tank",
+   "gas valve"
+  ],
+  "pro_id": "P01",
+  "date": "2025-06-04",
+  "license_required": true
+ },
+ {
+  "job_id": "H051",
+  "trade": "plumbing",
+  "issue": "Garbage disposal jam",
+  "zip_code": "85704",
+  "final_price": 165.0,
+  "description": "Freed a jammed disposal with the hex key and reset the overload; no parts needed.",
+  "hours": 0.75,
+  "labor_cost": 90.0,
+  "parts_cost": 75.0,
+  "parts": [],
+  "pro_id": "P02",
+  "date": "2025-01-19",
+  "license_required": false
+ },
+ {
+  "job_id": "H052",
+  "trade": "plumbing",
+  "issue": "Gas valve replacement",
+  "zip_code": "85745",
+  "final_price": 340.0,
+  "description": "Shut off gas, replaced a leaking gas shutoff valve at the water heater and leak-tested the line.",
+  "hours": 2.0,
+  "labor_cost": 240.0,
+  "parts_cost": 100.0,
+  "parts": [
+   "gas valve",
+   "flex connector"
+  ],
+  "pro_id": "P02",
+  "date": "2025-02-17",
+  "license_required": false
+ },
+ {
+  "job_id": "H053",
+  "trade": "electrical",
+  "issue": "Sparking outlet",
+  "zip_code": "85705",
+  "final_price": 225.0,
+  "description": "Replaced a scorched outlet and a loose backstabbed connection; checked the circuit.",
+  "hours": 1.0,
+  "labor_cost": 111.0,
+  "parts_cost": 114.0,
+  "parts": [
+   "outlet",
+   "faceplate"
+  ],
+  "pro_id": "P05",
+  "date": "2025-03-20",
+  "license_required": false
+ },
+ {
+  "job_id": "H054",
+  "trade": "electrical",
+  "issue": "Sparking outlet",
+  "zip_code": "85730",
+  "final_price": 260.0,
+  "description": "Replaced a scorched outlet and a loose backstabbed connection; checked the circuit.",
+  "hours": 1.0,
+  "labor_cost": 111.0,
+  "parts_cost": 149.0,
+  "parts": [
+   "outlet",
+   "faceplate"
+  ],
+  "pro_id": "P05",
+  "date": "2025-01-24",
+  "license_required": false
+ },
+ {
+  "job_id": "H055",
+  "trade": "electrical",
+  "issue": "Panel upgrade",
+  "zip_code": "85713",
+  "final_price": 2650.0,
+  "description": "Upgraded a 100A panel to 200A with new breakers. Permit and utility coordination.",
+  "hours": 10.0,
+  "labor_cost": 1030.0,
+  "parts_cost": 1620.0,
+  "parts": [
+   "200A panel",
+   "breakers"
+  ],
+  "pro_id": "P06",
+  "date": "2025-07-19",
+  "license_required": true
+ },
+ {
+  "job_id": "H056",
+  "trade": "hvac",
+  "issue": "Evaporative cooler service",
+  "zip_code": "85713",
+  "final_price": 210.0,
+  "description": "Spring start-up of a swamp cooler: new pads, pump and belt, cleaned the reservoir.",
+  "hours": 1.25,
+  "labor_cost": 161.0,
+  "parts_cost": 49.0,
+  "parts": [
+   "cooler pads",
+   "pump",
+   "belt"
+  ],
+  "pro_id": "P24",
+  "date": "2025-12-10",
+  "license_required": false
+ },
+ {
+  "job_id": "H057",
+  "trade": "hvac",
+  "issue": "Evaporative cooler service",
+  "zip_code": "85706",
+  "final_price": 185.0,
+  "description": "Spring start-up of a swamp cooler: new pads, pump and belt, cleaned the reservoir.",
+  "hours": 1.5,
+  "labor_cost": 138.0,
+  "parts_cost": 47.0,
+  "parts": [
+   "cooler pads",
+   "pump",
+   "belt"
+  ],
+  "pro_id": "P25",
+  "date": "2025-12-02",
+  "license_required": false
+ },
+ {
+  "job_id": "H058",
+  "trade": "hvac",
+  "issue": "AC system replacement",
+  "zip_code": "85748",
+  "final_price": 9400.0,
+  "description": "Replaced an 18-year-old 3-ton split system: condenser, air handler and line set. Permit pulled.",
+  "hours": 10.0,
+  "labor_cost": 1430.0,
+  "parts_cost": 7970.0,
+  "parts": [
+   "condenser",
+   "air handler",
+   "line set"
+  ],
+  "pro_id": "P09",
+  "date": "2025-11-25",
+  "license_required": true
+ },
+ {
+  "job_id": "H059",
+  "trade": "appliance",
+  "issue": "Washer not draining",
+  "zip_code": "85711",
+  "final_price": 215.0,
+  "description": "Removed a sock from the washer drain pump and replaced the pump filter.",
+  "hours": 1.0,
+  "labor_cost": 72.0,
+  "parts_cost": 143.0,
+  "parts": [
+   "pump filter"
+  ],
+  "pro_id": "P29",
+  "date": "2025-01-20",
+  "license_required": false
+ },
+ {
+  "job_id": "H060",
+  "trade": "handyman",
+  "issue": "TV mount",
+  "zip_code": "85741",
+  "final_price": 160.0,
+  "description": "Mounted a 65-inch TV on a tilting bracket into studs, hid the cables.",
+  "hours": 1.5,
+  "labor_cost": 96.0,
+  "parts_cost": 64.0,
+  "parts": [
+   "tilting bracket"
+  ],
+  "pro_id": "P13",
+  "date": "2025-01-26",
+  "license_required": false
  }
 ]

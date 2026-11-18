@@ -9,8 +9,8 @@ Every part is open. Pick the one you want:
 
 | Part | Chapter | File(s) | Claimed by |
 |---|---|---|---|
-| Snap & Scope (photo to job card) | 2 | `app/features/snap_scope.py` | open |
-| Synthetic data and photos | all | `data/`, `app/shared/data.py` | open |
+| Snap & Scope (photo to job card) | 2 | `app/features/snap_scope.py` | Reid |
+| Synthetic data and photos | all | `data/`, `app/shared/data.py`, `scripts/` | Reid |
 | Safety & Triage + judge | 3 | `app/features/safety_triage.py` | open |
 | Find a Pro + Fair Price | 4 | `app/features/find_pro.py` | open |
 | Booking Agent | 5 | `app/features/booking_agent.py` | open |
