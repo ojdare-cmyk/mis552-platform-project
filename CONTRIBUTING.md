@@ -14,7 +14,7 @@ Every part is open. Pick the one you want:
 | Safety & Triage + judge | 3 | `app/features/safety_triage.py` | Reid |
 | Find a Pro + Fair Price | 4 | `app/features/find_pro.py` | open |
 | Booking Agent | 5 | `app/features/booking_agent.py` | Reid |
-| Quote Negotiation | 6 | `app/features/negotiation.py` | open |
+| Quote Negotiation | 6 | `app/features/negotiation.py` | Reid |
 | Governance layer | 7 | `app/shared/governance.py`, `app/shared/llm.py` | Reid |
 | App shell and integration | all | `app/app.py` | open |
 | Proposal and report assembly | all | `docs/` | open |

@@ -1,5 +1,5 @@
-"""Ch. 6 Quote Negotiation: a homeowner agent and a pro agent over one shared deal, a license gate,
-an approval gate before the mock deposit, and a monitoring view."""
+"""Ch. 6 Quote Negotiation (issue #4): a homeowner agent and a pro agent (app/features/negotiation.py) over one
+shared deal, a license gate, an approval gate before the mock deposit, and a monitoring view."""
 import altair as alt
 import pandas as pd
 import streamlit as st
@@ -21,7 +21,7 @@ st.session_state.setdefault("neg_log", [])
 st.title("Negotiate", icon=":material/handshake:")
 with st.container(horizontal=True, gap="small"):
     st.badge("Ch. 6: multi-agent, two sides", icon=":material/school:", color="primary")
-    st.badge("Cached replay; real agents with issue #4", icon=":material/construction:", color="gray")
+    st.badge("Two LLM agents, code guardrails", icon=":material/smart_toy:", color="violet")
 st.caption("Two agents with their own system prompts, one for the homeowner and one for the pro, trade offers over "
            "one shared deal. Code, not the agents, checks the Arizona license rule. Then a person approves the deposit.")
 interactions_row([(4, "the fair price range opens the bidding; the agreed price goes through the license gate")])
@@ -53,11 +53,10 @@ with tab_deal:
     if held and held["pro_id"] == pro.pro_id:
         st.badge(f"Pro and slot handed over by the booking agent: {held['slot']}", icon=":material/input:", color="violet")
 
-    try:
-        turns = negotiation.negotiate(Deal(job_id=card.job_id, pro_id=pro.pro_id, price=low, scope=card.issue,
-                                           when=held["slot"] if held else "to agree"), price_anchor=low, rounds=rounds)
-    except NotImplementedError:
-        turns = demo_runs.negotiate_script(card, pro, low, high, max_rounds=int(rounds))
+    turns = negotiation.negotiate(Deal(job_id=card.job_id, pro_id=pro.pro_id, price=low, scope=card.issue,
+                                       when=held["slot"] if held else "to agree"), price_anchor=low,
+                                  rounds=int(rounds), ceiling=high, card=card, pro=pro, comps=comp_ids)
+    st.caption(f"Source: {turns[0].get('source', 'scripted replay')}")
 
     agreed = next((t for t in turns if t.get("agreed")), None)
     final_price = agreed["price"] if agreed else None
@@ -83,7 +82,13 @@ with tab_deal:
                         st.badge(f"${t['price']:,}", color="blue" if t["side"] == "homeowner" else "orange")
                     if t.get("agreed"):
                         st.badge("Agreed", icon=":material/handshake:", color="green")
+                    if t.get("guardrail"):
+                        st.badge("Guardrail", icon=":material/shield:", color="red", help=t["guardrail"])
+                    if t.get("screened"):
+                        st.badge("Screened", icon=":material/filter_alt:", color="orange", help=t["screened"])
                 st.write(md(t["text"]))
+                if t.get("guardrail"):
+                    st.caption(md(f"Code guardrail: {t['guardrail']}"))
 
     with deal_col:
         st.subheader("Shared deal", icon=":material/description:")
