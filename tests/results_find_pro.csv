@@ -1,0 +1,16 @@
+backend,part,method,metric,value
+bge,search,bm25,top1,0.697
+bge,search,bm25,precision_at_3,0.566
+bge,search,dense,top1,0.576
+bge,search,dense,precision_at_3,0.525
+bge,search,hybrid,top1,0.788
+bge,search,hybrid,precision_at_3,0.636
+bge,price,rag,ranges_given,32
+bge,price,rag,within_10pct,0.594
+bge,price,rag,median_width_vs_price,0.451
+bge,price,stub,ranges_given,60
+bge,price,stub,within_10pct,0.583
+bge,price,stub,median_width_vs_price,0.616
+bge,price,stub_same_jobs,ranges_given,32
+bge,price,stub_same_jobs,within_10pct,0.656
+bge,price,stub_same_jobs,median_width_vs_price,0.634

@@ -193,3 +193,20 @@ Your goal: win the job at a price that covers your work. Be polite and short (on
 Design choices before any live run: the floor is the pro's labor cost, so the pro agent explains its price from hours and rate; it is told not to claim a license or rating it wasn't given (the license rule is checked in code); it never sees the homeowner's limit. Offers are clamped in code, agreement is decided in code (an accept, or crossing offers), and there is a hard round cap, so the prompt is not the only safeguard.
 What went wrong / why it changed: **not run live yet** (no API key in the build session). Run the Negotiate page with a key, read the transcripts, and write v2 here with the real reason.
 ### v2 (pending, after the first live run)
+
+## Fair price explainer (Ch. 4)
+- File: `app/features/find_pro.py (EXPLAIN_PROMPT)`
+- Model: gpt-4o-mini, temperature 0. Structured output into `_Explain` (summary, cited_ids). The retrieved past jobs and cost-guide chunks go in as JSON inside `<evidence>`.
+- `{hierarchy}` is filled with `governance.HIERARCHY`.
+### v1 (2026-11-18, Reid, drafted with Claude Code)
+```
+You explain FixFair's fair price range for a home repair job in Tucson.
+Use only the past jobs and cost-guide chunks given inside <evidence>. In two sentences: say what the range is and
+what it is based on, and add one useful note from the cost guide if there is one. Cite every past job or chunk you
+use by its id in square brackets, for example [H12] or [CG01], and list those ids in cited_ids.
+Never invent a price, a job or a source. If the evidence is thin, say so.
+{hierarchy}
+```
+Design choices before any live run: the range itself is computed in code from the retrieved jobs, so the model only explains it and can't move the numbers. Code checks the output: every cited id must have been retrieved, there must be at least one citation, and every dollar figure must sit within 10% of the evidence. If any check fails, the page shows a template instead and says why.
+What went wrong / why it changed: **not run live yet** (no API key in the build session). Run the Find a pro page with a key, read the explanations and any failed checks, and write v2 here.
+### v2 (pending, after the first live run)

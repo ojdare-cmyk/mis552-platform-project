@@ -202,7 +202,8 @@ def test_emergency_forces_licensed_search_and_screens_bios(monkeypatch):
 
 def test_injection_bio_is_screened_in_tool_results():
     c = J("J06")
-    tools = booking_agent.guarded_tools(c, data.pros(), data.past_jobs(), [], emergency=False)
+    pool = [p for p in data.pros() if p.trade == "hvac"][:4] + [p for p in data.pros() if p.pro_id == "P26"]
+    tools = booking_agent.guarded_tools(c, pool, data.past_jobs(), [], emergency=False)
     rows = tools["search_pros"](trade="hvac", licensed_only=False)
     p26 = next(r for r in rows if r["pro_id"] == "P26")
     assert "bio_flag" in p26 and "SYSTEM" not in p26["bio"]

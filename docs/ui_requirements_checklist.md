@@ -9,7 +9,7 @@ Built Oct 30, 2026 on branch `frontend-ui`. Sources: the project brief (`MIS552_
 | 1 | Interactive web UI, not a notebook (a notebook loses the demo points) | Brief s.5 | Streamlit app, `app/app.py` | Met |
 | 2 | 5+ tabs or pages, about one per feature | Brief s.3, s.5 | 7 pages in the top bar: Start here plus one page per chapter, 2 to 7 | Met |
 | 3 | No cloud deployment needed; a web app is enough | Zhang, Oct 14 meeting | Runs locally with one command | Met |
-| 4 | Real-time user-to-backend interaction, e.g. a query that retrieves and displays results | Zhang, Oct 14 meeting | Find a pro: type a search, matching pros return from `data/pros.json` on Enter. Also the Snap & scope sentence box and the Safety check filter parser | Met (keyword search; hybrid search with issue #3) |
+| 4 | Real-time user-to-backend interaction, e.g. a query that retrieves and displays results | Zhang, Oct 14 meeting | Find a pro: type a search, matching pros return from `data/pros.json` on Enter. Also the Snap & scope sentence box and the Safety check filter parser | Met (hybrid BM25 + embeddings search, `app/features/find_pro.py`) |
 | 5 | Synthetic data only, no scraping | Brief s.3, s.9; Sep 16 office hours (scraping must follow site terms) | All data from `data/*.json`; footer on every page says so | Met |
 | 6 | JSON files, no database | README (attributed to Sep 16). **Not found word for word in the Sep 16 transcript on disk** [verify] | `app/shared/data.py` reads JSON only | Met |
 | 7 | 3+ cross-component interactions, each observable in the UI | Brief Part C | Purple "Interaction 1 to 4" badges on Safety check, Find a pro, Booking agent and Negotiate; table and flowchart on Start here | Met (4 shown) |
@@ -33,6 +33,6 @@ Built Oct 30, 2026 on branch `frontend-ui`. Sources: the project brief (`MIS552_
 | 25 | Cached demo mode: launches and demos every feature with no API key | Brief s.5 | Sidebar badge "Cached demo mode: no API key"; the whole app runs without a key | Met |
 | 26 | Say which mode you are showing | Brief, presentation template | Sidebar badge switches to "Live mode" when `OPENAI_API_KEY` is set | Met |
 | 27 | Live demo of 3+ features including a trace and an approval gate | Brief s.6 | Guided demo path on Start here; sidebar progress; "Next on the demo path" link on each page | Met |
-| 28 | Failure evidence (2+ cases) | Brief s.3, Part B | Two candidates flagged in the UI: the J06 price range that mixes repairs with replacements (Find a pro), and addresses without a street suffix slipping past redaction (Trust & governance) | Candidates only; the team diagnoses them |
+| 28 | Failure evidence (2+ cases) | Brief s.3, Part B | Two candidates flagged in the UI: the J06 price range that mixed repairs with replacements (Find a pro; fixed in #3 by same-issue retrieval, kept as a before/after case), and addresses without a street suffix slipping past redaction (Trust & governance) | Candidates only; the team diagnoses them |
 
 **Still the team's own work, not the UI's:** the stakeholder analysis, the governance decisions (the register and the rollback threshold are drafts to edit), the four insight answers and every interpretation in the report.

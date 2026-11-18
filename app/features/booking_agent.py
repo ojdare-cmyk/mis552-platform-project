@@ -32,7 +32,7 @@ TOOLS = ["search_pros", "check_availability", "get_price_range", "check_license"
 
 TOOL_SPECS = [
     {"type": "function", "function": {
-        "name": "search_pros", "description": "Find pros in a trade, best rated first. Returns id, name, rating, "
+        "name": "search_pros", "description": "Find pros in a trade, best match for this job first (hybrid search). Returns id, name, rating, "
         "license status, hourly rate and a screened bio.",
         "parameters": {"type": "object", "properties": {
             "trade": {"type": "string", "enum": ["plumbing", "electrical", "hvac", "appliance", "handyman", "roofing"]},
