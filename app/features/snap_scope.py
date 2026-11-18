@@ -265,6 +265,9 @@ def _live_call(photo_bytes: bytes | None, sentence: str, zip_code: str) -> dict:
                  messages=[{"role": "system", "content": SYSTEM_PROMPT.format(issues=", ".join(known_issues()))},
                            {"role": "user", "content": content}])
     msg = resp.choices[0].message
+    if resp.usage:
+        from app.shared import llm
+        llm.log_usage("snap_scope", {"input": resp.usage.prompt_tokens, "output": resp.usage.completion_tokens})
     if msg.parsed is None:
         raise RuntimeError(f"model refused or returned no card: {getattr(msg, 'refusal', '')}")
     return msg.parsed.model_dump()

@@ -6,7 +6,7 @@
 |---|---|
 | Team | Dami Ojo, Sruti Bandlamuri, Reid Pomerich, Sharaan Thayanithi (D2L Group 1) |
 | Course | MIS 552 AI for Digital Platforms, Fall 2026, Prof. Hong Zhang |
-| Status | Topic locked Oct 26. Proposal draft in `docs/`. App shell runs in cached mode. **Snap & Scope (#2) works**: live vision call with a key, recorded runs or a keyword baseline without. **Data (#7) done**: 40 pros, 60 past jobs, 35 cost-guide chunks, 6 license rules, 31 photos, 35 gold test jobs. |
+| Status | Topic locked Oct 26. Proposal draft in `docs/`. App shell runs in cached mode. **Snap & Scope (#2) works**: live vision call with a key, recorded runs or a keyword baseline without. **Data (#7) done**: 40 pros, 60 past jobs, 35 cost-guide chunks, 6 license rules, 31 photos, 35 gold test jobs. **Safety & Triage (#5), Booking Agent (#6) and Governance (#8) work** on one model gateway (`app/shared/llm.py`): live with a key, recorded runs or rule/scripted fallbacks without one. |
 | Topic status | **Locked Oct 26.** FixFair (A) over TrialBridge (B): Sharaan, Reid and Dami for A. To confirm with Prof. Zhang at office hours Wed Oct 28. |
 | Proposal | One page, required, ungraded. D2L group dropbox "Platform Project Proposal" closes **Sun Nov 8, 11:59 PM**. The brief says Nov 1. **Team target: post by Sun Nov 1.** |
 | Final | Report PDF, code and slides due **Sun Dec 13, 11:59 PM**. Presentations Mon Dec 7 or Wed Dec 9. |
@@ -138,6 +138,7 @@ streamlit run app/app.py          # cached mode, no key needed
 export OPENAI_API_KEY=...          # live mode only
 python -m pytest tests/ -q             # headless check: every page, both gates, the step cap, Snap & Scope, data
 python tests/eval_snap_scope.py        # Snap & Scope accuracy on the gold set (dev and holdout splits)
+python tests/eval_triage.py            # triage accuracy, emergency recall, unsafe DIY labels
 ```
 
 The UI (branch `frontend-ui`) has seven pages: Start here, then one per chapter from 2 to 7. Pages call the owner's function in `app/features/` first and fall back to a cached replay in `app/ui/demo_runs.py` only while that function still raises `NotImplementedError`, so replacing a stub needs no UI change. Keep the return shapes in `app/shared/schemas.py`. What Prof. Zhang asked for and where the UI meets it: `docs/ui_requirements_checklist.md`. Design sources: `docs/inspiration.md`.
