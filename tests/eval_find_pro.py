@@ -5,10 +5,14 @@
 
 1. Search: each gold job's homeowner sentence is the query (no trade filter, no hint). A hit is a pro in the
    gold trade. Reports top-1 accuracy and precision@3 for BM25 alone, embeddings alone and the hybrid.
-   Nothing in the search was tuned on these jobs, so dev and holdout are pooled.
+   Nothing in the search was tuned on these jobs, so dev and holdout are pooled; the hybrid is also reported
+   per split as a check.
 2. Fair price: leave-one-out over data/past_jobs.json. Each past job is priced from the other 59, and we check
    whether its real price is within 10% of the range. Compared with the old stub (every job in the same trade),
    on all jobs and on just the jobs where the RAG version gives a range.
+   rag_hours_adjusted is an experiment we did not ship: each comparable's labor is rescaled to the job's hours
+   (parts + labor/hour x hours), using the job's real hours. It does not help on this data: hours barely vary
+   within an issue, and most of the spread is parts cost.
 Results go to tests/results_find_pro.csv.
 """
 import csv
@@ -34,6 +38,12 @@ def search_eval(pros):
             top1 += hits[0].pro.trade == g["trade"]
             p3 += sum(m.pro.trade == g["trade"] for m in hits) / 3
         out[mode] = (top1 / len(gold), p3 / len(gold), len(gold))
+    for split in ("dev", "holdout"):
+        sub = [g for g in gold if g.get("split") == split]
+        hits = [fp.hybrid_search(g["sentence"], pros, k=3) for g in sub]
+        out[f"hybrid_{split}"] = (sum(h[0].pro.trade == g["trade"] for h, g in zip(hits, sub)) / len(sub),
+                                  sum(sum(m.pro.trade == g["trade"] for m in h) / 3 for h, g in zip(hits, sub))
+                                  / len(sub), len(sub))
     return out
 
 
@@ -46,8 +56,21 @@ def stub_range(card, past):
     return q[0], q[-1]
 
 
+def hours_adjusted_range(card, past, hours):
+    """The experiment: rescale each comparable's labor to this job's hours, keep its parts."""
+    raw = {r["job_id"]: r for r in data.raw("past_jobs")}
+    comps = fp.retrieve_comparables(card, past)
+    if len(comps) < 2:
+        return None
+    prices = sorted(raw[j.job_id]["parts_cost"] + raw[j.job_id]["labor_cost"] / raw[j.job_id]["hours"] * hours
+                    for j, _ in comps)
+    q = quantiles(prices, n=4) if len(prices) >= 4 else [prices[0], prices[-1]]
+    return q[0], q[-1]
+
+
 def price_eval(past):
-    res = {"rag": [], "stub": []}
+    hours = {r["job_id"]: r["hours"] for r in data.raw("past_jobs")}
+    res = {"rag": [], "stub": [], "rag_hours_adjusted": []}
     for j in past:
         rest = [x for x in past if x.job_id != j.job_id]
         card = JobCard(job_id=j.job_id, description="", zip_code=j.zip_code, trade=j.trade, issue=j.issue,
@@ -55,6 +78,7 @@ def price_eval(past):
         pr = fp.price_range(card, rest)
         res["rag"].append((j, (pr.low, pr.high) if pr else None))
         res["stub"].append((j, stub_range(card, rest)))
+        res["rag_hours_adjusted"].append((j, hours_adjusted_range(card, rest, hours[j.job_id])))
     covered = {j.job_id for j, r in res["rag"] if r}
     res["stub_same_jobs"] = [(j, r) for j, r in res["stub"] if j.job_id in covered]   # apples to apples
     summary = {}
@@ -78,7 +102,7 @@ if __name__ == "__main__":
     p = price_eval(past)
     print("\nFair price, leave-one-out over past jobs")
     for name, m in p.items():
-        print(f"  {name:14s} ranges {m['ranges_given']}/{m['of']}   real price within 10% of range "
+        print(f"  {name:18s} ranges {m['ranges_given']}/{m['of']}   real price within 10% of range "
               f"{m['within_10pct']:.0%}   median width {m['median_width_vs_price']:.0%} of the price")
     with open(ROOT / "tests" / "results_find_pro.csv", "w", newline="") as f:
         w = csv.writer(f)

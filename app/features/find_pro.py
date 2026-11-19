@@ -3,7 +3,8 @@ cited comparables.
 
 Hybrid search
     hybrid_search(query, pros, ...) ranks pros with two retrievers and fuses them:
-    - BM25 (rank_bm25) over each pro's trade, name and screened bio: exact words such as "P-trap" or "breaker".
+    - BM25 (rank_bm25) over each pro's trade, name, screened bio and the issues it has completed on FixFair
+      (from past_jobs): exact words such as "P-trap" or "breaker".
     - Dense embeddings: meaning, so "dripping tap" finds a pro whose bio says "leaks and faucets".
     Reciprocal rank fusion (RRF, k=60) merges the two rankings, plus a small rating prior and a same-ZIP bonus.
     Each result says why it matched (words, semantic rank, trade, rating, license, ZIP).
@@ -116,9 +117,24 @@ class Match:
     terms: list[str] = field(default_factory=list)
 
 
+@lru_cache(maxsize=1)
+def _job_history() -> dict[str, tuple[str, ...]]:
+    """pro_id -> issues that pro has completed on FixFair (platform records, not pro-written text)."""
+    from app.shared import data
+
+    out: dict[str, set[str]] = {}
+    for j in data.raw("past_jobs"):
+        if j.get("pro_id"):
+            out.setdefault(j["pro_id"], set()).add(j["issue"])
+    return {k: tuple(sorted(v)) for k, v in out.items()}
+
+
 def _pro_doc(p: Pro) -> str:
+    """Trade, name, screened bio and the issues the pro has actually fixed on FixFair (document expansion:
+    a pro who has done "Capacitor replacement" matches "AC capacitor" even if the bio never says it)."""
     bio, _ = screen_untrusted(p.bio)
-    return f"{p.trade} {p.name}. {bio}"
+    done = _job_history().get(p.pro_id, ())
+    return f"{p.trade} {p.name}. {bio}" + (f" Completed jobs: {'; '.join(done)}." if done else "")
 
 
 def _ranks(scores) -> list[int]:
@@ -160,6 +176,10 @@ def hybrid_search(query: str, pros: list[Pro], k: int = 5, trade: str | None = N
         why = []
         if terms:
             why.append("matched words: " + ", ".join(terms[:4]))
+        overlap = {d: len(set(_tokens(d)) & set(q)) for d in _job_history().get(p.pro_id, ())}
+        done = sorted((d for d, n in overlap.items() if n), key=lambda d: -overlap[d])
+        if done:
+            why.append("has done: " + ", ".join(done[:2]))
         why.append(f"close in meaning (rank {de_r[i]} of {len(pool)})")
         why.append(f"{p.trade}{' (the trade your words point to)' if trade_hint == p.trade else ''}, rated {p.rating}")
         why.append("ROC licensed" if p.licensed_roc else "no ROC license")

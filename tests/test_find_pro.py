@@ -134,3 +134,11 @@ def test_bge_backend_when_cached():
         pytest.skip("bge-small is not in the local Hugging Face cache")
     assert out.returncode == 0, out.stderr[-500:]
     assert last.split(",") == ["hvac"] * 3
+
+
+def test_completed_jobs_are_searchable_and_explained():
+    """Document expansion: a pro's completed FixFair jobs are indexed, and the why line says so."""
+    done = next(j for j in data.raw("past_jobs") if j["issue"] == "Capacitor replacement")["pro_id"]
+    hits = fp.hybrid_search("capacitor replacement", data.pros(), k=3, trade="hvac")
+    m = next(m for m in hits if m.pro.pro_id == done)
+    assert "has done: Capacitor replacement" in m.why and "capacitor" in m.terms
