@@ -32,10 +32,15 @@ with left:
             st.caption("Read as:")
             for k, v in parsed.items():
                 st.badge(f"{k} = {v}", color="blue")
-    results = find_pro.hybrid_search(query, pros, k=4, trade_hint=parsed.get("trade"), zip_code=parsed.get("zip"))
+    fused = find_pro.hybrid_search(query, pros, k=8, trade_hint=parsed.get("trade"), zip_code=parsed.get("zip"))
+    reranked, rr_source = find_pro.rerank(query, fused, top_n=5)
+    results = reranked[:4]
     backend = {"bge": "bge-small embeddings (local)", "tfidf": "TF-IDF + LSA stand-in (embedding model not found)"}
-    st.caption(f"Ranked by BM25 and {backend[find_pro.embed_backend()]}, fused with reciprocal rank fusion. "
+    index = {"faiss": "a FAISS inner-product index", "numpy": "numpy (faiss-cpu not installed)"}
+    st.caption(f"Ranked by BM25 and {backend[find_pro.embed_backend()]} searched with "
+               f"{index[find_pro.dense_index()]}, fused with reciprocal rank fusion, then re-ranked. "
                "Bios are screened for injection before they are indexed.")
+    st.caption(f"Re-rank: {rr_source}")
     if not results:
         st.info("No pro matched those words. Try a trade or a fixture, for example 'dishwasher' or 'breaker'.",
                 icon=":material/search_off:")
@@ -44,7 +49,8 @@ with left:
     if results:
         with st.expander("How each retriever ranked them", icon=":material/compare_arrows:"):
             st.dataframe([{"Pro": m.pro.name, "BM25 rank": m.bm25_rank or "no word match",
-                           "Embedding rank": m.dense_rank, "Fused score": round(m.score, 4)} for m in results],
+                           "Embedding rank": m.dense_rank, "Fused score": round(m.score, 4),
+                           "Re-ranked to": m.rerank_rank or "not re-ranked"} for m in results],
                          hide_index=True, width="stretch")
     st.caption(f"{len(results)} of {len(pros)} pros shown. 'Typical quote' is labor only: hourly rate times the "
                f"card's {card.est_hours:g} hours.")
