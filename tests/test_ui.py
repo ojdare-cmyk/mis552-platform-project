@@ -11,7 +11,7 @@ from streamlit.testing.v1 import AppTest
 ROOT = Path(__file__).resolve().parents[1]
 APP = str(ROOT / "app" / "app.py")
 PAGES = ["app_pages/home.py", "app_pages/snap_scope.py", "app_pages/safety.py", "app_pages/find_pro.py",
-         "app_pages/booking.py", "app_pages/negotiate.py", "app_pages/governance.py"]
+         "app_pages/booking.py", "app_pages/negotiate.py", "app_pages/governance.py", "app_pages/market.py"]
 JOBS = ["J01", "J02", "J03", "J04", "J05", "J06"]
 
 
