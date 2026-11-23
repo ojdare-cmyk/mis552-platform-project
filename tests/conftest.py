@@ -3,7 +3,17 @@
 Tests run Find a Pro on the TF-IDF stand-in: fast, no model download, and it avoids loading torch after
 scikit-learn in one process (that can segfault on macOS). tests/test_find_pro.py checks the bge model in a
 separate process when it is cached.
+
+Homeowner memory (app/shared/memory.py) writes to FIXFAIR_STATE_DIR; each test gets a fresh empty folder, so
+tests never touch the repo's state/ folder or each other's memory.
 """
 import os
 
+import pytest
+
 os.environ["FIXFAIR_EMBED"] = "tfidf"
+
+
+@pytest.fixture(autouse=True)
+def fresh_memory(monkeypatch, tmp_path_factory):
+    monkeypatch.setenv("FIXFAIR_STATE_DIR", str(tmp_path_factory.mktemp("state")))

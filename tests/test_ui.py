@@ -69,3 +69,20 @@ def test_license_gate_blocks_then_deposit_after_switch():
     switch[0].click().run()
     _click(at, "Approve deposit")
     assert at.session_state["deposits"], "mock deposit recorded only after approval"
+
+
+def test_new_homeowner_has_no_memory_on_any_page():
+    at = _app()
+    at.session_state["homeowner_id"] = "HO2"
+    for page in PAGES:
+        at.switch_page(page).run()
+        assert not at.exception, (page, [e.value for e in at.exception])
+
+
+def test_booking_hold_is_saved_to_memory():
+    from app.shared import memory
+
+    at = _app()
+    at.switch_page("app_pages/booking.py").run()
+    _click(at, "Approve plan")
+    assert any(i.key == "booked_pro" and i.detail.get("job_id") == "J01" for i in memory.Store("HO1").active())

@@ -6,7 +6,7 @@ from app.features import booking_agent
 from app.features.safety_triage import triage
 from app.shared import llm
 from app.ui.components import (args_line, chapter_footer, current_job, interactions_row, job_card, load_all,
-                               mark_visited, md, next_step_link)
+                               mark_visited, md, memory_store, next_step_link)
 
 PAGE = "app_pages/booking.py"
 mark_visited(PAGE)
@@ -26,7 +26,11 @@ with st.container(horizontal=True, gap="small"):
                       "still runs for real over our JSON files, as in the Chapter 5 lab's mock mode.")
 st.caption("The agent writes a plan and waits. Nothing is searched or held until a person approves. Then it thinks, "
            "calls one tool, reads the result, and repeats, with a hard cap on steps.")
-interactions_row([(3, "search_pros and get_price_range are the Find a pro feature, reused as tools")])
+interactions_row([(3, "search_pros and get_price_range are the Find a pro feature, reused as tools"),
+                  (5, "the agent reads your memory; the hold is saved to it"),
+                  (6, "the agent can suggest a memory; you confirm it")])
+mem = memory_store()
+profile = mem.profile()
 
 top_l, top_r = st.columns([1.4, 1], gap="large")
 with top_r:
@@ -42,6 +46,7 @@ with top_r:
             {"Tool": "check_license", "Kind": "read", "Source": "Governance rule, A.R.S. 32-1121"},
             {"Tool": "check_availability", "Kind": "read", "Source": "Mock calendar"},
             {"Tool": "hold_slot", "Kind": "mock write", "Source": "Session only, nothing real"},
+            {"Tool": "remember_preference", "Kind": "proposal", "Source": "Homeowner memory, waits for you"},
         ]), hide_index=True, width="stretch")
         st.caption(":material/lock: No payment tool on purpose. The deposit runs in our code, after your approval, "
                    "on the Negotiate page.")
@@ -73,12 +78,21 @@ with top_l:
     if status != "approved":
         st.caption("The trace appears here after you approve the plan.")
     else:
-        key = (card.job_id, cap)
+        key = (card.job_id, cap, mem.homeowner_id, mem.paused)
         trace = st.session_state.traces.get(card.job_id)
         if not trace or trace[0] != key:
-            tools = booking_agent.guarded_tools(card, pros, past, st.session_state.holds, emergency)
-            steps = booking_agent.run(card, plan, tools=tools, max_steps=cap, emergency=emergency)
+            tools = booking_agent.guarded_tools(card, pros, past, st.session_state.holds, emergency, memory=mem)
+            steps = booking_agent.run(card, plan, tools=tools, max_steps=cap, emergency=emergency,
+                                      memory_block=mem.context_block(),
+                                      prefer=(profile.get("day"), profile.get("window")))
             st.session_state.traces[card.job_id] = (key, steps)
+            hold = next((h for h in st.session_state.holds if h["job_id"] == card.job_id), None)
+            if steps[-1].kind == "final" and hold:
+                p = next(p for p in pros if p.pro_id == hold["pro_id"])
+                row = mem.write("booked_pro", p.pro_id, f"{card.issue.lower()} with {p.name}, held {hold['slot']}",
+                                "platform", {"job_id": card.job_id})
+                if row["result"] == "active":
+                    st.rerun()          # the sidebar memory panel rendered before this write; refresh it
         steps = st.session_state.traces[card.job_id][1]
         st.caption(f"Source: {steps[0].source}")
 
@@ -115,6 +129,11 @@ with top_l:
                         with st.container(horizontal=True, gap="small"):
                             for slot in res["open_slots"]:
                                 st.badge(slot, icon=":material/schedule:", color="blue")
+                    elif s.tool == "remember_preference":
+                        ok = res.get("result") == "pending"
+                        st.badge("Saved as a suggestion: confirm it in the memory panel" if ok else
+                                 f"Memory write refused: {res.get('reason') or res.get('error')}",
+                                 icon=":material/neurology:", color="violet" if ok else "red")
                     elif s.tool == "hold_slot":
                         st.badge(f"{res['slot']} held (mock)", icon=":material/event_available:", color="green")
             elif s.kind == "final":
@@ -137,10 +156,14 @@ with top_l:
         if steps[-1].kind == "final":
             st.page_link("app_pages/negotiate.py", label="Settle the quote with this pro", icon=":material/handshake:")
 
-with st.expander("Memory (planned)", icon=":material/history:"):
-    st.caption("The Chapter 5 lab stores what the agent learned in a small JSON file and loads it next session "
-               "(preferred pros, usual budget). A FixFair version would remember a landlord's preferred pros. "
-               "Not built yet; counts toward ambition in the brief.")
+with st.expander("Memory: what the agent was told", icon=":material/neurology:", expanded=status == "approved"):
+    st.caption("Long-term memory shared with Find a pro and Negotiate (app/shared/memory.py), as in the Chapter 5 "
+               "lab. It goes into the agent's context inside <homeowner_memory> delimiters. After a hold, our code "
+               "(not the agent) saves the booking. The agent can only suggest a preference, and it waits for you.")
+    st.code(mem.context_block(), language=None)
+    if profile.get("day") or profile.get("window"):
+        st.caption(f"Slot preference from memory: {profile.get('day') or 'any day'}, "
+                   f"{(profile.get('window') or 'any time').lower()}.")
 
 next_step_link(PAGE)
 chapter_footer()

@@ -39,6 +39,8 @@ INTERACTIONS = {
     2: "Job card fields > search query > Find a Pro results",
     3: "Find a Pro search and Fair Price range > tools inside the Booking Agent",
     4: "Fair price range > negotiation anchor; agreed terms > license check before deposit",
+    5: "Booking hold and approved deposit > homeowner memory > personalized search and negotiation limit",
+    6: "Booking agent proposes a memory > homeowner confirms > used in the next session",
 }
 
 
@@ -191,3 +193,47 @@ def next_step_link(current_file: str) -> None:
 
 def chapter_footer() -> None:
     st.caption("Synthetic data, mock tools, no real bookings, messages or payments. MIS 552 Group 1.")
+
+
+# ---- homeowner memory (app/shared/memory.py) -------------------------------------------------
+def memory_store():
+    from app.shared import memory
+
+    return memory.Store(st.session_state.get("homeowner_id", "HO1"))
+
+
+def memory_panel() -> None:
+    """Sidebar popover: see, confirm, delete, pause or clear what FixFair remembers."""
+    from app.shared import memory
+
+    mem = memory_store()
+    pend = mem.pending()
+    label = f"What FixFair remembers ({len(mem.active())})" + (f" · {len(pend)} to confirm" if pend else "")
+    with st.popover(label, icon=":material/neurology:", width="stretch"):
+        st.caption("Shared by Find a pro, the booking agent and Negotiate. Only your own clicks and verified "
+                   "events (a hold, a deposit you approved) are saved directly; agent suggestions wait for you.")
+        for i in pend:
+            with st.container(border=True):
+                st.markdown(md(f":material/help: **{i.text}**"))
+                st.caption(f"Suggested by the {i.source}")
+                c1, c2 = st.columns(2)
+                c1.button("Keep", key=f"mem_ok_{i.id}", icon=":material/check:", type="primary",
+                          on_click=mem.confirm, args=(i.id,), width="stretch")
+                c2.button("Discard", key=f"mem_no_{i.id}", icon=":material/close:", on_click=mem.forget,
+                          args=(i.id,), width="stretch")
+        if mem.paused:
+            st.info("Memory is paused: nothing is read or saved.", icon=":material/pause_circle:")
+        for i in mem.active():
+            c1, c2 = st.columns([5, 1], vertical_alignment="center")
+            icon = ":material/history:" if i.key in memory.HISTORY_KEYS else ":material/tune:"
+            c1.markdown(md(f"{icon} {i.text}"))
+            c2.button("", key=f"mem_del_{i.id}", icon=":material/delete:", help="Forget this", on_click=mem.forget,
+                      args=(i.id,), type="tertiary")
+        if not mem.active() and not mem.paused:
+            st.caption("Nothing remembered yet.")
+        st.toggle("Pause memory", value=mem.paused, key=f"mem_pause_{mem.homeowner_id}",
+                  on_change=lambda: mem.set_paused(st.session_state[f"mem_pause_{mem.homeowner_id}"]))
+        c1, c2 = st.columns(2)
+        c1.button("Forget everything", icon=":material/delete_sweep:", on_click=mem.clear, width="stretch")
+        c2.button("Reset demo", icon=":material/restart_alt:", on_click=mem.reset, width="stretch",
+                  help="Back to the demo homeowner's starting memory.")

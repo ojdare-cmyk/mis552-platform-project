@@ -15,7 +15,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import streamlit as st
 
-from app.ui.components import STEPS, all_jobs, load_all
+from app.shared.memory import homeowners
+from app.ui.components import STEPS, all_jobs, load_all, memory_panel
 
 st.set_page_config(page_title="FixFair", page_icon=":material/home_repair_service:", layout="wide")
 
@@ -29,6 +30,7 @@ st.session_state.setdefault("holds", [])            # mock slot holds (never rea
 st.session_state.setdefault("deals", {})            # job_id -> negotiation result
 st.session_state.setdefault("deposits", [])         # mock deposits, only after a person approves
 st.session_state.setdefault("custom_cards", {})     # job_id -> SnapCard scoped by the user on Snap & scope
+st.session_state.setdefault("homeowner_id", "HO1")   # whose memory every page reads (app/shared/memory.py)
 
 LIVE = bool(os.environ.get("OPENAI_API_KEY"))
 
@@ -57,6 +59,12 @@ with st.sidebar:
         format_func=lambda jid: next(f"{j.job_id} · {j.issue}" for j in followable if j.job_id == jid),
         help="Every page works on this job, so you can watch one request travel through all five features.",
     )
+
+    people = homeowners()
+    st.selectbox("Homeowner", [h["homeowner_id"] for h in people], key="homeowner_id",
+                 format_func=lambda hid: next(h["label"] for h in people if h["homeowner_id"] == hid),
+                 help="Switch to the new homeowner to see every page without memory.")
+    memory_panel()
 
     st.markdown("**Demo path**")
     visited = st.session_state.visited

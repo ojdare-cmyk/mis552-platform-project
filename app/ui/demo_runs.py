@@ -181,7 +181,7 @@ def booking_plan(card: JobCard, emergency: bool) -> list[str]:
     ]
 
 
-def _next_action(step: int, card: JobCard, obs: dict, emergency: bool):
+def _next_action(step: int, card: JobCard, obs: dict, emergency: bool, prefer=None):
     """Scripted THINK step. Arguments are read from real observations, as in the lab's mock mode."""
     if step == 1:
         lic = emergency
@@ -201,8 +201,21 @@ def _next_action(step: int, card: JobCard, obs: dict, emergency: bool):
             return "License rule fails for this pro. Stop and hand back to the person.", None, "escalate"
         return "License rule passes. Check when they are free.", ("check_availability", {"pro_id": top["pro_id"]}), None
     if step == 5:
-        slot = obs["check_availability"]["open_slots"][0]
-        return f"Earliest open slot is {slot}. Hold it (mock only).", ("hold_slot", {"pro_id": top["pro_id"], "slot": slot}), None
+        slots = obs["check_availability"]["open_slots"]
+        day, window = prefer or (None, None)
+        full = [s for s in slots if slot_matches(s, day, window)] if (day or window) else []
+        part = [s for s in slots if slot_matches(s, None, window)] if window else []
+        if full:
+            slot = full[0]
+            why = f"{slot} fits what FixFair remembers ({', '.join(p for p in (day, window) if p)}). Hold it (mock only)."
+        elif part:
+            slot = part[0]
+            why = (f"No {day} slot is open; {slot} is a {window.lower()} slot, which FixFair remembers you prefer. "
+                   "Hold it (mock only).")
+        else:
+            slot = slots[0]
+            why = f"Earliest open slot is {slot}. Hold it (mock only)."
+        return why, ("hold_slot", {"pro_id": top["pro_id"], "slot": slot}), None
     hold = obs["hold_slot"]
     pr = obs["get_price_range"]
     rng = f"${pr['low']:,} to ${pr['high']:,}" if pr.get("low") else "not available"
@@ -211,12 +224,24 @@ def _next_action(step: int, card: JobCard, obs: dict, emergency: bool):
             f"{len(pr['comparables'])} past jobs. Next: settle the quote on the Negotiate page.")
 
 
-def run_agent(card: JobCard, tools: dict, emergency: bool, max_steps: int = 8) -> list[TraceStep]:
-    """THINK > ACT > OBSERVE until a final answer or the hard step cap."""
+def slot_matches(slot: str, day: str | None, window: str | None) -> bool:
+    """'Sat 8 to 10 AM' vs remembered day 'Saturday' and window 'Morning'."""
+    d_ok = not day or slot.startswith(day[:3]) or (day == "Weekend" and slot[:3] in ("Sat", "Sun")) or \
+        (day == "Weekday" and slot[:3] not in ("Sat", "Sun"))
+    start = slot.split(" ", 1)[1] if " " in slot else slot
+    w_ok = not window or {"Morning": "AM" in start.split(" to ")[0] or start.startswith(("8", "9", "10", "11")),
+                          "Afternoon": start.startswith(("12", "1 ", "2", "3", "4")),
+                          "Evening": start.startswith(("5", "6", "7"))}.get(window, True)
+    return bool(d_ok and w_ok)
+
+
+def run_agent(card: JobCard, tools: dict, emergency: bool, max_steps: int = 8,
+              prefer: tuple[str | None, str | None] | None = None) -> list[TraceStep]:
+    """THINK > ACT > OBSERVE until a final answer or the hard step cap. prefer = remembered (day, window)."""
     trace: list[TraceStep] = []
     obs: dict = {}
     for step in range(1, max_steps + 1):
-        thought, call, final = _next_action(step, card, obs, emergency)
+        thought, call, final = _next_action(step, card, obs, emergency, prefer)
         if final == "escalate":
             trace.append(TraceStep(step, "escalate", thought or "", result="Handed back to a person: license rule failed."))
             return trace
