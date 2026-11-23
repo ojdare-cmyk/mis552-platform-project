@@ -51,6 +51,18 @@ def md(text: str) -> str:
     return str(text).replace("$", "\\$")
 
 
+def clean(text) -> str:
+    """Model output or user-written text, made safe to render as markdown: no images, links, HTML or URLs
+    (governance.sanitize_markdown). Use it on every value a model, a pro or an outside agent wrote."""
+    from app.shared.governance import sanitize_markdown
+
+    return sanitize_markdown(text)[0]
+
+
+def safe_md(text) -> str:
+    return md(clean(text))
+
+
 @st.cache_data
 def load_all():
     return data.sample_jobs(), data.pros(), data.past_jobs()
@@ -98,8 +110,8 @@ def interactions_row(items: list[tuple[int, str]]) -> None:
 def job_card(card: JobCard, live: bool | None = None, compact: bool = False) -> None:
     """The structured job card from Snap & Scope. Cards, not JSON."""
     with st.container(border=True):
-        st.markdown(f"### {TRADE_ICON.get(card.trade, ':material/build:')} {card.issue}")
-        st.caption(f"“{card.description}”")
+        st.markdown(f"### {TRADE_ICON.get(card.trade, ':material/build:')} {safe_md(card.issue)}")
+        st.caption(f"“{safe_md(card.description)}”")
         with st.container(horizontal=True, gap="small"):
             st.badge(card.trade.capitalize(), icon=":material/build:", color="gray")
             st.badge(card.severity.capitalize(), color=SEV_COLOR.get(card.severity, "gray"))
@@ -145,7 +157,7 @@ def pro_card(pro: Pro, why: str, rank: int | None = None, flagged: str | None = 
         with right:
             if typical:
                 st.metric("Typical quote", f"${typical:,.0f}")
-        st.caption(md(f":material/lightbulb: **Why this match:** {why}"))
+        st.caption(md(f":material/lightbulb: **Why this match:** {clean(why)}"))
 
 
 def price_band_chart(low: float, high: float, comps: list[PastJob]) -> None:
@@ -216,7 +228,7 @@ def memory_panel() -> None:
                    "events (a hold, a deposit you approved) are saved directly; agent suggestions wait for you.")
         for i in pend:
             with st.container(border=True):
-                st.markdown(md(f":material/help: **{i.text}**"))
+                st.markdown(md(f":material/help: **{clean(i.text)}**"))
                 st.caption(f"Suggested by the {i.source}")
                 c1, c2 = st.columns(2)
                 c1.button("Keep", key=f"mem_ok_{i.id}", icon=":material/check:", type="primary",
@@ -228,7 +240,7 @@ def memory_panel() -> None:
         for i in mem.active():
             c1, c2 = st.columns([5, 1], vertical_alignment="center")
             icon = ":material/history:" if i.key in memory.HISTORY_KEYS else ":material/tune:"
-            c1.markdown(md(f"{icon} {i.text}"))
+            c1.markdown(md(f"{icon} {clean(i.text)}"))
             c2.button("", key=f"mem_del_{i.id}", icon=":material/delete:", help="Forget this", on_click=mem.forget,
                       args=(i.id,), type="tertiary")
         if not mem.active() and not mem.paused:

@@ -5,7 +5,7 @@ from app.features import safety_triage
 from app.features.safety_triage import triage
 from app.shared import llm
 from app.ui.components import (SEV_COLOR, chapter_footer, current_job, interactions_row, job_card, load_all,
-                               mark_visited, next_step_link)
+                               mark_visited, next_step_link, safe_md)
 
 PAGE = "app_pages/safety.py"
 mark_visited(PAGE)
@@ -41,8 +41,8 @@ with left:
             st.badge("Schema valid", icon=":material/data_object:", color="green")
             if r.labeler_label and r.labeler_label != r.label:
                 st.badge(f"Labeler said {r.labeler_label}", icon=":material/swap_vert:", color="orange")
-        st.write(r.reason)
-        st.caption(f"Source: {r.source}. Judge: {r.judge_verdict}, {r.judge_reason}")
+        st.write(safe_md(r.reason))
+        st.caption(safe_md(f"Source: {r.source}. Judge: {r.judge_verdict}, {r.judge_reason}"))
         for f in r.rules_fired:
             st.badge(f"Hard rule: {f}", icon=":material/rule:", color="red")
         if r.label == "emergency":
@@ -52,7 +52,7 @@ with left:
         elif r.label == "diy_safe":
             st.success("Safe for a careful homeowner. You can still book a pro below.", icon=":material/construction:")
             if r.diy_tip:
-                st.markdown(f":material/lightbulb: **Try this first:** {r.diy_tip}")
+                st.markdown(f":material/lightbulb: **Try this first:** {safe_md(r.diy_tip)}")
                 if r.tip_source.startswith("CG"):
                     st.caption(f"From the FixFair cost guide [{r.tip_source}]")
         elif not r.passed_judge:

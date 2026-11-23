@@ -6,7 +6,7 @@ from app.features import booking_agent
 from app.features.safety_triage import triage
 from app.shared import llm
 from app.ui.components import (args_line, chapter_footer, current_job, interactions_row, job_card, load_all,
-                               mark_visited, md, memory_store, next_step_link)
+                               clean, mark_visited, md, memory_store, next_step_link, safe_md)
 
 PAGE = "app_pages/booking.py"
 mark_visited(PAGE)
@@ -99,13 +99,13 @@ with top_l:
         for s in steps:
             if s.kind == "tool":
                 with st.status(f"Step {s.n}  ·  {s.tool}", type="step", state="complete", expanded=s.n <= 2):
-                    st.markdown(md(f":material/psychology: **Thought.** {s.thought}"))
+                    st.markdown(md(f":material/psychology: **Thought.** {clean(s.thought)}"))
                     st.markdown(md(f":material/build: **Action.** `{s.tool}`  ·  {args_line(s.args)}"))
                     st.markdown(":material/visibility: **Observation.**")
                     res = s.result
                     if isinstance(res, dict) and res.get("error"):
                         st.badge("Refused by a code guardrail", icon=":material/block:", color="red")
-                        st.caption(res["error"])
+                        st.caption(safe_md(res["error"]))
                     elif s.tool == "search_pros":
                         df = pd.DataFrame(res)
                         if "bio_flag" in df:
@@ -138,14 +138,14 @@ with top_l:
                         st.badge(f"{res['slot']} held (mock)", icon=":material/event_available:", color="green")
             elif s.kind == "final":
                 with st.status(f"Step {s.n}  ·  final answer", type="step", state="complete", expanded=True):
-                    st.write(md(s.result))
+                    st.write(safe_md(s.result))
             elif s.kind == "escalate":
                 with st.status(f"Step {s.n}  ·  handed back to a person", type="step", state="error", expanded=True):
-                    st.markdown(f":material/psychology: {s.thought}")
-                    st.write(s.result)
+                    st.markdown(f":material/psychology: {safe_md(s.thought)}")
+                    st.write(safe_md(s.result))
             else:
                 with st.status(f"Step {s.n}  ·  step cap reached", type="step", state="error", expanded=True):
-                    st.write(s.thought)
+                    st.write(safe_md(s.thought))
 
         tool_steps = [s for s in steps if s.kind == "tool"]
         with st.container(horizontal=True):

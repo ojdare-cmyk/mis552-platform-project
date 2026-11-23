@@ -39,7 +39,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp_types import ToolAnnotations
 
 from app.shared import memory
-from app.shared.governance import LICENSE_LIMIT, license_check, redact, screen_untrusted
+from app.shared.governance import LICENSE_LIMIT, license_check, redact, sanitize_markdown, screen_untrusted
 
 MAX_CALLS = 25
 READ = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False)
@@ -139,7 +139,7 @@ def build_server(homeowner_id: str = "HO1", client_name: str = "outside agent") 
         label. Returns a job_id to use with the other tools."""
         args = {"description": description, "zip_code": zip_code}
         guard("scope_job", args)
-        kept, removed = screen_untrusted(redact(description))
+        kept, removed = screen_untrusted(sanitize_markdown(redact(description))[0])
         card = snap_scope.scope(None, kept, zip_code)
         label = triage(card).label
         jid = f"MCP-{len(session['jobs']) + 1}"
@@ -253,7 +253,7 @@ def build_server(homeowner_id: str = "HO1", client_name: str = "outside agent") 
             fail("request_hold", args, "Refused by FixFair: safety jobs go to licensed pros only.")
         if slot not in _availability(pro_id):
             fail("request_hold", args, f"{slot!r} is not one of this pro's open slots.")
-        clean_note, removed = screen_untrusted(redact(note))
+        clean_note, removed = screen_untrusted(sanitize_markdown(redact(note))[0])
         req = {"request_id": uuid.uuid4().hex[:8], "homeowner_id": homeowner_id, "client": client_name,
                "session": session["id"], "job_id": job_id, "issue": card.issue, "trade": card.trade,
                "pro_id": pro_id, "pro_name": p.name, "slot": slot, "note": clean_note,

@@ -9,7 +9,7 @@ from app.features import snap_scope
 from app.shared.data import gold_jobs, photo_path
 from app.shared.governance import redact
 from app.ui.components import (SEV_COLOR, TRADE_ICON, chapter_footer, current_job, job_card, load_all, mark_visited,
-                               next_step_link)
+                               next_step_link, safe_md)
 
 PAGE = "app_pages/snap_scope.py"
 mark_visited(PAGE)
@@ -97,12 +97,12 @@ if mode == "My own photo and sentence":
         if card.needs_wider_shot:
             with st.container(border=True):
                 st.markdown("### :material/center_focus_weak: Can you send a clearer photo?")
-                st.write(card.retake_reason)
+                st.write(safe_md(card.retake_reason))
                 with st.container(horizontal=True, gap="small"):
                     st.badge("needs_wider_shot = true", icon=":material/flag:", color="orange")
                     st.badge("Fallback path: card is not sent to pros yet", icon=":material/rule:", color="gray")
             with st.expander("Best guess so far (not sent to pros)", icon=":material/help:"):
-                st.write(f"{card.issue} · {card.trade} · {card.evidence}")
+                st.write(safe_md(f"{card.issue} · {card.trade} · {card.evidence}"))
         else:
             if card.safety_flags and "unclear" in card.source:
                 st.warning("The photo is unclear, but the sentence names a hazard, so the card goes out now. "
@@ -115,7 +115,7 @@ if mode == "My own photo and sentence":
                          else "New issue name: fewer comparables", icon=":material/link:", color="gray",
                          help="Cards that reuse a past-job issue name get same-issue comparables on Find a pro and "
                               "Negotiate.")
-            st.caption(f":material/visibility: **Evidence:** {card.evidence}")
+            st.caption(f":material/visibility: **Evidence:** {safe_md(card.evidence)}")
             if st.button("Follow this job through the demo", icon=":material/arrow_forward:", type="primary",
                          on_click=_follow_new, args=(card,)):
                 st.switch_page("app_pages/safety.py")

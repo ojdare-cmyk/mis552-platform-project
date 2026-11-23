@@ -10,7 +10,7 @@ from app.shared.governance import LICENSE_LIMIT, license_check
 from app.shared.schemas import Deal
 from app.ui import demo_runs
 from app.ui.components import (chapter_footer, current_job, interactions_row, load_all, mark_visited, md,
-                               memory_store, next_step_link)
+                               memory_store, next_step_link, safe_md)
 
 PAGE = "app_pages/negotiate.py"
 mark_visited(PAGE)
@@ -99,7 +99,7 @@ with tab_deal:
                         st.badge("Guardrail", icon=":material/shield:", color="red", help=t["guardrail"])
                     if t.get("screened"):
                         st.badge("Screened", icon=":material/filter_alt:", color="orange", help=t["screened"])
-                st.write(md(t["text"]))
+                st.write(safe_md(t["text"]))
                 if t.get("guardrail"):
                     st.caption(md(f"Code guardrail: {t['guardrail']}"))
 

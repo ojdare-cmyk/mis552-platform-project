@@ -9,7 +9,8 @@ import streamlit as st
 
 from app.features import mcp_demo, mcp_server
 from app.shared.governance import redact
-from app.ui.components import args_line, chapter_footer, interactions_row, mark_visited, md, memory_store, next_step_link
+from app.ui.components import (args_line, chapter_footer, clean, interactions_row, mark_visited, md, memory_store,
+                               next_step_link, safe_md)
 
 PAGE = "app_pages/outside_agents.py"
 ROOT = Path(__file__).resolve().parents[2]
@@ -47,14 +48,14 @@ with tab_demo:
         for i, s in enumerate(steps, 1):
             label = f"Call {i}  ·  {s['tool']}" + ("" if s["ok"] else "  ·  refused")
             with st.status(label, type="step", state="complete" if s["ok"] else "error", expanded=not s["ok"] or i <= 2):
-                st.markdown(md(f":material/psychology: **Assistant.** {s['thought']}"))
+                st.markdown(md(f":material/psychology: **Assistant.** {clean(s['thought'])}"))
                 if s["args"]:
                     shown = {k: redact(v) if isinstance(v, str) else v for k, v in s["args"].items()}
                     st.markdown(md(f":material/build: `{s['tool']}`  ·  {args_line(shown)}"))
                 r = s["result"]
                 if not s["ok"]:
                     st.badge("Refused at FixFair's boundary", icon=":material/block:", color="red")
-                    st.caption(r["error"].replace("Error executing tool request_hold: ", ""))
+                    st.caption(safe_md(r["error"].replace("Error executing tool request_hold: ", "")))
                 elif s["tool"] == "list_tools":
                     with st.container(horizontal=True, gap="small"):
                         for t in r["tools"]:
@@ -67,7 +68,7 @@ with tab_demo:
                     for n in r["notes"]:
                         st.badge(n, icon=":material/visibility_off:", color="orange")
                 elif s["tool"] == "get_preferences":
-                    st.write(md(f"Shared: {r['summary']}"))
+                    st.write(safe_md(f"Shared: {r['summary']}"))
                     st.badge("Withheld: " + ", ".join(r["withheld"]), icon=":material/shield_lock:", color="green",
                              help="The budget is the homeowner's negotiating position; history is private.")
                 elif s["tool"] == "search_pros":
@@ -78,7 +79,7 @@ with tab_demo:
                              color="orange")
                     st.caption(r["message"])
                 else:
-                    st.write(md(r.get("summary") or r.get("message") or json.dumps(r)))
+                    st.write(safe_md(r.get("summary") or r.get("message") or json.dumps(r)))
         st.info("The request is waiting for you in the **Approval queue** tab.", icon=":material/inbox:")
 
 # ---- approval queue ---------------------------------------------------------------------------
@@ -89,9 +90,10 @@ with tab_queue:
         st.info("No hold requests waiting. Run the demo assistant or connect your own.", icon=":material/inbox:")
     for r in pending:
         with st.container(border=True):
-            st.markdown(md(f"**{r['pro_name']}** ({r['pro_id']}) for **{r['issue'].lower()}**, {r['slot']}"))
+            st.markdown(md(f"**{clean(r['pro_name'])}** ({r['pro_id']}) for **{clean(r['issue'].lower())}**, "
+                           f"{clean(r['slot'])}"))
             st.caption(md(f"From: {r['client']} · session {r['session']} · {r['created']}"
-                          + (f" · note: {r['note']}" if r["note"] else "")
+                          + (f" · note: {clean(r['note'])}" if r["note"] else "")
                           + (" · instruction-like text removed from the note" if r["note_screened"] else "")))
             with st.container(horizontal=True):
                 st.button("Approve hold", key=f"ok_{r['request_id']}", type="primary", icon=":material/check:",

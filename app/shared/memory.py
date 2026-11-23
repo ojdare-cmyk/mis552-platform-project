@@ -31,7 +31,7 @@ from pathlib import Path
 
 from pydantic import BaseModel, Field
 
-from app.shared.governance import redact, screen_untrusted
+from app.shared.governance import redact, sanitize_markdown, screen_untrusted
 
 ROOT = Path(__file__).resolve().parents[2]
 TRUSTED = {"homeowner", "platform"}
@@ -131,10 +131,13 @@ class Store:
         value, err = self._validate(key, value)
         if err:
             return done("rejected", err)
-        clean = redact(text or "")[:160]
+        clean, links = sanitize_markdown(redact(text or ""))
+        clean = clean[:160]
         kept, removed = screen_untrusted(clean)
         if removed or (isinstance(value, str) and screen_untrusted(value)[1]):
             return done("rejected", "instruction-like text")
+        if links and source not in TRUSTED:
+            return done("rejected", "contains a link or image")
         status = "active" if source in TRUSTED else "pending"
         if key in PREF_KEYS:                      # one value per preference (avoid_pro can hold several)
             self.items = [i for i in self.items
