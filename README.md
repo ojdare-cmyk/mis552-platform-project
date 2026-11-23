@@ -152,4 +152,13 @@ python scripts/run_market_integrity.py # Market integrity page: GEO attacks, dil
 python scripts/fixfair_mcp.py          # FixFair MCP server over stdio (connect commands on the Outside agents page)
 ```
 
+**Deploying it publicly.** Never put demo mode on a public URL: its sidebar lets anyone switch homeowners. Pick one:
+
+```bash
+FIXFAIR_AUTH=guest streamlit run app/app.py   # each visitor gets a private sandbox (seeded demo memory, deleted after a day)
+FIXFAIR_AUTH=login streamlit run app/app.py   # real sign-in with st.login; copy .streamlit/secrets.example.toml first
+```
+
+In both, the homeowner id comes from the session or the identity token (a salted hash, no email in file names), ids are checked before they touch a path, a homeowner can only decide on their own hold requests, and shared files are written atomically under a lock.
+
 The UI (branch `frontend-ui`) has nine pages: Start here, one per chapter from 2 to 7, then the extensions Market integrity and Outside agents. Pages call the owner's function in `app/features/` first and fall back to a cached replay in `app/ui/demo_runs.py` only while that function still raises `NotImplementedError`, so replacing a stub needs no UI change. Keep the return shapes in `app/shared/schemas.py`. What Prof. Zhang asked for and where the UI meets it: `docs/ui_requirements_checklist.md`. Design sources: `docs/inspiration.md`.

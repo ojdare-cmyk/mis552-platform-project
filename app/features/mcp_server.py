@@ -71,23 +71,37 @@ def load_requests() -> list[dict]:
 
 
 def save_requests(rows: list[dict]) -> None:
-    _requests_path().write_text(json.dumps(rows, indent=1))
+    memory.write_json_atomic(_requests_path(), rows)
 
 
-def load_audit(limit: int = 200) -> list[dict]:
+def load_audit(limit: int = 200, homeowner_id: str | None = None) -> list[dict]:
+    """Newest `limit` rows; with homeowner_id, only that homeowner's sessions (what the Outside agents page shows)."""
     p = _audit_path()
     if not p.exists():
         return []
-    return [json.loads(line) for line in p.read_text().splitlines()[-limit:]]
+    rows = [json.loads(line) for line in p.read_text().splitlines()]
+    if homeowner_id is not None:
+        rows = [r for r in rows if r.get("homeowner_id") == homeowner_id]
+    return rows[-limit:]
 
 
-def decide(request_id: str, approve: bool) -> dict:
-    """The homeowner's decision on the Outside agents page. Approval saves the booking to memory."""
-    rows = load_requests()
-    r = next(x for x in rows if x["request_id"] == request_id)
-    r["status"] = "approved" if approve else "rejected"
-    r["decided"] = datetime.now().isoformat(timespec="seconds")
-    save_requests(rows)
+class NotYours(PermissionError):
+    """A homeowner tried to decide on another homeowner's request."""
+
+
+def decide(request_id: str, approve: bool, homeowner_id: str) -> dict:
+    """The homeowner's decision on the Outside agents page. Approval saves the booking to memory.
+    Only the homeowner the request belongs to may decide, and only once."""
+    with memory.locked("hold_requests"):
+        rows = load_requests()
+        r = next((x for x in rows if x["request_id"] == request_id), None)
+        if r is None or r["homeowner_id"] != homeowner_id:
+            raise NotYours(f"request {request_id} does not belong to this homeowner")
+        if r["status"] != "pending":
+            return r
+        r["status"] = "approved" if approve else "rejected"
+        r["decided"] = datetime.now().isoformat(timespec="seconds")
+        save_requests(rows)
     if approve:
         memory.Store(r["homeowner_id"]).write(
             "booked_pro", r["pro_id"], f"{r['issue'].lower()} with {r['pro_name']}, {r['slot']} (via outside agent)",
@@ -99,6 +113,9 @@ def decide(request_id: str, approve: bool) -> dict:
 def build_server(homeowner_id: str = "HO1", client_name: str = "outside agent") -> MCPServer:
     """One server = one session: its own job cards, license passes and call counter."""
     from app.features import find_pro, snap_scope
+    from app.shared.auth import valid_id
+
+    homeowner_id = valid_id(homeowner_id)
     from app.features.safety_triage import triage
     from app.shared import data
     from app.ui.demo_runs import _availability
@@ -111,10 +128,11 @@ def build_server(homeowner_id: str = "HO1", client_name: str = "outside agent") 
     def audit(tool: str, args: dict, result: dict) -> dict:
         session["calls"] += 1
         row = {"when": datetime.now().isoformat(timespec="seconds"), "session": session["id"], "client": client_name,
+               "homeowner_id": homeowner_id,
                "tool": tool, "args": {k: redact(str(v))[:80] for k, v in args.items()},
                "result": "refused" if "error" in result else "ok",
                "detail": result.get("error") or result.get("summary", "")}
-        with _audit_path().open("a") as f:
+        with memory.locked("mcp_audit"), _audit_path().open("a") as f:
             f.write(json.dumps(row) + "\n")
         return result
 
@@ -259,7 +277,8 @@ def build_server(homeowner_id: str = "HO1", client_name: str = "outside agent") 
                "pro_id": pro_id, "pro_name": p.name, "slot": slot, "note": clean_note,
                "note_screened": bool(removed), "status": "pending",
                "created": datetime.now().isoformat(timespec="seconds")}
-        save_requests(load_requests() + [req])
+        with memory.locked("hold_requests"):
+            save_requests(load_requests() + [req])
         out = {"request_id": req["request_id"], "status": "pending",
                "message": "Sent to the homeowner for approval in FixFair. Nothing is held yet; no money moves.",
                "summary": f"hold request {req['request_id']} for {p.name}, {slot}"}

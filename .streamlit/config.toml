@@ -1,3 +1,8 @@
+# Security: uploads are only job photos, so cap them well below Streamlit's 200 MB default.
+# XSRF and CORS protection stay at Streamlit's secure defaults (on).
+[server]
+maxUploadSize = 10
+
 # FixFair theme: Tucson desert palette (terracotta, saguaro green, adobe sand, monsoon sky).
 # Light and dark are both defined, so the viewer can switch in Settings.
 # Fonts load from Google Fonts: Fraunces for headings, Inter for body, JetBrains Mono for code.

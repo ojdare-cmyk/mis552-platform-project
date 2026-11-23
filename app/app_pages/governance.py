@@ -71,6 +71,12 @@ with tab_reg:
          "Mitigation": "Output sanitizer strips images, links, HTML and URLs from all model and user text, at the "
                        "source and at render; explanations with links fail their check",
          "Status": "Implemented"},
+        {"Risk": "On a public URL, one visitor reads or acts on another's data",
+         "Category": "Privacy and security", "Stakeholder": "Homeowners",
+         "Harm": "Memory, hold requests and the audit log exposed; holds approved by someone else",
+         "Mitigation": "Guest sandboxes or st.login sign-in; id from the session or token only; ids validated before "
+                       "file paths; owner check on every hold decision; locked atomic writes",
+         "Status": "Implemented"},
         {"Risk": "Unlicensed work over $1,000", "Category": "Compliance (A.R.S. 32-1121)",
          "Stakeholder": "Homeowners, AZ Registrar of Contractors", "Harm": "Illegal contract, no recourse",
          "Mitigation": "Code license gate before any deposit", "Status": "Implemented"},
