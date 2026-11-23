@@ -31,6 +31,7 @@ STEPS = [
     ("app_pages/negotiate.py", "Negotiate", "Ch. 6", ":material/handshake:"),
     ("app_pages/governance.py", "Trust & governance", "Ch. 7", ":material/policy:"),
     ("app_pages/market.py", "Market integrity", "Ch. 7+", ":material/balance:"),
+    ("app_pages/outside_agents.py", "Outside agents", "MCP", ":material/hub:"),
 ]
 
 # Cross-component interactions (README section 3). Numbered once, shown as badges where they fire.
@@ -41,6 +42,7 @@ INTERACTIONS = {
     4: "Fair price range > negotiation anchor; agreed terms > license check before deposit",
     5: "Booking hold and approved deposit > homeowner memory > personalized search and negotiation limit",
     6: "Booking agent proposes a memory > homeowner confirms > used in the next session",
+    7: "Outside agent (MCP) > Find a Pro, Fair Price and license tools > hold request > homeowner approval > memory",
 }
 
 

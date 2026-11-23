@@ -58,6 +58,12 @@ with tab_reg:
          "Mitigation": "Write policy: only the homeowner and verified events write; agent suggestions wait for "
                        "the homeowner; schema validation, redaction and injection screen; audit log",
          "Status": "Implemented"},
+        {"Risk": "An outside AI agent (MCP) acts beyond what the homeowner wanted",
+         "Category": "Prompt injection and jailbreaking", "Stakeholder": "Homeowners, pros",
+         "Harm": "Holds or spending the homeowner never approved; private data leaked to the agent",
+         "Mitigation": "No payment tool; license check before any hold request; holds approved on FixFair's own "
+                       "page; budget and history withheld; call cap; audit log (Outside agents)",
+         "Status": "Implemented"},
         {"Risk": "Unlicensed work over $1,000", "Category": "Compliance (A.R.S. 32-1121)",
          "Stakeholder": "Homeowners, AZ Registrar of Contractors", "Harm": "Illegal contract, no recourse",
          "Mitigation": "Code license gate before any deposit", "Status": "Implemented"},
