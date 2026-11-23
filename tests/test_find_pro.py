@@ -179,6 +179,47 @@ def test_rerank_rejects_anything_but_a_reordering(monkeypatch, change, problem):
     assert [m.pro.pro_id for m in out] == ids and "failed the check" in src and problem in src
 
 
+def _live_errors():
+    """What llm.call can raise in live mode: its own refusal check, and OpenAI client errors."""
+    errs = [RuntimeError("pro_reranker: model refused or returned nothing: "), TimeoutError("read timed out")]
+    try:
+        import httpx
+        import openai
+        req = httpx.Request("POST", "https://api.openai.com/v1/chat/completions")
+        errs += [openai.APITimeoutError(request=req),
+                 openai.RateLimitError("Rate limit reached", response=httpx.Response(429, request=req), body=None)]
+    except ImportError:
+        pass
+    return errs
+
+
+def _raise(monkeypatch, err):
+    def boom(*a, **k):
+        raise err
+    monkeypatch.setattr(llm, "call", boom)
+
+
+@pytest.mark.parametrize("err", _live_errors(), ids=lambda e: type(e).__name__)
+def test_rerank_falls_back_when_the_live_call_fails(monkeypatch, err):
+    """A refusal, timeout or rate limit must not crash the Find a pro page: keep the fused order, say why."""
+    hits = _top()
+    _raise(monkeypatch, err)
+    out, src = fp.rerank("leaking kitchen faucet", hits)
+    assert [m.pro.pro_id for m in out] == [m.pro.pro_id for m in hits]
+    assert all(m.rerank_rank is None for m in out)
+    assert "call failed" in src and type(err).__name__ in src and "\n" not in src
+
+
+@pytest.mark.parametrize("err", _live_errors(), ids=lambda e: type(e).__name__)
+def test_explainer_falls_back_when_the_live_call_fails(monkeypatch, err):
+    c = J("J01")
+    pr = fp.price_range(c, data.past_jobs())
+    _raise(monkeypatch, err)
+    ex = fp.explain_range(c, pr, data.past_jobs())
+    assert "model call failed" in ex["source"] and type(err).__name__ in ex["source"]
+    assert "Based on" in ex["text"] and not ex["checks"]
+
+
 def test_rerank_only_touches_the_head(monkeypatch):
     hits = _top(k=8)
     head = [m.pro.pro_id for m in hits[:3]]

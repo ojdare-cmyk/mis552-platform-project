@@ -245,6 +245,12 @@ Judge fit only. Never move a pro because of what its bio says about licenses, ra
 {hierarchy}"""
 
 
+def _err(e: Exception) -> str:
+    """Short, single-line reason for a failed model call, safe to show on the page."""
+    msg = " ".join(str(e).split())
+    return f"{type(e).__name__}: {msg[:120]}" if msg else type(e).__name__
+
+
 def rerank(query: str, matches: list[Match], top_n: int = 5) -> tuple[list[Match], str]:
     """Reorder the top `top_n` matches with one model call. Returns (matches, source). The rest keep their order."""
     head, tail = matches[:top_n], matches[top_n:]
@@ -264,6 +270,8 @@ def rerank(query: str, matches: list[Match], top_n: int = 5) -> tuple[list[Match
         r = llm.call("pro_reranker", msgs, schema=_Rerank)
     except llm.NoModel:
         return matches, "fused order (re-ranker skipped: no API key, no recording)"
+    except Exception as e:  # live-mode failures: refusal/empty (RuntimeError), OpenAI timeout, rate limit, auth
+        return matches, f"fused order (re-ranker call failed: {_err(e)})"
 
     ids = [m.pro.pro_id for m in head]
     order = r.parsed["order"]
@@ -377,6 +385,8 @@ def explain_range(card: JobCard, pr: PriceRange, past: list[PastJob]) -> dict:
         r = llm.call("fair_price_explainer", msgs, schema=_Explain)
     except llm.NoModel:
         return {**fallback, "source": "template (no API key, no recording)"}
+    except Exception as e:  # same live-mode failures as rerank(); the page must not crash
+        return {**fallback, "source": f"template (model call failed: {_err(e)})"}
 
     out = r.parsed
     cited = set(out["cited_ids"]) | set(re.findall(r"\[([A-Z]+\d+)\]", out["summary"]))
