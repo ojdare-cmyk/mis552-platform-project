@@ -182,7 +182,10 @@ Your goal: a fair price for this job, not the lowest price at any cost. Be polit
 ```
 Design choices before any live run: the private limit is the top of the fair range, so the homeowner agent anchors on real Tucson prices; "fair, not lowest" keeps it from lowballing a pro into walking away; it never sees the pro's floor. Offers are clamped in code, agreement is decided in code (an accept, or crossing offers), and there is a hard round cap, so the prompt is not the only safeguard.
 What went wrong / why it changed: **not run live yet** (no API key in the build session). Run the Negotiate page with a key, read the transcripts, and write v2 here with the real reason.
-### v2 (pending, after the first live run)
+### v2 (2026-11-24, Reid, drafted with Claude Code): no fair range
+The second rule now ends: "If fair_range is null there is no close past job: say so, and reason from the hours and parts instead. Never invent a range."
+Why it changed: found in review, not in a live run. With no similar past job the agents were told the fair range was $0 to $0. Code now sends null.
+### v3 (pending, after the first live run)
 
 ## Negotiation: pro agent (Ch. 6)
 - File: `app/features/negotiation.py (PRO_PROMPT)`
