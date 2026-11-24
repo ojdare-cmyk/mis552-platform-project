@@ -137,3 +137,16 @@ def test_booking_page_renders_no_attacker_link(monkeypatch):
     assert not at.exception
     out = _all_markdown(at)
     assert "Held Sat 8 AM" in out and EVIL not in out and "[image removed]" in out
+
+
+def test_judge_reason_on_a_held_back_card_is_sanitized(monkeypatch):
+    from app.features import safety_triage
+
+    real = safety_triage.triage
+    monkeypatch.setattr(safety_triage, "triage", lambda c: real(c).model_copy(
+        update={"passed_judge": False, "judge_reason": PAYLOAD}))
+    at = AppTest.from_file(str(ROOT / "app" / "app.py"), default_timeout=30)
+    at.run()
+    at.switch_page("app_pages/booking.py").run()
+    text = " ".join(w.value for w in at.warning)
+    assert not at.exception and "Held back" in text and EVIL not in text

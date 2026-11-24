@@ -77,11 +77,15 @@ if mode == "My own photo and sentence":
         tag = st.session_state.get("snap_test_photo", "") if src == "A test photo" else src
         sentence = st.text_input("One sentence about it", default_sentence, max_chars=200, key=f"snap_sentence_{tag}")
         zip_code = st.text_input("ZIP code", default_zip, max_chars=5, key=f"snap_zip_{tag}")
-        blurry = st.toggle("Blur the photo first", value=False, disabled=photo_bytes is None,
+        # check the file opens before anything decodes it; scope() then returns the retake card for one that doesn't
+        opens = bool(photo_bytes) and snap_scope.photo_quality(photo_bytes)["size"] != (0, 0)
+        blurry = st.toggle("Blur the photo first", value=False, disabled=not opens,
                            help="Blurs the real photo so you can watch the quality gate catch it.")
-        if photo_bytes and blurry:
+        if opens and blurry:
             photo_bytes = _blur(photo_bytes)
-        if photo_bytes:
+        if photo_bytes and not opens:
+            st.warning("That file could not be opened as a photo.", icon=":material/broken_image:")
+        elif photo_bytes:
             st.image(photo_bytes, caption="Stays on this machine unless live mode is on", width="stretch")
         else:
             with st.container(border=True, height=180, horizontal_alignment="center", vertical_alignment="center"):
