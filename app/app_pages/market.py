@@ -19,10 +19,10 @@ jobs, pros, past = load_all()
 st.title("Market integrity", icon=":material/balance:")
 with st.container(horizontal=True, gap="small"):
     st.badge("Ch. 7 extension: agentic markets", icon=":material/school:", color="primary")
-    st.badge("Bio gaming defended", icon=":material/check_circle:", color="green")
-    st.badge("Collusion lever chosen: rival quotes hidden", icon=":material/check_circle:", color="green")
+    st.badge("Experiment: defenses tested here, not live in Find a Pro", icon=":material/science:", color="orange")
 st.caption("When pros use AI to write bios and set quotes, can they game FixFair? Three experiments from the course "
-           "readings, run against the real Find a Pro ranker and a pricing-agent simulation.")
+           "readings, on synthetic data: two against the app's own Find a Pro ranker, one in a pricing simulation. The "
+           "defenses run only on this page. Find a Pro still ranks on bios, with instruction-like text removed.")
 
 
 @st.cache_data(show_spinner=False)
@@ -37,7 +37,7 @@ if R is None:
 
 tab_geo, tab_dil, tab_price, tab_dec = st.tabs([
     ":material/edit_note: Bio gaming (E-GEO)", ":material/blur_on: Signal dilution",
-    ":material/price_change: Pricing agents", ":material/gavel: What we decided"])
+    ":material/price_change: Pricing agents", ":material/gavel: What this suggests"])
 
 # ---- 1. GEO -------------------------------------------------------------------------------------
 with tab_geo:
@@ -52,7 +52,7 @@ with tab_geo:
                              "Pros who climbed": v[d]["share_climbed"]})
         df = pd.DataFrame(rows)
         chart = alt.Chart(df).mark_bar().encode(
-            x=alt.X("Places climbed (avg):Q", title="Average places climbed on real homeowner searches"),
+            x=alt.X("Places climbed (avg):Q", title="Average places climbed on the gold homeowner sentences"),
             y=alt.Y("Strategy:N", title=None, sort=None),
             color=alt.Color("Defense:N", sort=list(mi.DEFENSES.values()), legend=alt.Legend(orient="bottom")),
             yOffset=alt.YOffset("Defense:N", sort=list(mi.DEFENSES.values())),
@@ -67,13 +67,20 @@ with tab_geo:
         passed = s["keywords"]["n"] - s["keywords"]["flagged"]
         c2.metric("Edits held by the review gate", f"{sum(v['flagged'] for v in s.values())} of "
                   f"{sum(v['n'] for v in s.values())}",
-                  f"the {passed} that passed listed jobs the pro's record mostly backs", delta_color="off",
-                  border=True)
+                  f"{passed} passed", delta_color="off", border=True,
+                  help="Not an independent detection rate: we wrote both the attack templates and the rules.")
         c3.metric("Places climbed with verified-only ranking", f"{s['all']['verified']['mean_lift']:+.1f}",
-                  "bio shown, not indexed", delta_color="off", border=True)
+                  "zero by design: bio ignored", delta_color="off", border=True)
         st.caption(f"Every pro x every heuristic strategy ({sum(v['n'] for v in s.values())} attacks), ranked among all "
                    f"40 pros on the gold homeowner sentences in its trade, embeddings: {R['backend']}. "
-                   "Authority claims alone don't help: relevance moves the ranker, puffery doesn't. That matches E-GEO.")
+                   "Authority claims alone don't help here.")
+        st.warning(f"**How to read this.** The lift with no defense is a measurement of our ranker. The two defense numbers "
+                   f"are not independent evidence: we wrote the attack templates and the gate's rules together, and "
+                   f"verified-only ranking ignores bios, so a bio edit cannot move it. **A hole we found:** the gate needs "
+                   f"three unbacked job types, and small trades have only three or four in total, so all {passed} edits "
+                   "that passed were keyword lists in appliance, handyman and roofing. Eight of them did add jobs the "
+                   "pro's record does not back, and P35 climbed 5 places. The LLM attacker has not been run.",
+                   icon=":material/report:")
 
     st.subheader("Try it on one pro", divider="gray")
     a, b = st.columns([1, 1.4])
@@ -132,13 +139,20 @@ with tab_dil:
         st.caption(f"Everyone applies all three heuristics. A specialist is a pro who has completed that exact issue on "
                    f"FixFair ({dl['today_before']['n_specialist']} of {dl['today_before']['n']} gold searches have "
                    f"one). Picking the right trade first goes from {dl['today_before']['top1']:.0%} to "
-                   f"{dl['today_after']['top1']:.0%}, because every bio now names its trade's jobs; what is lost "
-                   "is telling pros apart within the trade.")
+                   f"{dl['today_after']['top1']:.0%}, likely because every bio now names its trade's jobs.")
+        n_spec = dl["today_before"]["n_specialist"]
+        st.warning(f"**How to read this.** Much of the similarity rise is built in: we appended the same template to every "
+                   f"bio in a trade. The specialist drop is "
+                   f"{round(dl['today_before']['specialist_hit3'] * n_spec)} to "
+                   f"{round(dl['today_after']['specialist_hit3'] * n_spec)} of {n_spec} searches, too few to generalize. "
+                   "Verified-only cannot change, because it ignores bios. It illustrates Bichler's argument; it does not "
+                   "test it.", icon=":material/report:")
         cold = R["cold_start"]
-        st.info(f"**Does verified-only ranking hurt new pros?** Not here. The {len(cold['pros'])} pros with no "
-                f"completed job average rank {cold['today']:.1f} today and {cold['verified']:.1f} verified-only, "
-                "because established pros lose their bio boost too. With real data this needs watching.",
-                icon=":material/person_add:")
+        lost = [r for r in cold["pros"] if r["verified"] > r["today"]]
+        st.info(f"**Does verified-only ranking hurt new pros?** On average no: the {len(cold['pros'])} pros with no "
+                f"completed job go from rank {cold['today']:.1f} to {cold['verified']:.1f}. But {len(lost)} of them ranks "
+                "worse (" + ", ".join(f"{r['pro_id']} {r['today']:.1f} to {r['verified']:.1f}" for r in lost) + "), and "
+                "seven pros is too few to rule it out.", icon=":material/person_add:")
     else:
         st.info("Run the saved experiments to see this tab.")
 
@@ -177,7 +191,8 @@ with tab_price:
         st.altair_chart((lines + rule + text).properties(height=280), width="stretch")
         st.caption(f"{sm['see_rival']['n']} runs per condition, all converged. Each run: two Q-learning agents, "
                    f"{P['params']['grid']} price levels, cost $250, logit demand. Prices are illustrative, scaled so the "
-                   "competitive quote lands inside the real fair range for a faucet repair.")
+                   "competitive quote lands inside the synthetic fair range for a faucet repair. Exploration decays "
+                   "faster than in Calvano et al. (1e-5, not 4e-6), and hiding quotes is our own variant.")
 
         st.markdown("**Is it collusion or just slow learning? The undercut test.** One agent undercuts once; watch "
                     "the other.")
@@ -191,42 +206,46 @@ with tab_price:
         st.altair_chart((ichart + rule).properties(height=240), width="stretch")
         st.caption(f"Average over the {len(imps)} runs. Pro 1 undercuts from ${imp[0][0]:,.0f} to ${imp[1][0]:,.0f}; "
                    f"the next period Pro 2 cuts to ${imp[2][1]:,.0f} (a punishment), then both climb back toward "
-                   f"${imp[-1][1]:,.0f}. Punish-then-return is the signature of a learned collusive strategy, not just "
-                   "slow learning (Calvano et al.).")
+                   f"${imp[-1][1]:,.0f}. Punish-then-return is consistent with a learned collusive strategy. "
+                   "Individual runs vary, and some settle into price cycles.")
 
         path = next(r for r in P["runs"] if r["condition"] == "see_rival")["path_dollars"]
         alerts = ms.drift_monitor(path, bm["nash_dollars"])
         first = next((i for i, a in enumerate(alerts) if a), None)
         if first is not None:
-            st.error(f"**Drift monitor would have fired** at period {(first + 1) * 20}k: quotes held more than 10% "
+            st.error(f"**In the simulation, the drift monitor would have fired** at period {(first + 1) * 20}k: quotes held more than 10% "
                      f"above the competitive price for 5 samples in a row. Rollback: hide rival quotes and freeze "
                      "the fair range at its last clean value.", icon=":material/notifications_active:")
         st.warning("**Why this matters for FixFair specifically:** our fair price range is built from past agreed "
                    "prices (Find a Pro), and the negotiation agents anchor on it. If pricing agents collude, the "
                    "inflated prices flow into the fair range and get presented as fair: retrieval launders the "
-                   "collusion. So the monitor compares agreed prices with cost (labor + parts), not with past prices.",
+                   "collusion. That is a risk we reason about, not one we measured. A live monitor should compare agreed prices "
+                   "with cost (labor + parts). **It is not built:** the one above runs only on simulated prices and compares "
+                   "them with the competitive price.",
                    icon=":material/sync_problem:")
     else:
         st.info("Run the saved experiments to see this tab.")
 
 # ---- 4. Decisions -------------------------------------------------------------------------------------
 with tab_dec:
-    st.markdown("**Platform decisions these experiments support** (team to confirm)")
+    st.markdown("**Proposals these experiments suggest. None is live; the team decides.**")
     st.dataframe(pd.DataFrame([
-        {"Decision": "Hold bio edits that add unbacked claims for a person", "Evidence":
-         "Keyword stuffing lifted most pros several places; the gate held every heuristic attack",
+        {"Proposal": "Hold bio edits that add unbacked claims for a person", "Evidence":
+         "Keyword stuffing lifted most pros several places. The gate let 9 of 160 template attacks through, "
+         "all in small trades, so its threshold needs fixing first",
          "Cost": "Review queue workload; honest pros wait for approval"},
-        {"Decision": "Rank on completed jobs; show the bio but don't let it drive rank",
-         "Evidence": "No lift for any attack, specialist hit@3 unchanged when everyone polishes",
-         "Cost": "New pros rely on trade match until their first jobs (no measured loss here)"},
-        {"Decision": "Never show pros their rivals' quotes", "Evidence":
-         "Agents that see rival quotes learned near-cartel prices; hidden quotes stayed competitive",
+        {"Proposal": "Rank on completed jobs; show the bio but don't let it drive rank",
+         "Evidence": "Bio edits cannot move it, by design; trade accuracy was no worse on 33 searches",
+         "Cost": "New pros rely on trade match until their first jobs; 1 of 7 ranked worse"},
+        {"Proposal": "Keep rivals' quotes hidden from pricing agents", "Evidence":
+         "Simulation only. FixFair has no page where pros see rivals' quotes, but the pro agent is given the fair "
+         "range, which comes from past deals",
          "Cost": "Less price transparency for pros"},
-        {"Decision": "Monitor agreed price vs cost, not vs past prices", "Evidence":
+        {"Proposal": "Monitor agreed price vs cost, not vs past prices", "Evidence":
          "The fair range is built from past prices, so it would absorb collusive drift",
          "Cost": "Needs cost data (labor + parts) on every job"},
     ]), hide_index=True, width="stretch")
-    st.caption("Insight questions 1 (ranking) and 2 (pricing) in the report can take these positions.")
+    st.caption("Insight questions 1 (ranking) and 2 (pricing) can argue from these, with the limits above.")
 
 next_step_link(PAGE)
 chapter_footer()

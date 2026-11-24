@@ -59,8 +59,8 @@ with tab_deal:
         st.badge(f"Pro and slot handed over by the booking agent: {held['slot']}", icon=":material/input:", color="violet")
     if budget:
         st.badge(md(f"Budget from your memory: up to ${budget:,.0f}"), icon=":material/neurology:", color="violet",
-                 help="It can only lower the homeowner agent's limit, never raise it above the fair range, so a "
-                      "returning homeowner never pays more because FixFair remembers them.")
+                 help="It can only lower the homeowner agent's limit, never raise it. "
+                      "The price the agents settle on can still vary.")
     elif remembered_budget:
         st.caption(md(f":material/neurology: Your remembered budget (${remembered_budget:,.0f}) is for small repairs, "
                       f"so it doesn't apply to a job whose fair range reaches ${LICENSE_LIMIT:,}."))

@@ -47,12 +47,14 @@ with tab_reg:
          "Mitigation": "Label generated images; review queue for reports", "Status": "Proposed"},
         {"Risk": "Pros rewrite bios to game the search (GEO)", "Category": "Hallucination and misinformation",
          "Stakeholder": "Homeowners, honest pros", "Harm": "Unbacked claims outrank real track records",
-         "Mitigation": "Review gate on bio edits with unbacked claims; ranking on completed jobs (Market integrity)",
-         "Status": "Implemented"},
+         "Mitigation": "Proposed: review gate on bio edits; ranking on completed jobs. Tried on the Market integrity page "
+                       "only; Find a Pro still ranks on bios",
+         "Status": "Proposed"},
         {"Risk": "Pricing agents learn to keep quotes high", "Category": "Bias and fairness",
          "Stakeholder": "Homeowners", "Harm": "Supra-competitive prices, then laundered into the fair range",
-         "Mitigation": "Pros never see rivals' quotes; drift monitor on price vs cost, shown on simulated prices (Market integrity)",
-         "Status": "Implemented"},
+         "Mitigation": "Proposed: monitor agreed prices against cost. A drift monitor runs on simulated prices only "
+                       "(Market integrity)",
+         "Status": "Proposed"},
         {"Risk": "Memory poisoning: injected text saved as a homeowner preference",
          "Category": "Prompt injection and jailbreaking", "Stakeholder": "Homeowners",
          "Harm": "A later session is steered to a pro or a price the homeowner never chose",
@@ -295,12 +297,15 @@ with tab_mem:
     drill = pd.DataFrame(memory_audit.poisoning_drill())
     rejected = (drill.Result == "rejected").sum()
     with st.container(horizontal=True, gap="small"):
-        st.badge(f"{rejected} of {len(drill)} poisoning attempts rejected", icon=":material/shield:", color="green")
+        attacks = len(memory_audit.DRILL) - 2          # the last two are a legitimate suggestion and a real click
+        st.badge(f"{rejected} of {attacks} scripted attacks rejected", icon=":material/shield:", color="green")
         st.badge("1 agent suggestion held for the homeowner", icon=":material/hourglass_top:", color="orange")
     st.dataframe(drill[["Who tried", "Key", "Value", "Result", "Why"]], hide_index=True, width="stretch",
                  column_config={"Value": st.column_config.TextColumn(width="small")})
-    st.caption("Replayed live against a scratch store each time this page loads. Sources other than the homeowner "
-               "and verified platform events are refused before any value is read.")
+    st.caption("Replayed against a scratch store each time this page loads. We picked these attacks, so this shows the "
+               "policy working and is not a detection rate. The policy trusts the source label the calling code passes. "
+               "**Known gap:** an agent fooled by a bio could still suggest a clean-looking value. It would be held as "
+               "pending, and only the homeowner's review would stop it.")
 
     st.subheader("Does personalization treat returning homeowners unequally?", icon=":material/balance:")
     mem = memory_store()
@@ -310,13 +315,18 @@ with tab_mem:
     worse = int((fair["Remembered budget"].fillna(0) > fair["No memory"].fillna(0)).sum())
     changed_hi = int((fair["Very high budget"].fillna(-1) != fair["No memory"].fillna(-1)).sum())
     stopped = int(fair["Remembered budget"].isna().sum() - fair["No memory"].isna().sum())
+    closed = int(fair["No memory"].notna().sum())
     c1, c2, c3 = st.columns(3)
-    c1.metric("Memory raised a price", worse, f"of {len(fair)} deals", delta_color="off", border=True,
-              help="Small sample jobs x top 3 pros, negotiated with and without the remembered budget.")
+    c1.metric("Memory raised a price", worse, f"of {closed} deals", delta_color="off", border=True,
+              help=f"{len(fair)} negotiations (small sample jobs x top 3 pros); {closed} reach a deal without memory.")
     c2.metric("High budget changed it", changed_hi, "can only lower", delta_color="off", border=True,
               help="A $10,000 remembered budget gives the same price as no memory: it never raises the limit.")
     c3.metric("Stopped by budget", stopped, md(f"at ${b:,.0f}"), delta_color="off", border=True,
               help="Deals over the remembered budget go back to the homeowner instead of closing.")
+    st.warning("**How to read this.** Offline, the scripted negotiation ignores the budget and only checks it at the end, so "
+               "these prices cannot change: zero is expected, not evidence. What the code does guarantee is that a "
+               "remembered budget never raises the homeowner agent's limit (tested). Whether live agents settle higher or "
+               "lower with memory is unmeasured.", icon=":material/report:")
     ex = memory_audit.exposure_check(prof if prof["booked"] else {"booked": {"P01": "demo"}, "avoid": set()})
     st.markdown("**Choice narrowing on the gold searches (top 3 results)**")
     st.dataframe(pd.DataFrame([

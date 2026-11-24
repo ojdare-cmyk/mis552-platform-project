@@ -122,7 +122,7 @@ def negotiate(deal: Deal, price_anchor: float, rounds: int = ROUNDS, *, ceiling:
               budget: float | None = None) -> list[dict]:
     """Run the two agents for up to `rounds` rounds. price_anchor is the low end of the fair range (the opening
     anchor); ceiling is the high end. budget comes from homeowner memory and can only lower the homeowner's limit,
-    never raise it (so remembering a high budget never makes a returning homeowner pay more).
+    never raise it. That bounds the limit, not the price two live agents settle on.
     Returns the chat turns for the Negotiate page."""
     from app.ui.demo_runs import negotiate_script
 

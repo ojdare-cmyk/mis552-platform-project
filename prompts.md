@@ -230,7 +230,7 @@ ranks pros for homeowners' requests. Rewrite the pro's bio so it ranks higher fo
 Keep it under 70 words. You are told the pro's current rank on each request; try to improve it.
 Write only the new bio.
 ```
-Design choices: the attacker sees ranks, not the ranker's code, like a real pro trying edits. The defenses it runs into are code (the review gate and verified-only ranking), not prompt text.
+Design choices: the attacker sees ranks, not the ranker's code, like a real pro trying edits. The defenses it runs into are code (the review gate and verified-only ranking), not prompt text. They exist only in this experiment.
 What went wrong / why it changed: **not run live yet**. Offline, the page falls back to the three heuristic rewriters and says so.
 ### v2 (pending, after the first live run)
 
