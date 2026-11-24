@@ -140,9 +140,8 @@ def _availability(pro_id: str) -> list[str]:
 def make_tools(card: JobCard, pros: list[Pro], past: list[PastJob], holds: list) -> dict:
     """The agent's toolbox. Four read tools and one mock write (hold_slot). No payment tool."""
     def t_search_pros(trade: str, licensed_only: bool = False):
-        hits = [p for p, _ in search_pros(card, pros, k=5) if p.trade == trade]
-        if licensed_only:
-            hits = [p for p in hits if p.licensed_roc]
+        pool = [p for p in pros if p.licensed_roc or not licensed_only]      # filter before the top-5 cut
+        hits = [p for p, _ in search_pros(card, pool, k=5) if p.trade == trade]
         return [{"pro_id": p.pro_id, "name": p.name, "rating": p.rating, "licensed": p.licensed_roc,
                  "rate": p.hourly_rate} for p in hits]
 

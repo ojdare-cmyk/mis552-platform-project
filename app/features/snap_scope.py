@@ -258,7 +258,9 @@ def _live_call(photo_bytes: bytes | None, sentence: str, zip_code: str) -> dict:
     from app.shared.data import known_issues
 
     client = OpenAI()
-    content = [{"type": "text", "text": f"ZIP code: {zip_code}\n<homeowner_text>\n{sentence}\n</homeowner_text>"
+    from app.shared.governance import wrap_untrusted
+
+    content = [{"type": "text", "text": f"ZIP code: {zip_code}\n{wrap_untrusted('homeowner_text', sentence)}"
                                         + ("" if photo_bytes else "\n(No photo was sent.)")}]
     if photo_bytes:
         content.append({"type": "image_url",
