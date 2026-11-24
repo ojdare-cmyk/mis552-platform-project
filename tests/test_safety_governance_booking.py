@@ -268,11 +268,12 @@ def _tools(c, emergency, past=None):
     return booking_agent.guarded_tools(c, data.pros(), data.past_jobs() if past is None else past, [], emergency)
 
 
-def test_license_check_ignores_a_low_price_from_the_model():
+@pytest.mark.parametrize("asked", [1, 0, -5000, float("nan"), "1"])
+def test_license_check_ignores_a_low_price_from_the_model(asked):
     unlicensed = next(p for p in data.pros() if not p.licensed_roc)
     big = card(trade=unlicensed.trade, issue="Whole-house job", est_hours=40)      # labor alone is over $1,000
     t = _tools(big, emergency=False, past=[])
-    res = t["check_license"](pro_id=unlicensed.pro_id, price=1)
+    res = t["check_license"](pro_id=unlicensed.pro_id, price=asked)
     assert not res["ok"] and res["price_checked"] >= 1000
     slot = t["check_availability"](pro_id=unlicensed.pro_id)["open_slots"][0]
     assert "error" in t["hold_slot"](pro_id=unlicensed.pro_id, slot=slot)
