@@ -54,7 +54,8 @@ with tab_deal:
                                               for p in trade_pros if p.pro_id == pid))
     rounds = c2.number_input("Round cap", 2, 6, 4, key="round_cap", help="Hard cap on the agent loop.")
     c3.caption(md(f"Opening anchor: **${low:,.0f} to ${high:,.0f}**, from {anchor_src} "
-                  + ", ".join(f"[{c}]" for c in comp_ids[:4]) + ("..." if len(comp_ids) > 4 else "")))
+                  + ", ".join(f"[{c}]" for c in comp_ids[:4]) + ("..." if len(comp_ids) > 4 else "")) if high else
+               "No close past job, so there is no fair range to anchor on.")
     pro = next(p for p in trade_pros if p.pro_id == st.session_state[pro_key])
     if held and held["pro_id"] == pro.pro_id:
         st.badge(f"Pro and slot handed over by the booking agent: {held['slot']}", icon=":material/input:", color="violet")

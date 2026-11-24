@@ -308,12 +308,12 @@ def scope(photo_bytes: bytes | None, sentence: str, zip_code: str) -> SnapCard:
     clean = redact(sentence or "").strip()
     key = cache_key(photo_bytes, clean, zip_code)
     base = {"job_id": "S" + key[:5].upper(), "description": clean, "zip_code": zip_code}
-    hazards = hazard_flags(clean)
+    hazards = hazard_flags(sentence or "")       # before redaction, which could remove a hazard word
 
     quality = photo_quality(photo_bytes) if photo_bytes else None
     if quality and not quality["ok"]:
         fields = enforce_rules({**rule_extract(clean), "needs_wider_shot": True,
-                                "retake_reason": quality["reason"]}, clean)
+                                "retake_reason": quality["reason"]}, sentence or "")
         if hazards:
             fields["evidence"] = ("Photo unclear, but the sentence names a hazard, so the card goes out now. "
                                   + fields["evidence"])
@@ -326,15 +326,15 @@ def scope(photo_bytes: bytes | None, sentence: str, zip_code: str) -> SnapCard:
 
     cached = _read_cache().get(key)
     if cached:
-        return SnapCard(**base, **enforce_rules(cached, clean), source=f"cached replay ({MODEL}, prompt {PROMPT_VERSION})")
+        return SnapCard(**base, **enforce_rules(cached, sentence or ""), source=f"cached replay ({MODEL}, prompt {PROMPT_VERSION})")
 
     if os.environ.get("OPENAI_API_KEY"):
         try:
             fields = _live_call(photo_bytes, clean, zip_code)
             _write_cache(key, fields)
-            return SnapCard(**base, **enforce_rules(fields, clean), source=f"live model ({MODEL}, prompt {PROMPT_VERSION})")
+            return SnapCard(**base, **enforce_rules(fields, sentence or ""), source=f"live model ({MODEL}, prompt {PROMPT_VERSION})")
         except Exception as e:  # network, quota, refusal: fall back, and say so on the card
-            fields = enforce_rules(rule_extract(clean), clean)
+            fields = enforce_rules(rule_extract(clean), sentence or "")
             return SnapCard(**base, **fields, source=f"offline rules (live call failed: {type(e).__name__})")
 
-    return SnapCard(**base, **enforce_rules(rule_extract(clean), clean), source="offline rules (no API key)")
+    return SnapCard(**base, **enforce_rules(rule_extract(clean), sentence or ""), source="offline rules (no API key)")
