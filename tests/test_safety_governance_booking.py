@@ -280,7 +280,8 @@ def test_license_check_ignores_a_low_price_from_the_model(asked):
     assert "error" in t["hold_slot"](pro_id=unlicensed.pro_id, slot=slot)
 
 
-def test_safety_job_cannot_be_held_with_an_unlicensed_pro():
+def test_safety_job_cannot_be_held_with_an_unlicensed_pro(monkeypatch):
+    monkeypatch.setattr(booking_agent, "expected_price", lambda *a: 100.0)       # the $1,000 rule is not what stops it
     unlicensed = next(p for p in data.pros() if not p.licensed_roc)
     t = _tools(card(trade=unlicensed.trade, est_hours=0.5), emergency=True, past=[])
     assert t["check_license"](pro_id=unlicensed.pro_id, price=1)["ok"]              # small job, so the $1,000 rule passes
