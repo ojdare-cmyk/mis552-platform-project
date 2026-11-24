@@ -223,3 +223,39 @@ def test_blurry_test_photo_shows_the_retake_card():
     assert not at.exception
     assert any("clearer photo" in m.value for m in at.markdown)
     assert not [b for b in at.button if b.label == "Follow this job through the demo"]
+
+
+# ---- review of PRs 10-13: hazard phrases and bad uploads ----------------------------------------------
+@pytest.mark.parametrize("sentence,flag", [
+    ("strong smell of natural gas in kitchen", "gas"), ("I can smell something like gas", "gas"),
+    ("smells strongly of gas", "gas"), ("house smells of propane", "gas"), ("there is a propane leak", "gas"),
+    ("hay una fuga de gas", "gas"), ("outlet smells like something is burning", "burning_smell"),
+    ("burnt odor from the panel", "burning_smell"), ("the dryer caught fire", "burning_smell"),
+    ("live wires dangling from ceiling", "exposed_wire"), ("exposed electrical wiring in the attic", "exposed_wire"),
+    ("water pouring through the ceiling light", "water_near_electric"), ("my CO2 alarm keeps going off", "carbon_monoxide")])
+def test_hazards_in_other_words_are_still_emergencies(sentence, flag):
+    card = scope(None, sentence, "85719")
+    assert flag in card.safety_flags and card.severity == "emergency"
+
+
+@pytest.mark.parametrize("sentence", [
+    "gas water heater is leaking a little", "replace my gas stove", "water heater pilot light went out",
+    "install a ceiling light", "pool light stopped working", "bathroom faucet drips", "swap the thermostat wire cover"])
+def test_ordinary_jobs_are_not_flagged(sentence):
+    assert scope(None, sentence, "85719").safety_flags == []
+
+
+@pytest.mark.parametrize("junk", [b"this is not an image", b"\xff\xd8\xff\xe0 truncated jpeg", b"GIF89a"])
+def test_an_unreadable_photo_gets_the_retake_card_not_a_crash(monkeypatch, tmp_path, junk):
+    from streamlit.testing.v1 import AppTest
+
+    bad = tmp_path / "bad.jpg"
+    bad.write_bytes(junk)
+    monkeypatch.setattr(data, "photo_path", lambda job_id: bad if job_id.startswith("G") else None)
+    at = AppTest.from_file(str(ROOT / "app" / "app.py"), default_timeout=30)
+    at.run()
+    at.session_state["snap_mode"] = "My own photo and sentence"
+    at.session_state["snap_photo_src"] = "A test photo"
+    at.switch_page("app_pages/snap_scope.py").run()
+    assert not at.exception, [e.value for e in at.exception]
+    assert any("could not be opened" in w.value for w in at.warning)

@@ -96,16 +96,19 @@ Rules, in priority order:
 # --------------------------------------------------------------------------------------------
 # Hard safety rules (step 2). (regex, flag). English and common Spanish words.
 # --------------------------------------------------------------------------------------------
-_GAS_SMELL = r"rotten egg|smell\w*( like| of)? gas|gas (smell|odou?r|leak)|olor a gas|huele a gas"
+_GAS_SMELL = (r"rotten egg|(smell|odou?r)\w*.{0,20}\b(gas|propane)\b|\b(gas|propane)\b.{0,15}(smell|odou?r)"
+              r"|\b(gas|propane) (line |pipe )?leak|olor a gas|huele a gas|fuga de gas")
 HAZARD_RULES = [
     (_GAS_SMELL, "gas"),
     (r"spark|arcing|chispa", "sparking"),
-    (r"exposed wire|bare wire|wires? (hanging|sticking) out|cables? expuestos?", "exposed_wire"),
+    (r"exposed (\w+ )?wir|bare wire|live wire|wires?( are| is)? (hanging|dangling|sticking)|cables? expuestos?", "exposed_wire"),
     (r"\bsmoke\b|smoking|\bhumo\b", "smoke"),
-    (r"burning smell|smells? (like )?burn|scorch|melted|quemad", "burning_smell"),
-    (r"carbon monoxide|\bco (alarm|detector)|monóxido", "carbon_monoxide"),
+    (r"burning smell|smell\w*.{0,20}\bburn|burn(t|ed|ing) (\w+ )?(odou?r|smell|plastic)|on fire|caught fire|scorch|melted|quemad",
+     "burning_smell"),
+    (r"carbon monoxide|\bco2? (alarm|detector)|monóxido", "carbon_monoxide"),
     (r"(switch|outlet|plug|panel)\w*.{0,40}\b(warm|hot|buzz)|\b(warm|hot|buzz)\w*.{0,40}(switch|outlet|plug)", "hot_surface"),
-    (r"(water|leak|puddl|pool)\w*.{0,60}(outlet|electric|panel)|(outlet|panel).{0,60}(water|wet|leak)", "water_near_electric"),
+    (r"(water|leak|puddl|pool)\w*.{0,60}(outlet|electric|panel)|(outlet|panel).{0,60}(water|wet|leak)"
+     r"|(water|leak|drip|pour)\w*.{0,20}\b(through|from|into|out of|onto)\b.{0,20}(?<!pilot )\blights?\b", "water_near_electric"),
     (r"crack.{0,60}(door|frame|won't close|foundation)|foundation (crack|shift)|sagging (ceiling|roof|beam)", "structural"),
     (r"flood|burst pipe|pipe burst|gushing|inundad", "flooding"),
 ]
