@@ -60,7 +60,7 @@ mode = st.segmented_control("Start from", ["A recorded sample", "My own photo an
 if mode == "My own photo and sentence":
     left, right = st.columns([1, 1.3], gap="large")
     with left:
-        src = st.radio("Photo", ["A test photo", "Upload my own", "No photo"], horizontal=True, key="snap_photo_src",
+        src = st.radio("Photo", ["A test photo", "Take a photo", "Upload my own", "No photo"], horizontal=True, key="snap_photo_src",
                        help="Test photos are the synthetic SD-Turbo photos in data/photos, with gold labels in "
                             "tests/gold_jobs.json.")
         photo_bytes, default_sentence, default_zip = None, "Water under my kitchen sink, drips all night", "85719"
@@ -69,6 +69,12 @@ if mode == "My own photo and sentence":
                                format_func=lambda g: f"{g} · {TEST_PHOTOS[g]['why_hard']}")
             photo_bytes = photo_path(gid).read_bytes()
             default_sentence, default_zip = TEST_PHOTOS[gid]["sentence"], TEST_PHOTOS[gid]["zip_code"]
+        elif src == "Take a photo":
+            # the browser only allows the camera on https or localhost
+            shot = st.camera_input("Tap to take a photo of the problem",
+                                   help="Uses your phone or laptop camera. Re-encoded before any model call, "
+                                        "which drops EXIF data such as GPS location.")
+            photo_bytes = shot.getvalue() if shot else None
         elif src == "Upload my own":
             up = st.file_uploader("Photo of the problem", type=["jpg", "jpeg", "png"],
                                   help="Synthetic or your own test photos only. It is re-encoded before any model "
