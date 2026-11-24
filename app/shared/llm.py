@@ -32,6 +32,10 @@ class NoModel(Exception):
     """No recording and no API key: the caller should use its offline fallback."""
 
 
+class ModelFailed(NoModel, RuntimeError):
+    """The live call errored, timed out, was refused or could not be read: fall back instead of crashing the page."""
+
+
 @dataclass
 class Result:
     content: str | None = None                       # assistant text
@@ -98,7 +102,19 @@ def call(feature: str, messages: list[dict], *, schema=None, tools: list[dict] |
 
     from openai import OpenAI
 
-    client = OpenAI()
+    try:
+        client = OpenAI()
+        r = _send(client, messages, schema, tools, model, temperature)
+    except Exception as e:
+        raise ModelFailed(f"{feature}: {type(e).__name__}") from e
+    if schema is not None and r.parsed is None:
+        raise ModelFailed(f"{feature}: model refused or returned nothing")
+    _write(feature, key, {"content": r.content, "parsed": r.parsed, "tool_calls": r.tool_calls, "usage": r.usage})
+    _log(feature, r.usage, "live", model)
+    return r
+
+
+def _send(client, messages, schema, tools, model, temperature) -> Result:
     kwargs = {"model": model, "messages": messages, "temperature": temperature}
     if tools:
         kwargs["tools"] = tools
@@ -109,7 +125,7 @@ def call(feature: str, messages: list[dict], *, schema=None, tools: list[dict] |
         resp = client.chat.completions.create(**kwargs)
     msg = resp.choices[0].message
     parsed = getattr(msg, "parsed", None)
-    r = Result(
+    return Result(
         content=msg.content,
         parsed=parsed.model_dump() if parsed is not None else None,
         tool_calls=[{"id": tc.id, "name": tc.function.name, "arguments": json.loads(tc.function.arguments or "{}")}
@@ -117,11 +133,6 @@ def call(feature: str, messages: list[dict], *, schema=None, tools: list[dict] |
         usage={"input": resp.usage.prompt_tokens, "output": resp.usage.completion_tokens} if resp.usage else {},
         source="live",
     )
-    if schema is not None and r.parsed is None:
-        raise RuntimeError(f"{feature}: model refused or returned nothing: {getattr(msg, 'refusal', '')}")
-    _write(feature, key, {"content": r.content, "parsed": r.parsed, "tool_calls": r.tool_calls, "usage": r.usage})
-    _log(feature, r.usage, "live", model)
-    return r
 
 
 def recorded_usage() -> dict[str, dict]:
