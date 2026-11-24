@@ -152,3 +152,30 @@ def test_stdio_server_runs_as_a_subprocess(tmp_path):
             return names, policy
     names, policy = asyncio.run(main())
     assert "request_hold" in names and "cannot pay" in policy
+
+
+def test_a_low_price_or_another_jobs_pass_does_not_carry_to_a_big_job():
+    async def steps(call):
+        _, big = await call("scope_job", {"description": "replace my old ac system", "zip_code": "85712"})
+        _, rng = await call("get_price_range", {"job_id": big["job_id"]})
+        passed = await call("check_license", {"pro_id": "P07", "price": 1})      # P07 has no ROC license
+        _, av = await call("check_availability", {"pro_id": "P07"})
+        return rng, passed, await call("request_hold", {"job_id": big["job_id"], "pro_id": "P07",
+                                                        "slot": av["open_slots"][0]})
+    rng, passed, hold = session(steps)
+    assert rng["high"] > 1000 and passed[1]["ok"]
+    assert not hold[0] and "ROC license" in hold[1]["error"] and mcp_server.load_requests() == []
+
+
+def test_a_job_the_judge_held_back_is_refused(monkeypatch):
+    from app.features import safety_triage
+
+    real = safety_triage.triage
+    monkeypatch.setattr(safety_triage, "triage", lambda c: real(c).model_copy(update={"passed_judge": False}))
+
+    async def steps(call):
+        _, j = await call("scope_job", {"description": "kitchen sink drips", "zip_code": "85719"})
+        await call("check_license", {"pro_id": "P15", "price": 340})
+        return await call("request_hold", {"job_id": j["job_id"], "pro_id": "P15", "slot": "Wed 8 to 10 AM"})
+    ok, r = session(steps)
+    assert not ok and "held this job back" in r["error"]

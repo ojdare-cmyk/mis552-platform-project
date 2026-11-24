@@ -6,8 +6,8 @@ triage(card), in order:
    lower that, and the model is not even asked (cheaper, and it can't be talked out of it).
 2. Labeler agent (few-shot, structured output): emergency | urgent | routine | diy_safe, a reason, and a
    short DIY tip only when diy_safe.
-3. Refusal policy (governance.diy_allowed): no DIY label on a flagged job. A card marked emergency by
-   Snap & Scope is never labeled lower.
+3. Refusal policy (governance.diy_allowed): no DIY label on a flagged job. An urgent or emergency
+   card is never labeled lower.
 4. Judge agent (LLM-as-judge): checks the label and the tip against the card. A fail holds the card back
    (passed_judge = False) and moves the label one step safer, for a person to review.
 Without a key or a recording, steps 2 and 4 use rule versions, and the result says so in `source`.
@@ -25,6 +25,7 @@ from app.shared.schemas import JobCard, TriageResult
 
 LABELS = ("emergency", "urgent", "routine", "diy_safe")
 DANGER = ("gas", "sparking", "exposed wire", "smoke", "carbon monoxide", "structural")   # shown as badges on the page
+RANK = {"diy_safe": 0, "routine": 1, "urgent": 2, "emergency": 3}
 SAFER = {"diy_safe": "routine", "routine": "urgent", "urgent": "emergency", "emergency": "emergency"}
 
 # Jobs a careful homeowner can do, each with a tip grounded in a cost-guide chunk (data/cost_guide.json).
@@ -170,9 +171,10 @@ def triage(card: JobCard) -> TriageDetail:
         lab, source, model_ok = rule_label(card), f"rule labeler and judge ({e.reason})", False
 
     label, notes = lab["label"], []
-    if card.severity == "emergency" and label != "emergency":
-        label = "emergency"
-        notes.append("Raised to emergency: Snap & Scope marked the card emergency.")
+    if card.severity in ("urgent", "emergency") and RANK[label] < RANK[card.severity]:
+        # never lower than the card's own severity ("routine" is the lowest a card has, so DIY-safe is still allowed)
+        label = card.severity
+        notes.append(f"Raised to {label}: Snap & Scope marked the card {label}.")
     ok, msg = diy_allowed(label, card.safety_flags)
     if not ok:
         label = "emergency"
