@@ -193,3 +193,12 @@ def test_no_sequence_of_moves_closes_outside_the_limits(monkeypatch):
         for t in run(deal, card, pro, low=320, high=346, rounds=5):
             if t.get("agreed"):
                 assert floor <= t["price"] <= limit, (seed, t["price"])
+
+
+def test_no_comparables_means_no_range_not_zero_dollars(monkeypatch):
+    card, pro, deal = setup()
+    sent = fake_calls(monkeypatch, {"negotiation_homeowner": [move("No past job to compare.", 150)],
+                                    "negotiation_pro": [move("ok", 172)]})
+    negotiation.negotiate(deal, price_anchor=0, rounds=1, ceiling=0, card=card, pro=pro, comps=[])
+    assert sent and all('"fair_range": null' in m[1]["content"] for _, m in sent)
+    assert run(deal, card, pro) and '"fair_range": [200, 300]' in negotiation._state_msg(card, deal, 200, 300, [], [], "pro")[0]
