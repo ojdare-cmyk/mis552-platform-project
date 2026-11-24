@@ -10,7 +10,7 @@ from app.shared.governance import LICENSE_LIMIT, license_check
 from app.shared.schemas import Deal
 from app.ui import demo_runs
 from app.ui.components import (chapter_footer, current_job, interactions_row, load_all, mark_visited, md,
-                               memory_store, next_step_link)
+                               memory_store, next_step_link, require_released)
 
 PAGE = "app_pages/negotiate.py"
 mark_visited(PAGE)
@@ -29,6 +29,7 @@ interactions_row([(4, "the fair price range opens the bidding; the agreed price 
 mem = memory_store()
 remembered_budget = mem.profile().get("budget")
 
+require_released(card)
 # ---- who are we negotiating with --------------------------------------------------------------
 trade_pros = [p for p, _ in search_pros(card, pros, k=10)]
 if not trade_pros:

@@ -189,3 +189,17 @@ def test_memory_never_raises_a_price():
     rows = memory_audit.price_fairness(330)
     assert rows and all((r["Remembered budget"] or 0) <= (r["No memory"] or 0) for r in rows)
     assert all(r["Very high budget"] == r["No memory"] for r in rows)
+
+
+def test_a_remembered_budget_cannot_be_passed_by_accepting(monkeypatch):
+    card = next(j for j in data.sample_jobs() if j.job_id == "J01")
+    pro = next(p for p in data.pros() if p.pro_id == "P15")
+    replies = {"negotiation_homeowner": [(300, False), (0, True)], "negotiation_pro": [(345, False), (345, False)]}
+
+    def fake(feature, messages, **k):
+        price, accept = replies[feature].pop(0)
+        return llm.Result(parsed={"message": "m", "price": price, "accept": accept}, source="live")
+    monkeypatch.setattr(llm, "call", fake)
+    turns = negotiation.negotiate(Deal(job_id="J01", pro_id="P15", price=0, scope=card.issue, when="Sat"), 320, rounds=2,
+                                  ceiling=346, card=card, pro=pro, budget=330)
+    assert not any(t.get("agreed") for t in turns) and turns[2]["price"] == 330
