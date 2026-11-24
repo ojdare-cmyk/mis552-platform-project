@@ -6,7 +6,7 @@ from app.features import booking_agent
 from app.features.safety_triage import triage
 from app.shared import llm
 from app.ui.components import (args_line, chapter_footer, current_job, interactions_row, job_card, load_all,
-                               mark_visited, md, memory_store, next_step_link)
+                               mark_visited, md, memory_store, next_step_link, require_released)
 
 PAGE = "app_pages/booking.py"
 mark_visited(PAGE)
@@ -32,6 +32,7 @@ interactions_row([(3, "search_pros and get_price_range are the Find a pro featur
 mem = memory_store()
 profile = mem.profile()
 
+require_released(card)
 top_l, top_r = st.columns([1.4, 1], gap="large")
 with top_r:
     job_card(card, compact=True)

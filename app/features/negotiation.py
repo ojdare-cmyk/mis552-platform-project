@@ -13,7 +13,8 @@ Guardrails in code, not in the prompts:
 - offers are clamped: the homeowner never offers above its limit or below its own last offer; the pro never
   goes below its floor or above its own last offer. A clamp shows up as a `guardrail` note on the turn.
 - the other side's message is redacted, screened for injection and delimited before an agent reads it.
-- agreement is decided in code: an accept, or offers that cross, settle at the other side's standing price.
+- agreement is decided in code: an accept, or offers that cross, settle at the other side's standing price. An accept
+  past the agent's own limit is refused and becomes a counter at that limit.
 - hard round cap; when it is hit, a system turn hands the decision back to a person.
 - the agents cannot pay: approved_by_human stays False. The page runs the license gate
   (governance.license_check) and the human approval gate before the mock deposit, and this module adds a
@@ -154,10 +155,17 @@ def negotiate(deal: Deal, price_anchor: float, rounds: int = ROUNDS, *, ceiling:
                 if flagged:
                     turn["screened"] = f"{len(flagged)} instruction-like sentence(s) from the other side removed"
 
-                if move["accept"] and last[other] is not None:
-                    turn.update(price=last[other], agreed=True)
+                theirs = last[other]
+                within = theirs is not None and (theirs <= caps[side] if side == "homeowner" else theirs >= caps[side])
+                if move["accept"] and within:
+                    turn.update(price=theirs, agreed=True)
                 else:
-                    price, note = _clamp(side, move["price"], last[side], caps[side])
+                    asked = caps[side] if move["accept"] and theirs is not None else move["price"]
+                    price, note = _clamp(side, asked, last[side], caps[side])
+                    if move["accept"] and theirs is not None:        # it tried to accept past its own limit
+                        word = "limit" if side == "homeowner" else "floor"
+                        note = "; ".join(filter(None, [f"accept refused: ${theirs:,.0f} is past the {side}'s {word} "
+                                                       f"${caps[side]:,.0f}", note]))
                     turn["price"] = price
                     if note:
                         turn["guardrail"] = note
