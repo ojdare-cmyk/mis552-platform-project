@@ -149,7 +149,7 @@ def guarded_tools(card: JobCard, pros, past, holds: list, emergency: bool, memor
     by_id = {p.pro_id: p for p in pros}
 
     def check_license(pro_id: str, price: float):
-        at = max(float(price), expected_price(card, by_id[pro_id], past))
+        at = max(expected_price(card, by_id[pro_id], past), float(price))      # this order: NaN never wins
         res = {**base["check_license"](pro_id=pro_id, price=at), "price_checked": round(at)}
         passed.discard(pro_id)
         if res["ok"]:
