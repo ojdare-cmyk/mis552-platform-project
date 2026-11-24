@@ -151,3 +151,43 @@ def test_review_case_j06_cannot_be_held_with_an_unlicensed_pro():
     res = tools["check_license"](pro_id="P07", price=1)                 # P07 has no ROC license
     assert not res["ok"] and res["price_checked"] > 5000
     assert "error" in tools["hold_slot"](pro_id="P07", slot="Sun 3 AM")
+
+
+@pytest.mark.parametrize("job_id", ["J01", "J02", "J03", "J04", "J05", "J06"])
+def test_negotiate_and_find_a_pro_show_the_same_range(job_id):
+    from app.ui.demo_runs import anchor_for
+
+    low, high, comps, _ = anchor_for(J(job_id), data.past_jobs())
+    pr = fp.price_range(J(job_id), data.past_jobs())
+    assert (low, high, comps) == (pr.low, pr.high, pr.comparables)
+
+
+def _no_history(trade, hours):
+    c = J("J01").model_copy(update={"trade": trade, "issue": "Zzz qqq", "description": "zzz", "est_hours": hours, "parts": []})
+    assert fp.price_range(c, data.past_jobs()) is None
+    return c
+
+
+def test_license_price_counts_parts_when_there_is_no_range():
+    from app.features import booking_agent
+
+    pro = next(p for p in data.pros() if p.trade == "plumbing" and not p.licensed_roc)
+    c = _no_history("plumbing", 1)
+    price = booking_agent.expected_price(c, pro, data.past_jobs())
+    assert price > 1000 > pro.hourly_rate                                          # labor alone would have passed
+    tools = booking_agent.guarded_tools(c, data.pros(), data.past_jobs(), [], emergency=False)
+    assert not tools["check_license"](pro_id=pro.pro_id, price=1)["ok"]
+
+
+def test_small_parts_trades_can_still_use_an_unlicensed_pro_without_a_range():
+    from app.features import booking_agent
+
+    pro = next(p for p in data.pros() if p.trade == "handyman" and not p.licensed_roc)
+    assert booking_agent.expected_price(_no_history("handyman", 1), pro, data.past_jobs()) < 1000
+
+
+def test_no_history_in_the_trade_fails_closed():
+    from app.features import booking_agent
+
+    pro = next(p for p in data.pros() if not p.licensed_roc)
+    assert booking_agent.expected_price(_no_history(pro.trade, 0.25), pro, []) >= 1000
