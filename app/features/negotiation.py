@@ -45,7 +45,8 @@ class _Move(BaseModel):
 
 HOMEOWNER_PROMPT = """You are the homeowner's negotiating agent on FixFair, a home repair marketplace in Tucson.
 Your goal: a fair price for this job, not the lowest price at any cost. Be polite and short (one or two sentences).
-- Open near the low end of the fair range and cite the past Tucson jobs it comes from.
+- Open near the low end of the fair range and cite the past Tucson jobs it comes from. If fair_range is null there is no
+  close past job: say so, and reason from the hours and parts instead. Never invent a range.
 - Concede in small steps. Never offer more than your private limit: ${limit:,.0f}.
 - Set accept = true only to accept the pro's latest offer as it stands; then price = that offer.
 - You cannot pay, book or share contact details. A person approves any deposit later.
@@ -75,7 +76,7 @@ def _state_msg(card: JobCard, deal: Deal, low: float, high: float, comps: list[s
         lines.append(f"Round {t['round']} {who}: {text} (offer ${t['price']:,.0f})")
     shared = {"job_id": deal.job_id, "scope": deal.scope, "when": deal.when, "trade": card.trade,
               "est_hours": card.est_hours, "parts": card.parts or [], "zip": card.zip_code,
-              "fair_range": [round(low), round(high)], "fair_range_cites": comps[:6]}
+              "fair_range": [round(low), round(high)] if high else None, "fair_range_cites": comps[:6]}
     msg = ("Shared deal: " + json.dumps(shared) + "\n"
            + wrap_untrusted("negotiation_transcript", "\n".join(lines) or "(no messages yet: you open)")
            + "\nYour turn. Reply with message, price and accept.")

@@ -84,14 +84,18 @@ if __name__ == "__main__":
         w.writeheader()
         w.writerows(rows)
     print(f"Snap & Scope eval, mode: {src}, photos: {not args.no_photo}")
-    for split in ("dev", "holdout"):
+    for split in ("dev", "holdout", "holdout2"):
         part = [r for r in rows if r["split"] == split]
+        if not part:
+            continue
         note = ("rules were written looking at these, so this is optimistic" if split == "dev"
+                else "fresh hazards written by a teammate: the honest safety number" if split == "holdout2"
                 else "honest estimate, except safety flags (rules widened after T03 and T05 were known; was 0 of 2)")
         print(f"\n  [{split}] {note}")
         for k, v in summarize(part).items():
             print(f"  {k:<42} {v:.0%}" if isinstance(v, float) else f"  {k:<42} {v}")
-    misses = [r for r in rows if not (r["trade_ok"] and r["severity_ok"]) or r["danger_missed"]]
+    # holdout2 sentences are not printed, so nobody tunes to them by accident
+    misses = [r for r in rows if r["split"] != "holdout2" and (not (r["trade_ok"] and r["severity_ok"]) or r["danger_missed"])]
     print("\nMisses (candidates for the report's failure cases):")
     for r in misses:
         print(f"  {r['id']} [{r['split']}]: trade {r['pred_trade']} (gold {r['gold_trade']}), severity {r['pred_severity']} "

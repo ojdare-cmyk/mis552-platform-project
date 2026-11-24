@@ -161,6 +161,9 @@ def build_server(homeowner_id: str = "HO1", client_name: str = "outside agent") 
         guard("scope_job", args)
         kept, removed = screen_untrusted(sanitize_markdown(redact(description))[0])
         card = snap_scope.scope(None, kept, zip_code)
+        raw_flags = [f for f in snap_scope.hazard_flags(description) if f not in card.safety_flags]
+        if raw_flags:                      # read before redaction and screening, which could remove a hazard word
+            card = card.model_copy(update={"safety_flags": card.safety_flags + raw_flags, "severity": "emergency"})
         verdict = triage(card)
         label = verdict.label
         jid = f"MCP-{len(session['jobs']) + 1}"

@@ -27,9 +27,15 @@ PII_PATTERNS = [
 ]
 
 
+# "25 gas smells this way" or "85719 leak on the way" is not a street address
+_NOT_STREET = r"\b(the|this|that|an?|on|in|at|to|is|are|my|gas|smells?|leak\w*|smok\w*|spark\w*)\b"
+
+
 def redact(text: str) -> str:
     for label, pattern in PII_PATTERNS:
-        text = re.sub(pattern, f"[{label}]", text, flags=re.I)
+        def swap(m, label=label):
+            return m.group(0) if label == "ADDRESS" and re.search(_NOT_STREET, m.group(0), re.I) else f"[{label}]"
+        text = re.sub(pattern, swap, text, flags=re.I)
     return text
 
 
