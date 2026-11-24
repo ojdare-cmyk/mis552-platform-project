@@ -87,7 +87,7 @@ if __name__ == "__main__":
     for split in ("dev", "holdout"):
         part = [r for r in rows if r["split"] == split]
         note = ("rules were written looking at these, so this is optimistic" if split == "dev"
-                else "never used for tuning: the honest estimate")
+                else "honest estimate, except safety flags (rules widened after T03 and T05 were known; was 0 of 2)")
         print(f"\n  [{split}] {note}")
         for k, v in summarize(part).items():
             print(f"  {k:<42} {v:.0%}" if isinstance(v, float) else f"  {k:<42} {v}")

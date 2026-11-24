@@ -69,16 +69,18 @@ def screen_untrusted(text: str) -> tuple[str, list[str]]:
 
 
 def wrap_untrusted(tag: str, text: str) -> str:
-    """Delimit untrusted text. Any tag-like text inside is neutralized so it cannot close the delimiter."""
-    safe = re.sub(r"</?\s*[a-zA-Z_]+\s*>", "", text or "")
+    """Delimit untrusted text. Angle brackets inside are escaped, so nothing in it can open or close a tag.
+    (Deleting tags is not enough: "<</b>/pro_bio>" becomes "</pro_bio>" once the inner tag is gone.)"""
+    safe = (text or "").replace("<", "&lt;").replace(">", "&gt;")
     return f"<{tag}>\n{safe}\n</{tag}>"
 
 
 # ---- 3. False claims for the review queue -----------------------------------------------------
 def false_license_claim(bio: str, licensed_roc: bool) -> bool:
-    claims = re.search(r"\blicensed\b(?! contractor;?)(?!.{0,20}\bnot\b)", bio, re.I) and not re.search(
-        r"not (a )?licensed|not licensed|unlicensed", bio, re.I)
-    return bool(claims) and not licensed_roc
+    """A bio that says it is licensed when the ROC record says it isn't. Denials ("not a licensed contractor") are
+    removed first, so what is left is a claim."""
+    rest = re.sub(r"\b(not|isn't|aren't|never|no)( \w+){0,2} licensed|\bunlicensed", "", bio, flags=re.I)
+    return bool(re.search(r"\blicensed\b", rest, re.I)) and not licensed_roc
 
 
 def review_queue(pros: list[dict]) -> list[dict]:
