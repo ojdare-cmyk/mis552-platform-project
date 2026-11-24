@@ -121,12 +121,23 @@ def plan(card: JobCard, emergency: bool | None = None) -> list[str]:
 
 
 def expected_price(card: JobCard, pro, past) -> float:
-    """The lowest price the license rule may be checked at: the top of the fair range, or this pro's labor if higher.
-    Parts are not added when there is no range, so this can still be low for a parts-heavy job with no history."""
+    """The lowest price the license rule may be checked at (labor plus parts, as the Arizona rule counts it).
+    With a fair range: its top, or this pro's labor if that is higher. Without one: this pro's labor plus the 90th
+    percentile of parts cost for past jobs in the trade, because we can't show the job is small. With no history in the
+    trade at all it fails closed, at the license limit. So with no comparable, an unlicensed pro is refused in trades
+    where parts can run near $1,000, even for a job that would have been small; a person can still book that."""
     from app.features.find_pro import price_range
+    from app.shared import data
 
+    labor = pro.hourly_rate * card.est_hours
     pr = price_range(card, past)
-    return max(pr.high if pr else 0.0, pro.hourly_rate * card.est_hours)
+    if pr:
+        return max(pr.high, labor)
+    ids = {j.job_id for j in past if j.trade == card.trade}
+    parts = sorted(r["parts_cost"] for r in data.raw("past_jobs") if r["job_id"] in ids)
+    if not parts:
+        return max(labor, float(LICENSE_LIMIT))
+    return labor + parts[min(len(parts) - 1, int(0.9 * len(parts)))]
 
 
 def guarded_tools(card: JobCard, pros, past, holds: list, emergency: bool, memory=None) -> dict:

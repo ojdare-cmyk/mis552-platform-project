@@ -260,11 +260,7 @@ def run_agent(card: JobCard, tools: dict, emergency: bool, max_steps: int = 8,
 # Quote Negotiation (Ch. 6) placeholder: two agents over one shared deal
 # --------------------------------------------------------------------------------------------
 def anchor_for(card: JobCard, past: list[PastJob]) -> tuple[float, float, list[str], str]:
-    """Opening anchor. Same-issue comparables when they exist, else the Ch. 4 range."""
-    same = [j for j in past if j.issue.lower() == card.issue.lower()]
-    if same:
-        prices = sorted(j.final_price for j in same)
-        return min(prices), max(prices), [j.job_id for j in same], "same-issue past jobs"
+    """Opening anchor: the Ch. 4 fair range, the same one Find a pro shows, so the two pages can't disagree."""
     pr = price_range(card, past)
     if pr:
         return pr.low, pr.high, pr.comparables, "Fair price range (Ch. 4)"
