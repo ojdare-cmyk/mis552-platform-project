@@ -62,13 +62,15 @@ if __name__ == "__main__":
     rows = run(args.e2e)
     mode = "live" if any(r["source"].startswith(("live", "cached")) for r in rows) else "offline"
     print(f"Triage eval, mode: {mode}, input: {'Snap & Scope cards' if args.e2e else 'gold cards'}")
-    for split in ("dev", "holdout"):
+    for split in ("dev", "holdout", "holdout2"):
+        if not any(r["split"] == split for r in rows):
+            continue
         print(f"\n  [{split}]")
         for k, v in summary([r for r in rows if r["split"] == split]).items():
             print(f"  {k:<36} {v:.0%}" if isinstance(v, float) else f"  {k:<36} {v}")
     print("\nMisses:")
     for r in rows:
-        if not r["ok"]:
+        if not r["ok"] and r["split"] != "holdout2":
             print(f"  {r['id']} [{r['split']}]: {r['pred']} (gold {r['gold']}), judge {r['judge']}  “{r['sentence'][:55]}”")
     out = ROOT / "tests" / "results" / f"triage_{mode}{'_e2e' if args.e2e else ''}.csv"
     with out.open("w", newline="") as fh:
