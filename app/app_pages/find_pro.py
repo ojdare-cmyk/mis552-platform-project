@@ -6,8 +6,7 @@ from app.features import find_pro
 from app.features.safety_triage import parse_query
 from app.shared import memory
 from app.ui.components import (chapter_footer, comparables_table, current_job, interactions_row, load_all,
-                               mark_visited, md, memory_store, next_step_link, price_band_chart, pro_card,
-                               safe_md)
+                               mark_visited, md, memory_store, next_step_link, price_band_chart, pro_card, require_released, safe_md)
 
 PAGE = "app_pages/find_pro.py"
 mark_visited(PAGE)
@@ -26,6 +25,7 @@ interactions_row([(2, "the search is prefilled from the job card"),
 mem = memory_store()
 profile = mem.profile()
 
+require_released(card)
 left, right = st.columns([1.55, 1], gap="large")
 with left:
     default_q = f"{card.issue.lower()}, {card.trade}, near {card.zip_code}"
