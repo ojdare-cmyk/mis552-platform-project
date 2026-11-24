@@ -18,8 +18,9 @@ Tools (read-only ones are annotated as such, so hosts can auto-approve them):
 
 The rules live at the boundary, in code, because an outside agent ignores our prompts:
 - No payment, deposit, negotiation or messaging tool exists. Money never moves through MCP.
-- request_hold is refused until check_license passed for that pro in this session, and the slot must be one the
-  pro actually has. On a safety job, search is forced to licensed pros.
+- request_hold is refused until check_license passed for that pro in this session, and it checks the license rule again
+  for that job at the price our code expects, so a low price or another job's pass can't carry over. The slot must be
+  one the pro actually has, and a job the safety judge held back is refused. On a safety job, search is forced to licensed pros.
 - A hold is only a *request*: the homeowner approves it on FixFair's own Outside agents page. The approval
   happens on a surface the outside agent doesn't control (an approval collected through the agent's own app
   could be faked by that agent).
@@ -99,13 +100,14 @@ def decide(request_id: str, approve: bool) -> dict:
 def build_server(homeowner_id: str = "HO1", client_name: str = "outside agent") -> MCPServer:
     """One server = one session: its own job cards, license passes and call counter."""
     from app.features import find_pro, snap_scope
+    from app.features.booking_agent import expected_price
     from app.features.safety_triage import triage
     from app.shared import data
     from app.ui.demo_runs import _availability
 
     pros = {p.pro_id: p for p in data.pros()}
     past = data.past_jobs()
-    session = {"id": uuid.uuid4().hex[:6], "calls": 0, "jobs": {}, "passed": set(), "emergency": set()}
+    session = {"id": uuid.uuid4().hex[:6], "calls": 0, "jobs": {}, "passed": set(), "emergency": set(), "held": set()}
     server = MCPServer("FixFair", instructions=POLICY, version="1.0")
 
     def audit(tool: str, args: dict, result: dict) -> dict:
@@ -141,11 +143,14 @@ def build_server(homeowner_id: str = "HO1", client_name: str = "outside agent") 
         guard("scope_job", args)
         kept, removed = screen_untrusted(redact(description))
         card = snap_scope.scope(None, kept, zip_code)
-        label = triage(card).label
+        verdict = triage(card)
+        label = verdict.label
         jid = f"MCP-{len(session['jobs']) + 1}"
         session["jobs"][jid] = card.model_copy(update={"job_id": jid})
         if label == "emergency":
             session["emergency"].add(jid)
+        if not verdict.passed_judge:
+            session["held"].add(jid)
         out = {"job_id": jid, "trade": card.trade, "issue": card.issue, "severity": card.severity,
                "safety_label": label, "safety_flags": card.safety_flags, "est_hours": card.est_hours,
                "licensed_only": label == "emergency",
@@ -249,6 +254,11 @@ def build_server(homeowner_id: str = "HO1", client_name: str = "outside agent") 
         if pro_id not in session["passed"]:
             fail("request_hold", args, "Refused by FixFair: check_license must pass for this pro "
                                                          "first.")
+        if job_id in session["held"]:
+            fail("request_hold", args, "Refused by FixFair: the safety judge held this job back for a person to review.")
+        ok, msg = license_check(expected_price(card, p, past), p.licensed_roc)      # for THIS job, at OUR price
+        if not ok:
+            fail("request_hold", args, f"Refused by FixFair: {msg}")
         if job_id in session["emergency"] and not p.licensed_roc:
             fail("request_hold", args, "Refused by FixFair: safety jobs go to licensed pros only.")
         if slot not in _availability(pro_id):
