@@ -153,7 +153,21 @@ def call(feature: str, messages: list[dict], *, schema=None, tools: list[dict] |
 
     from openai import OpenAI
 
-    client = OpenAI(max_retries=0, timeout=TIMEOUT_S)      # a hidden retry would be a second, uncounted call
+    try:
+        client = OpenAI(max_retries=0, timeout=TIMEOUT_S)      # a hidden retry would be a second, uncounted call
+        r = _send(client, messages, schema, tools, model, temperature)
+    except NoModel:                                            # over budget, or already explained
+        raise
+    except Exception as e:                                     # no client, or a reply that can't be read
+        raise ModelFailed(f"the model call failed: {type(e).__name__}") from e
+    if schema is not None and r.parsed is None:
+        raise ModelFailed(f"{feature}: model refused or returned nothing")
+    _write(feature, key, {"content": r.content, "parsed": r.parsed, "tool_calls": r.tool_calls, "usage": r.usage})
+    _log(feature, r.usage, "live", model)
+    return r
+
+
+def _send(client, messages, schema, tools, model, temperature) -> Result:
     kwargs = {"model": model, "messages": messages, "temperature": temperature}
     if tools:
         kwargs["tools"] = tools
@@ -165,7 +179,7 @@ def call(feature: str, messages: list[dict], *, schema=None, tools: list[dict] |
         resp = spend(kwargs, lambda req: client.chat.completions.create(**req))
     msg = resp.choices[0].message
     parsed = getattr(msg, "parsed", None)
-    r = Result(
+    return Result(
         content=msg.content,
         parsed=parsed.model_dump() if parsed is not None else None,
         tool_calls=[{"id": tc.id, "name": tc.function.name, "arguments": json.loads(tc.function.arguments or "{}")}
@@ -173,11 +187,6 @@ def call(feature: str, messages: list[dict], *, schema=None, tools: list[dict] |
         usage={"input": resp.usage.prompt_tokens, "output": resp.usage.completion_tokens} if resp.usage else {},
         source="live",
     )
-    if schema is not None and r.parsed is None:
-        raise ModelFailed(f"{feature}: model refused or returned nothing")
-    _write(feature, key, {"content": r.content, "parsed": r.parsed, "tool_calls": r.tool_calls, "usage": r.usage})
-    _log(feature, r.usage, "live", model)
-    return r
 
 
 def recorded_usage() -> dict[str, dict]:

@@ -226,3 +226,19 @@ def test_sidebar_says_when_the_budget_is_reached(openai, monkeypatch):
     assert not at.exception and any("Budget reached" in m.value for m in at.markdown)
     at.switch_page("app_pages/governance.py").run()
     assert not at.exception and any(m.label == "Daily cap" for m in at.metric)
+
+
+def test_an_unreadable_tool_call_falls_back_and_names_the_reason(openai, monkeypatch):
+    real = llm._send
+
+    def bad(*a):
+        real(*a)                                  # sent and charged, then the reply can't be parsed
+        raise json.JSONDecodeError("x", "{", 0)
+    monkeypatch.setattr(llm, "_send", bad)
+    with pytest.raises(llm.ModelFailed) as e:
+        llm.call("t", MSGS)
+    assert "JSONDecodeError" in e.value.reason and budget.status()["spent"] > 0
+
+
+def test_there_is_one_modelfailed_and_it_carries_the_reason():
+    assert llm.ModelFailed("why").reason == "why" and issubclass(llm.ModelFailed, (llm.NoModel, RuntimeError))

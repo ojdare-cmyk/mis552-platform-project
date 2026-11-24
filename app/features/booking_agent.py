@@ -8,8 +8,10 @@ run(card, approved_plan, ...)
 
 Guardrails in code, not in the prompt (Chapter 5 lab: "capabilities you keep out of the toolbox are guardrails"):
 - no payment tool at all; the deposit lives on the Negotiate page behind a human click
-- hold_slot is refused unless check_license passed for that pro first
-- on a safety job, search_pros is forced to licensed pros only, whatever the model asks
+- check_license runs at the price our code expects (top of the fair range, or labor if that is higher), so a low
+  price from the model can't pass the rule; hold_slot is refused until it passed for that pro, and only for a slot the
+  pro has open
+- on a safety job, search and hold are limited to licensed pros, whatever the model asks
 - pro bios in search results are screened for injection and delimited (governance, issue #8)
 - unknown tools or bad arguments come back as an error observation instead of crashing the loop
 
@@ -118,6 +120,15 @@ def plan(card: JobCard, emergency: bool | None = None) -> list[str]:
         return booking_plan(card, emergency)
 
 
+def expected_price(card: JobCard, pro, past) -> float:
+    """The lowest price the license rule may be checked at: the top of the fair range, or this pro's labor if higher.
+    Parts are not added when there is no range, so this can still be low for a parts-heavy job with no history."""
+    from app.features.find_pro import price_range
+
+    pr = price_range(card, past)
+    return max(pr.high if pr else 0.0, pro.hourly_rate * card.est_hours)
+
+
 def guarded_tools(card: JobCard, pros, past, holds: list, emergency: bool, memory=None) -> dict:
     """The demo toolbox with the code guardrails wrapped around it. memory: an app.shared.memory.Store, or None."""
     from app.ui.demo_runs import make_tools
@@ -135,8 +146,12 @@ def guarded_tools(card: JobCard, pros, past, holds: list, emergency: bool, memor
                 r["bio_flag"] = f"{len(removed)} instruction-like sentence(s) removed"
         return rows
 
+    by_id = {p.pro_id: p for p in pros}
+
     def check_license(pro_id: str, price: float):
-        res = base["check_license"](pro_id=pro_id, price=price)
+        at = max(expected_price(card, by_id[pro_id], past), float(price))      # this order: NaN never wins
+        res = {**base["check_license"](pro_id=pro_id, price=at), "price_checked": round(at)}
+        passed.discard(pro_id)
         if res["ok"]:
             passed.add(pro_id)
         return res
@@ -144,6 +159,10 @@ def guarded_tools(card: JobCard, pros, past, holds: list, emergency: bool, memor
     def hold_slot(pro_id: str, slot: str):
         if pro_id not in passed:
             return {"error": "Refused by FixFair: check_license must pass for this pro before hold_slot."}
+        if emergency and not by_id[pro_id].licensed_roc:
+            return {"error": "Refused by FixFair: a safety job can only be held with a licensed pro."}
+        if slot not in base["check_availability"](pro_id=pro_id)["open_slots"]:
+            return {"error": "Refused by FixFair: that is not one of this pro's open slots."}
         return base["hold_slot"](pro_id=pro_id, slot=slot)
 
     def remember_preference(key: str, value: str, reason: str = ""):

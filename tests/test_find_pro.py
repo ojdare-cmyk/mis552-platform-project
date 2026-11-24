@@ -142,3 +142,12 @@ def test_completed_jobs_are_searchable_and_explained():
     hits = fp.hybrid_search("capacitor replacement", data.pros(), k=3, trade="hvac")
     m = next(m for m in hits if m.pro.pro_id == done)
     assert "has done: Capacitor replacement" in m.why and "capacitor" in m.terms
+
+
+def test_review_case_j06_cannot_be_held_with_an_unlicensed_pro():
+    from app.features import booking_agent
+
+    tools = booking_agent.guarded_tools(J("J06"), data.pros(), data.past_jobs(), [], emergency=True)
+    res = tools["check_license"](pro_id="P07", price=1)                 # P07 has no ROC license
+    assert not res["ok"] and res["price_checked"] > 5000
+    assert "error" in tools["hold_slot"](pro_id="P07", slot="Sun 3 AM")
