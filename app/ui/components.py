@@ -91,6 +91,25 @@ def interactions_row(items: list[tuple[int, str]]) -> None:
             st.badge(f"Interaction {n}: {label}", icon=":material/hub:", color="violet", help=INTERACTIONS[n])
 
 
+def require_released(card: JobCard) -> None:
+    """Interaction 1: a card the safety judge held back goes no further until a person releases it. Stops the page."""
+    from app.features.safety_triage import triage
+
+    released = st.session_state.setdefault("released", {})
+    r = triage(card)
+    seen = (r.label, r.judge_reason)              # a new verdict needs a new release
+    if r.passed_judge or released.get(card.job_id) == seen:
+        return
+    st.warning(f"**Held back by the safety judge.** {r.judge_reason} A person has to review this card before any pro "
+               "sees it.", icon=":material/gpp_bad:")
+
+    def _release() -> None:
+        st.session_state.released[card.job_id] = seen
+
+    st.button("I reviewed this card: release it", icon=":material/verified_user:", on_click=_release)
+    st.stop()
+
+
 def job_card(card: JobCard, live: bool | None = None, compact: bool = False) -> None:
     """The structured job card from Snap & Scope. Cards, not JSON."""
     with st.container(border=True):

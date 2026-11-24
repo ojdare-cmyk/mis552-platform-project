@@ -151,3 +151,45 @@ def test_rounds_are_capped_at_max():
     card, pro, deal = setup()
     turns = run(deal, card, pro, rounds=50)
     assert max(t["round"] for t in turns) <= negotiation.MAX_ROUNDS
+
+
+@pytest.mark.parametrize("theirs", [347, 400, 5000])
+def test_homeowner_cannot_accept_past_its_limit(monkeypatch, theirs):
+    card, pro, deal = setup()
+    limit, floor = negotiation.limits(card, pro, 320, 346)
+    fake_calls(monkeypatch, {"negotiation_homeowner": [move("open", floor), move("Deal!", theirs, accept=True)],
+                             "negotiation_pro": [move("mine", theirs), move("no", theirs)]})
+    turns = run(deal, card, pro, low=320, high=346, rounds=2)
+    assert not any(t.get("agreed") for t in turns)
+    assert turns[2]["price"] == limit and "accept refused" in turns[2]["guardrail"]
+
+
+def test_pro_cannot_accept_below_its_floor(monkeypatch):
+    card, pro, deal = setup()
+    limit, floor = negotiation.limits(card, pro, 320, 346)
+    fake_calls(monkeypatch, {"negotiation_homeowner": [move("open", 5)], "negotiation_pro": [move("ok", 5, accept=True)]})
+    turns = run(deal, card, pro, low=320, high=346, rounds=1)
+    assert not any(t.get("agreed") for t in turns) and turns[1]["price"] == floor
+
+
+def test_an_accept_exactly_at_the_limit_still_closes(monkeypatch):
+    card, pro, deal = setup()
+    limit, floor = negotiation.limits(card, pro, 320, 346)
+    fake_calls(monkeypatch, {"negotiation_homeowner": [move("open", floor), move("Deal", limit, accept=True)],
+                             "negotiation_pro": [move("mine", limit)]})
+    turns = run(deal, card, pro, low=320, high=346)
+    assert turns[2]["agreed"] and turns[2]["price"] == limit
+
+
+def test_no_sequence_of_moves_closes_outside_the_limits(monkeypatch):
+    import random
+
+    card, pro, deal = setup()
+    limit, floor = negotiation.limits(card, pro, 320, 346)
+    for seed in range(300):
+        rnd = random.Random(seed)
+        monkeypatch.setattr(llm, "call", lambda *a, **k: move("m", rnd.choice([-50, 0, 5, 200, 300, 340, 400, 9000]),
+                                                              accept=rnd.random() < 0.4))
+        for t in run(deal, card, pro, low=320, high=346, rounds=5):
+            if t.get("agreed"):
+                assert floor <= t["price"] <= limit, (seed, t["price"])
