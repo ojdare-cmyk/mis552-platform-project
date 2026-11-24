@@ -261,6 +261,9 @@ def test_an_unreadable_photo_gets_the_retake_card_not_a_crash(monkeypatch, tmp_p
     assert any("could not be opened" in w.value for w in at.warning)
 
 
-def test_redaction_cannot_hide_a_hazard():
-    card = scope(None, "Since June 25 gas smells Dr house, call 520-555-0101", "85719")
-    assert "gas" in card.safety_flags and card.severity == "emergency" and "555" not in card.description
+def test_redaction_cannot_hide_a_hazard(monkeypatch):
+    real = snap_scope.redact                       # whatever redaction removes, the hazard was read first
+    monkeypatch.setattr(snap_scope, "redact", lambda t: real(t).replace("sparking way", "[ADDRESS]"))
+    card = scope(None, "Outlet 12 sparking way too much, call 520-555-0101", "85719")
+    assert "spark" not in card.description and "555" not in card.description
+    assert "sparking" in card.safety_flags and card.severity == "emergency"
