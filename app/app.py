@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import streamlit as st
 
-from app.shared import auth
+from app.shared import auth, budget
 from app.shared.memory import homeowners, state_dir
 from app.ui.components import STEPS, all_jobs, load_all, memory_panel
 
@@ -58,6 +58,14 @@ elif AUTH == "guest":
 else:
     st.session_state.setdefault("homeowner_id", "HO1")
 
+# whose spending this page run counts against (app/shared/budget.py)
+if AUTH == "login":
+    budget.set_client(st.session_state["homeowner_id"])
+else:
+    from streamlit.runtime.scriptrunner import get_script_run_ctx
+    ctx = get_script_run_ctx()
+    budget.set_client(f"session:{ctx.session_id if ctx else 'none'}")
+
 LIVE = bool(os.environ.get("OPENAI_API_KEY"))
 
 # ---- navigation: top bar, in the order of the demo -----------------------------------------
@@ -73,7 +81,11 @@ with st.sidebar:
     st.markdown("## :material/home_repair_service: FixFair")
     st.caption("Tucson home repair, scoped and priced fairly")
     if LIVE:
-        st.badge("Live mode: key found in environment", icon=":material/bolt:", color="orange")
+        spend = budget.status()
+        if not spend["ok"] or spend["left"] <= 0 or spend["mine"] >= spend["client_cap"]:
+            st.badge("Budget reached: recorded and offline only", icon=":material/money_off:", color="red")
+        else:
+            st.badge("Live mode: key found in environment", icon=":material/bolt:", color="orange")
     else:
         st.badge("Cached demo mode: no API key", icon=":material/cloud_off:", color="gray")
 

@@ -15,5 +15,11 @@ os.environ["FIXFAIR_EMBED"] = "tfidf"
 
 
 @pytest.fixture(autouse=True)
+def no_key(monkeypatch):
+    """The suite can never spend money, even where a key is set. Tests that need live mode set a fake key."""
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+
+
+@pytest.fixture(autouse=True)
 def fresh_memory(monkeypatch, tmp_path_factory):
     monkeypatch.setenv("FIXFAIR_STATE_DIR", str(tmp_path_factory.mktemp("state")))

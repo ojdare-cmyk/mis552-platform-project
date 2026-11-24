@@ -166,8 +166,8 @@ def triage(card: JobCard) -> TriageDetail:
         lab = {**r.parsed, "tip_source": "model"}
         source = f"{r.source} labeler and judge ({llm.MODEL})"
         model_ok = True
-    except llm.NoModel:
-        lab, source, model_ok = rule_label(card), "rule labeler and judge (no API key)", False
+    except llm.NoModel as e:
+        lab, source, model_ok = rule_label(card), f"rule labeler and judge ({e.reason})", False
 
     label, notes = lab["label"], []
     if card.severity == "emergency" and label != "emergency":

@@ -177,10 +177,10 @@ def negotiate(deal: Deal, price_anchor: float, rounds: int = ROUNDS, *, ceiling:
         turns.append({"round": rounds, "side": "system", "price": None, "source": src,
                       "text": f"Round cap of {rounds} reached with no deal. A person decides next."})
         return turns
-    except llm.NoModel:
+    except llm.NoModel as e:
         out = negotiate_script(card, pro, low, high, max_rounds=rounds)
         for t in out:
-            t["source"] = "scripted replay (no API key, no recording)"
+            t["source"] = f"scripted replay ({e.reason})"
         agreed = next((t for t in out if t.get("agreed")), None)
         if agreed and budget and agreed["price"] > budget:        # the script doesn't know the budget
             agreed.pop("agreed")

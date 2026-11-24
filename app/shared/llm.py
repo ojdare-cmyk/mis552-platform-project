@@ -16,9 +16,12 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
+
+from app.shared import budget
 
 MODEL = os.environ.get("FIXFAIR_MODEL", "gpt-4o-mini")
 CACHE_DIR = Path(__file__).resolve().parents[2] / "cache"
@@ -28,8 +31,30 @@ PRICES = {"gpt-4o-mini": (0.15, 0.60), "gpt-4o": (2.50, 10.00), "gpt-4.1-mini": 
 COST_LOG: list[dict] = []          # every call this process made or replayed, newest last
 
 
+MAX_OUTPUT_TOKENS = 1000           # every live call has a hard output limit, so its worst case is known
+TIMEOUT_S = 30
+IMAGE_TOKENS = 2833 + 4 * 5667     # one high-detail photo up to 1024 px, at the highest figure reported for 4o-mini
+
+
 class NoModel(Exception):
-    """No recording and no API key: the caller should use its offline fallback."""
+    """No model answer, so the caller should use its offline fallback."""
+    reason = "no API key, no recording"
+
+
+class BudgetExceeded(NoModel):
+    """The spend cap refused a live call."""
+
+    def __init__(self, reason: str):
+        super().__init__(reason)
+        self.reason = reason
+
+
+class ModelFailed(NoModel, RuntimeError):
+    """The live call errored, timed out or returned nothing usable."""
+
+    def __init__(self, reason: str):
+        super().__init__(reason)
+        self.reason = reason
 
 
 @dataclass
@@ -76,6 +101,7 @@ def _write(feature: str, key: str, rec: dict) -> None:
 
 
 def _log(feature: str, usage: dict, source: str, model: str) -> None:
+    del COST_LOG[:-500]
     COST_LOG.append({"feature": feature, "model": model, "source": source, "input": usage.get("input", 0),
                      "output": usage.get("output", 0), "usd": round(cost_usd(usage, model), 6), "t": time.time()})
 
@@ -83,6 +109,35 @@ def _log(feature: str, usage: dict, source: str, model: str) -> None:
 def log_usage(feature: str, usage: dict, source: str = "live", model: str = MODEL) -> None:
     """For features that call the model themselves (Snap & Scope) but still belong in the cost log."""
     _log(feature, usage, source, model)
+
+
+def spend(request: dict, send, *, images: int = 0):
+    """Every live call goes through here: reserve the worst case, send, settle the real cost. Returns the response.
+    Worst case = every UTF-8 byte of the request is a token (an upper bound) + images + the full output limit."""
+    model = request["model"]
+    if model not in PRICES:                    # an unlisted model can't be priced, so it can't be capped
+        raise BudgetExceeded(f"no price listed for model {model}")
+    body = json.dumps({**request, "response_format": None}, default=str, ensure_ascii=False)
+    schema = request.get("response_format")
+    if schema is not None:
+        body += json.dumps(schema.model_json_schema())
+    if images:                                 # the base64 photo is billed as image tokens, not as text
+        body = re.sub(r"data:image/[a-z]+;base64,[A-Za-z0-9+/=]+", "", body)
+    worst = {"input": len(body.encode()) + 500 + images * IMAGE_TOKENS, "output": MAX_OUTPUT_TOKENS}
+    try:
+        hold = budget.reserve(cost_usd(worst, model))
+    except budget.Exceeded as e:
+        raise BudgetExceeded(str(e)) from None
+    try:
+        resp = send({**request, "max_completion_tokens": MAX_OUTPUT_TOKENS})
+    except Exception as e:                     # may still have been billed: the reservation stays
+        raise ModelFailed(f"the model call failed: {type(e).__name__}") from e
+    if resp.usage:
+        real = {"input": resp.usage.prompt_tokens, "output": resp.usage.completion_tokens}
+        if images:                             # reported image tokens may be lower than billed: charge the larger
+            real["input"] = max(real["input"], images * IMAGE_TOKENS)
+        budget.settle(hold, cost_usd(real, model))
+    return resp
 
 
 def call(feature: str, messages: list[dict], *, schema=None, tools: list[dict] | None = None,
@@ -98,15 +153,16 @@ def call(feature: str, messages: list[dict], *, schema=None, tools: list[dict] |
 
     from openai import OpenAI
 
-    client = OpenAI()
+    client = OpenAI(max_retries=0, timeout=TIMEOUT_S)      # a hidden retry would be a second, uncounted call
     kwargs = {"model": model, "messages": messages, "temperature": temperature}
     if tools:
         kwargs["tools"] = tools
     if schema is not None:
+        kwargs["response_format"] = schema
         parse = getattr(client.chat.completions, "parse", None) or client.beta.chat.completions.parse
-        resp = parse(response_format=schema, **kwargs)
+        resp = spend(kwargs, lambda req: parse(**req))
     else:
-        resp = client.chat.completions.create(**kwargs)
+        resp = spend(kwargs, lambda req: client.chat.completions.create(**req))
     msg = resp.choices[0].message
     parsed = getattr(msg, "parsed", None)
     r = Result(
@@ -118,7 +174,7 @@ def call(feature: str, messages: list[dict], *, schema=None, tools: list[dict] |
         source="live",
     )
     if schema is not None and r.parsed is None:
-        raise RuntimeError(f"{feature}: model refused or returned nothing: {getattr(msg, 'refusal', '')}")
+        raise ModelFailed(f"{feature}: model refused or returned nothing")
     _write(feature, key, {"content": r.content, "parsed": r.parsed, "tool_calls": r.tool_calls, "usage": r.usage})
     _log(feature, r.usage, "live", model)
     return r

@@ -254,19 +254,21 @@ def _live_call(photo_bytes: bytes | None, sentence: str, zip_code: str) -> dict:
 
     from app.shared.data import known_issues
 
-    client = OpenAI()
+    from app.shared import llm
+
+    client = OpenAI(max_retries=0, timeout=llm.TIMEOUT_S)
     content = [{"type": "text", "text": f"ZIP code: {zip_code}\n<homeowner_text>\n{sentence}\n</homeowner_text>"
                                         + ("" if photo_bytes else "\n(No photo was sent.)")}]
     if photo_bytes:
         content.append({"type": "image_url",
                         "image_url": {"url": f"data:image/jpeg;base64,{_jpeg_b64(photo_bytes)}", "detail": "high"}})
     parse = getattr(client.chat.completions, "parse", None) or client.beta.chat.completions.parse
-    resp = parse(model=MODEL, temperature=0, response_format=_ModelCard,
-                 messages=[{"role": "system", "content": SYSTEM_PROMPT.format(issues=", ".join(known_issues()))},
-                           {"role": "user", "content": content}])
+    resp = llm.spend({"model": MODEL, "temperature": 0, "response_format": _ModelCard,
+                      "messages": [{"role": "system", "content": SYSTEM_PROMPT.format(issues=", ".join(known_issues()))},
+                                   {"role": "user", "content": content}]},
+                     lambda req: parse(**req), images=1 if photo_bytes else 0)
     msg = resp.choices[0].message
     if resp.usage:
-        from app.shared import llm
         llm.log_usage("snap_scope", {"input": resp.usage.prompt_tokens, "output": resp.usage.completion_tokens})
     if msg.parsed is None:
         raise RuntimeError(f"model refused or returned no card: {getattr(msg, 'refusal', '')}")
@@ -330,6 +332,7 @@ def scope(photo_bytes: bytes | None, sentence: str, zip_code: str) -> SnapCard:
             return SnapCard(**base, **enforce_rules(fields, clean), source=f"live model ({MODEL}, prompt {PROMPT_VERSION})")
         except Exception as e:  # network, quota, refusal: fall back, and say so on the card
             fields = enforce_rules(rule_extract(clean), clean)
-            return SnapCard(**base, **fields, source=f"offline rules (live call failed: {type(e).__name__})")
+            why = getattr(e, "reason", None) or f"live call failed: {type(e).__name__}"
+            return SnapCard(**base, **fields, source=f"offline rules ({why})")
 
     return SnapCard(**base, **enforce_rules(rule_extract(clean), clean), source="offline rules (no API key)")
