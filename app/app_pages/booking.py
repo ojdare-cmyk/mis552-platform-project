@@ -152,9 +152,10 @@ with top_l:
         with st.container(horizontal=True):
             st.metric("Steps used", f"{len(steps)} of {cap} max", border=True)
             st.metric("Tool calls", len(tool_steps), border=True)
-            st.metric("Outcome", {"final": "Slot held", "cap": "Stopped by cap", "escalate": "Sent to a person"}
-                      .get(steps[-1].kind, "Done"), border=True)
-        if steps[-1].kind == "final":
+            held_now = any(s.tool == "hold_slot" and "error" not in s.result for s in tool_steps)
+            st.metric("Outcome", {"final": "Slot held" if held_now else "Nothing held", "cap": "Stopped by cap",
+                                  "escalate": "Sent to a person"}.get(steps[-1].kind, "Done"), border=True)
+        if steps[-1].kind == "final" and held_now:
             st.page_link("app_pages/negotiate.py", label="Settle the quote with this pro", icon=":material/handshake:")
 
 with st.expander("Memory: what the agent was told", icon=":material/neurology:", expanded=status == "approved"):
