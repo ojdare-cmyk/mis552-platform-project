@@ -280,7 +280,8 @@ def test_license_check_ignores_a_low_price_from_the_model(asked):
     assert "error" in t["hold_slot"](pro_id=unlicensed.pro_id, slot=slot)
 
 
-def test_safety_job_cannot_be_held_with_an_unlicensed_pro():
+def test_safety_job_cannot_be_held_with_an_unlicensed_pro(monkeypatch):
+    monkeypatch.setattr(booking_agent, "expected_price", lambda *a: 100.0)       # the $1,000 rule is not what stops it
     unlicensed = next(p for p in data.pros() if not p.licensed_roc)
     t = _tools(card(trade=unlicensed.trade, est_hours=0.5), emergency=True, past=[])
     assert t["check_license"](pro_id=unlicensed.pro_id, price=1)["ok"]              # small job, so the $1,000 rule passes
@@ -334,3 +335,28 @@ def test_a_held_back_card_goes_no_further_until_a_person_releases_it(monkeypatch
     assert not at.exception and not any("Held back by" in w.value for w in at.warning)
     assert len(at.button) + len(at.selectbox) + len(at.text_input) >= before      # the page is open again
     assert "J01" in at.session_state["released"]
+
+
+@pytest.mark.parametrize("text", ["Since June 25 gas smells this way", "85719 leak on the way", "20 sparks in the court"])
+def test_ordinary_sentences_are_not_redacted_as_addresses(text):
+    assert gov.redact(text) == text
+
+
+@pytest.mark.parametrize("text", ["1200 Mesquite Ave", "4410 E Fort Lowell Rd #2", "77 West Way", "915 N Park Ave, gate code",
+                                  "12 Old Spanish Trl", "1200 No Name Rd", "300 Oak and Elm St"])
+def test_real_addresses_are_still_redacted(text):
+    assert "[ADDRESS]" in gov.redact(text)
+
+
+def test_booking_does_not_say_held_when_nothing_was(monkeypatch):
+    from streamlit.testing.v1 import AppTest
+
+    c = card(job_id="X1", trade="unknown", issue="Unclear request", est_hours=0)
+    at = AppTest.from_file(str(ROOT / "app" / "app.py"), default_timeout=30)
+    at.run()
+    at.session_state["custom_cards"] = {"X1": c}
+    at.run()                                            # so the job list has X1 before it is picked
+    at.session_state["job_id"] = "X1"
+    at.switch_page("app_pages/booking.py").run()
+    next(b for b in at.button if b.label == "Approve plan").click().run()
+    assert not at.exception and [m.value for m in at.metric if m.label == "Outcome"] == ["Nothing held"]

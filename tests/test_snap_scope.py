@@ -259,3 +259,8 @@ def test_an_unreadable_photo_gets_the_retake_card_not_a_crash(monkeypatch, tmp_p
     at.switch_page("app_pages/snap_scope.py").run()
     assert not at.exception, [e.value for e in at.exception]
     assert any("could not be opened" in w.value for w in at.warning)
+
+
+def test_redaction_cannot_hide_a_hazard():
+    card = scope(None, "Since June 25 gas smells Dr house, call 520-555-0101", "85719")
+    assert "gas" in card.safety_flags and card.severity == "emergency" and "555" not in card.description
