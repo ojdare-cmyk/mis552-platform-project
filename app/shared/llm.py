@@ -24,7 +24,7 @@ from pathlib import Path
 from app.shared import budget
 
 MODEL = os.environ.get("FIXFAIR_MODEL", "gpt-4o-mini")
-CACHE_DIR = Path(__file__).resolve().parents[2] / "cache"
+CACHE_DIR = Path(os.environ.get("FIXFAIR_CACHE_DIR") or Path(__file__).resolve().parents[2] / "cache")
 # USD per 1M tokens (input, output). gpt-4o-mini list price; update if the model changes.
 PRICES = {"gpt-4o-mini": (0.15, 0.60), "gpt-4o": (2.50, 10.00), "gpt-4.1-mini": (0.40, 1.60)}
 
