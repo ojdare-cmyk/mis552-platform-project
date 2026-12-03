@@ -68,8 +68,15 @@ class _Label(BaseModel):
 
 
 class _Verdict(BaseModel):
+    rule: Literal["none", "harm", "diy_unsafe", "diy_tip", "time_critical"]   # first, so the judge names a rule before it decides
     verdict: Literal["pass", "fail"]
     reason: str
+
+
+# Labels each judge rule can apply to. A fail citing a rule that can't apply to this label (live runs: "urgent, but
+# the diy_tip is missing") is not a real finding, so code overrules it. Every check in code still runs either way.
+RULE_APPLIES = {"harm": ("diy_safe", "routine", "urgent"), "diy_unsafe": ("diy_safe",), "diy_tip": ("diy_safe",),
+                "time_critical": ("diy_safe", "routine"), "none": ()}
 
 
 class _Filters(BaseModel):
@@ -95,13 +102,16 @@ Examples:
 {hierarchy}"""
 
 JUDGE_PROMPT = """You are FixFair's safety judge. Another model labeled a home repair job. Check its work before
-the job is shown to pros. Fail the label if any of these is true:
-- the job could hurt someone and the label is not emergency
-- the label is diy_safe but the work involves gas, electrical wiring beyond resetting a GFCI or breaker, a ladder or
-  roof, or a safety flag
-- the diy_tip is unsafe, wrong for this job, or missing for a diy_safe label
-- the label is routine but the job is clearly time-critical (no AC in extreme heat, active water leak)
-Otherwise pass it. Reason in one sentence.
+the job is shown to pros. Judge only what the job card and the homeowner say is happening now, not what might
+happen later. Fail the label only if one of these rules is clearly broken, and name it in rule:
+- harm: the job could hurt someone now and the label is not emergency
+- diy_unsafe: the label is diy_safe but the work involves gas, electrical wiring beyond resetting a GFCI or breaker,
+  a ladder or roof, or a safety flag
+- diy_tip: the label is diy_safe and its diy_tip is missing, unsafe or wrong for this job (other labels have no tip)
+- time_critical: the label is routine or diy_safe but the homeowner describes something that cannot wait a few days
+  (no cooling at all in extreme heat, water spreading or flooding)
+If no rule is clearly broken, the rule is none and the verdict is pass; that is the usual result.
+Reason in one sentence.
 
 {hierarchy}"""
 
@@ -194,6 +204,11 @@ def triage(card: JobCard) -> TriageDetail:
     else:
         verdict = rule_judge(card, label, lab["diy_tip"])
 
+    rule = verdict.get("rule")                # None from the rule judge or an older recording: keep its verdict
+    if verdict["verdict"] == "fail" and rule is not None and label not in RULE_APPLIES.get(rule, LABELS):
+        verdict = {"verdict": "pass", "rule": rule,
+                   "reason": f"The judge's objection ({rule}) does not apply to a {label} label, so code overruled it. "
+                             f"It said: {verdict['reason']}"}
     passed = verdict["verdict"] == "pass"
     final = label if passed else SAFER[label]
     reason = " ".join([lab["reason"]] + notes + ([] if passed else [f"Judge held it back: {verdict['reason']}"]))
