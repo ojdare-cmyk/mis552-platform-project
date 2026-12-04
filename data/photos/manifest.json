@@ -1,0 +1,281 @@
+[
+ {
+  "file": "J01.jpg",
+  "job": "J01",
+  "prompt": "leaking P-trap pipe under a kitchen sink, wet cabinet floor, water drops, amateur smartphone photo, realistic, natural indoor light, home interior, sharp focus",
+  "seed": 552,
+  "model": "stabilityai/sd-turbo",
+  "steps": 2,
+  "post_processing": ""
+ },
+ {
+  "file": "J02.jpg",
+  "job": "J02",
+  "prompt": "white electrical wall outlet with black scorch marks around the socket, bedroom wall, amateur smartphone photo, realistic, natural indoor light, home interior, sharp focus",
+  "seed": 553,
+  "model": "stabilityai/sd-turbo",
+  "steps": 2,
+  "post_processing": ""
+ },
+ {
+  "file": "J03.jpg",
+  "job": "J03",
+  "prompt": "outdoor air conditioner condenser unit beside a stucco house, desert yard, bright sun, amateur smartphone photo, realistic, natural indoor light, home interior, sharp focus",
+  "seed": 554,
+  "model": "stabilityai/sd-turbo",
+  "steps": 2,
+  "post_processing": ""
+ },
+ {
+  "file": "J04.jpg",
+  "job": "J04",
+  "prompt": "open dishwasher with dirty standing water in the bottom, kitchen, amateur smartphone photo, realistic, natural indoor light, home interior, sharp focus",
+  "seed": 555,
+  "model": "stabilityai/sd-turbo",
+  "steps": 2,
+  "post_processing": ""
+ },
+ {
+  "file": "J05.jpg",
+  "job": "J05",
+  "prompt": "gas water heater in a garage corner, copper gas line and valve, amateur smartphone photo, realistic, natural indoor light, home interior, sharp focus",
+  "seed": 556,
+  "model": "stabilityai/sd-turbo",
+  "steps": 2,
+  "post_processing": ""
+ },
+ {
+  "file": "J06.jpg",
+  "job": "J06",
+  "prompt": "old rusty air conditioner condenser unit on a concrete pad, stucco wall, amateur smartphone photo, realistic, natural indoor light, home interior, sharp focus",
+  "seed": 557,
+  "model": "stabilityai/sd-turbo",
+  "steps": 2,
+  "post_processing": ""
+ },
+ {
+  "file": "G01.jpg",
+  "job": "G01",
+  "prompt": "tall white tank water heater in a utility closet, amateur smartphone photo, realistic, natural indoor light, home interior, sharp focus",
+  "seed": 558,
+  "model": "stabilityai/sd-turbo",
+  "steps": 2,
+  "post_processing": ""
+ },
+ {
+  "file": "G02.jpg",
+  "job": "G02",
+  "prompt": "white toilet in a small bathroom, tank lid off, flapper visible, amateur smartphone photo, realistic, natural indoor light, home interior, sharp focus",
+  "seed": 559,
+  "model": "stabilityai/sd-turbo",
+  "steps": 2,
+  "post_processing": ""
+ },
+ {
+  "file": "G03.jpg",
+  "job": "G03",
+  "prompt": "residential breaker panel with the door open, one breaker switched off, amateur smartphone photo, realistic, natural indoor light, home interior, sharp focus",
+  "seed": 560,
+  "model": "stabilityai/sd-turbo",
+  "steps": 2,
+  "post_processing": ""
+ },
+ {
+  "file": "G04.jpg",
+  "job": "G04",
+  "prompt": "beige light switch on a hallway wall, slightly discolored plate, amateur smartphone photo, realistic, natural indoor light, home interior, sharp focus",
+  "seed": 561,
+  "model": "stabilityai/sd-turbo",
+  "steps": 2,
+  "post_processing": ""
+ },
+ {
+  "file": "G05.jpg",
+  "job": "G05",
+  "prompt": "carbon monoxide alarm on a wall next to a furnace closet door, amateur smartphone photo, realistic, natural indoor light, home interior, sharp focus",
+  "seed": 562,
+  "model": "stabilityai/sd-turbo",
+  "steps": 2,
+  "post_processing": ""
+ },
+ {
+  "file": "G06.jpg",
+  "job": "G06",
+  "prompt": "brown water stain on a white ceiling with a drip, living room, amateur smartphone photo, realistic, natural indoor light, home interior, sharp focus",
+  "seed": 563,
+  "model": "stabilityai/sd-turbo",
+  "steps": 2,
+  "post_processing": ""
+ },
+ {
+  "file": "G07.jpg",
+  "job": "G07",
+  "prompt": "evaporative swamp cooler box on a flat roof, desert neighborhood, amateur smartphone photo, realistic, natural indoor light, home interior, sharp focus",
+  "seed": 564,
+  "model": "stabilityai/sd-turbo",
+  "steps": 2,
+  "post_processing": ""
+ },
+ {
+  "file": "G08.jpg",
+  "job": "G08",
+  "prompt": "white gas stove top with black burner grates, kitchen, amateur smartphone photo, realistic, natural indoor light, home interior, sharp focus",
+  "seed": 565,
+  "model": "stabilityai/sd-turbo",
+  "steps": 2,
+  "post_processing": ""
+ },
+ {
+  "file": "G09.jpg",
+  "job": "G09",
+  "prompt": "garbage disposal unit under a kitchen sink, pipes, amateur smartphone photo, realistic, natural indoor light, home interior, sharp focus",
+  "seed": 566,
+  "model": "stabilityai/sd-turbo",
+  "steps": 2,
+  "post_processing": ""
+ },
+ {
+  "file": "G10.jpg",
+  "job": "G10",
+  "prompt": "front load clothes dryer in a laundry room, lint on the floor, amateur smartphone photo, realistic, natural indoor light, home interior, sharp focus",
+  "seed": 567,
+  "model": "stabilityai/sd-turbo",
+  "steps": 2,
+  "post_processing": ""
+ },
+ {
+  "file": "G11.jpg",
+  "job": "G11",
+  "prompt": "long jagged crack across a white living room ceiling, amateur smartphone photo, realistic, natural indoor light, home interior, sharp focus",
+  "seed": 568,
+  "model": "stabilityai/sd-turbo",
+  "steps": 2,
+  "post_processing": ""
+ },
+ {
+  "file": "G12.jpg",
+  "job": "G12",
+  "prompt": "puddle of water on the floor around the base of a water heater, wall outlet nearby, amateur smartphone photo, realistic, natural indoor light, home interior, sharp focus",
+  "seed": 569,
+  "model": "stabilityai/sd-turbo",
+  "steps": 2,
+  "post_processing": ""
+ },
+ {
+  "file": "G13.jpg",
+  "job": "G13",
+  "prompt": "kitchen counter with an appliance, amateur smartphone photo, realistic, natural indoor light, home interior, sharp focus",
+  "seed": 570,
+  "model": "stabilityai/sd-turbo",
+  "steps": 2,
+  "post_processing": "Gaussian blur radius 9 (too blurry)"
+ },
+ {
+  "file": "G14.jpg",
+  "job": "G14",
+  "prompt": "copper pipe joint under a sink, amateur smartphone photo, realistic, natural indoor light, home interior, sharp focus",
+  "seed": 571,
+  "model": "stabilityai/sd-turbo",
+  "steps": 2,
+  "post_processing": "center 25% crop upscaled, blur radius 4 (too close)"
+ },
+ {
+  "file": "G15.jpg",
+  "job": "G15",
+  "prompt": "open stainless refrigerator freezer with an empty ice maker bin, amateur smartphone photo, realistic, natural indoor light, home interior, sharp focus",
+  "seed": 572,
+  "model": "stabilityai/sd-turbo",
+  "steps": 2,
+  "post_processing": ""
+ },
+ {
+  "file": "G16.jpg",
+  "job": "G16",
+  "prompt": "plain ceiling light fixture in an empty spare bedroom, amateur smartphone photo, realistic, natural indoor light, home interior, sharp focus",
+  "seed": 573,
+  "model": "stabilityai/sd-turbo",
+  "steps": 2,
+  "post_processing": ""
+ },
+ {
+  "file": "G17.jpg",
+  "job": "G17",
+  "prompt": "slow draining shower floor drain with standing water, tile shower, amateur smartphone photo, realistic, natural indoor light, home interior, sharp focus",
+  "seed": 574,
+  "model": "stabilityai/sd-turbo",
+  "steps": 2,
+  "post_processing": ""
+ },
+ {
+  "file": "G18.jpg",
+  "job": "G18",
+  "prompt": "clay tile roof with several missing tiles exposing black underlayment, amateur smartphone photo, realistic, natural indoor light, home interior, sharp focus",
+  "seed": 575,
+  "model": "stabilityai/sd-turbo",
+  "steps": 2,
+  "post_processing": ""
+ },
+ {
+  "file": "G19.jpg",
+  "job": "G19",
+  "prompt": "white GFCI outlet beside a bathroom sink, amateur smartphone photo, realistic, natural indoor light, home interior, sharp focus",
+  "seed": 576,
+  "model": "stabilityai/sd-turbo",
+  "steps": 2,
+  "post_processing": ""
+ },
+ {
+  "file": "G20.jpg",
+  "job": "G20",
+  "prompt": "thermostat on a wall showing a high indoor temperature, amateur smartphone photo, realistic, natural indoor light, home interior, sharp focus",
+  "seed": 577,
+  "model": "stabilityai/sd-turbo",
+  "steps": 2,
+  "post_processing": ""
+ },
+ {
+  "file": "G21.jpg",
+  "job": "G21",
+  "prompt": "fist sized hole in drywall behind a door, doorknob height, amateur smartphone photo, realistic, natural indoor light, home interior, sharp focus",
+  "seed": 578,
+  "model": "stabilityai/sd-turbo",
+  "steps": 2,
+  "post_processing": ""
+ },
+ {
+  "file": "G22.jpg",
+  "job": "G22",
+  "prompt": "water meter in an in-ground box with the dial visible, amateur smartphone photo, realistic, natural indoor light, home interior, sharp focus",
+  "seed": 579,
+  "model": "stabilityai/sd-turbo",
+  "steps": 2,
+  "post_processing": ""
+ },
+ {
+  "file": "G23.jpg",
+  "job": "G23",
+  "prompt": "residential electrical panel with the cover off, wires, amateur smartphone photo, realistic, natural indoor light, home interior, sharp focus",
+  "seed": 580,
+  "model": "stabilityai/sd-turbo",
+  "steps": 2,
+  "post_processing": ""
+ },
+ {
+  "file": "G24.jpg",
+  "job": "G24",
+  "prompt": "flat carport roof with cracked and bubbling white coating, amateur smartphone photo, realistic, natural indoor light, home interior, sharp focus",
+  "seed": 581,
+  "model": "stabilityai/sd-turbo",
+  "steps": 2,
+  "post_processing": ""
+ },
+ {
+  "file": "G25.jpg",
+  "job": "G25",
+  "prompt": "hall closet with an air handler and water heater, amateur smartphone photo, realistic, natural indoor light, home interior, sharp focus",
+  "seed": 582,
+  "model": "stabilityai/sd-turbo",
+  "steps": 2,
+  "post_processing": "brightness x0.12 (too dark)"
+ }
+]

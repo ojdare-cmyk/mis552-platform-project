@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import streamlit as st
 
-from app.ui.components import STEPS, load_all
+from app.ui.components import STEPS, all_jobs, load_all
 
 st.set_page_config(page_title="FixFair", page_icon=":material/home_repair_service:", layout="wide")
 
@@ -28,6 +28,7 @@ st.session_state.setdefault("traces", {})           # job_id -> list[TraceStep]
 st.session_state.setdefault("holds", [])            # mock slot holds (never real)
 st.session_state.setdefault("deals", {})            # job_id -> negotiation result
 st.session_state.setdefault("deposits", [])         # mock deposits, only after a person approves
+st.session_state.setdefault("custom_cards", {})     # job_id -> SnapCard scoped by the user on Snap & scope
 
 LIVE = bool(os.environ.get("OPENAI_API_KEY"))
 
@@ -48,11 +49,12 @@ with st.sidebar:
     else:
         st.badge("Cached demo mode: no API key", icon=":material/cloud_off:", color="gray")
 
+    followable = all_jobs()
     st.selectbox(
         "Job we are following",
-        [j.job_id for j in jobs],
+        [j.job_id for j in followable],
         key="job_id",
-        format_func=lambda jid: next(f"{j.job_id} · {j.issue}" for j in jobs if j.job_id == jid),
+        format_func=lambda jid: next(f"{j.job_id} · {j.issue}" for j in followable if j.job_id == jid),
         help="Every page works on this job, so you can watch one request travel through all five features.",
     )
 
