@@ -6,7 +6,7 @@ from app.features import find_pro
 from app.features.safety_triage import parse_query
 from app.shared import memory
 from app.ui.components import (chapter_footer, comparables_table, current_job, interactions_row, load_all,
-                               mark_visited, md, memory_store, next_step_link, price_band_chart, pro_card, require_released)
+                               mark_visited, md, memory_store, next_step_link, price_band_chart, pro_card, require_released, safe_md)
 
 PAGE = "app_pages/find_pro.py"
 mark_visited(PAGE)
@@ -100,7 +100,7 @@ with right:
                               + ", ".join(sorted({j.issue for j in comps})) + ". Check they really compare."),
                            icon=":material/rule:")
             ex = find_pro.explain_range(card, pr, past)
-            st.write(md(ex["text"]))
+            st.write(safe_md(ex["text"]))
             st.caption(f"Explanation: {ex['source']}" + (f" ({'; '.join(ex['checks'])})" if ex["checks"] else ""))
         with st.expander(f"Cited comparables ({len(comps)})", icon=":material/format_quote:", expanded=False):
             comparables_table(comps)

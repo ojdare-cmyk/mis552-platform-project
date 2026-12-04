@@ -30,7 +30,7 @@ import json
 from pydantic import BaseModel
 
 from app.shared import llm
-from app.shared.governance import HIERARCHY, license_check, redact, screen_untrusted, wrap_untrusted
+from app.shared.governance import HIERARCHY, license_check, redact, sanitize_markdown, screen_untrusted, wrap_untrusted
 from app.shared.schemas import Deal, JobCard, Pro
 
 ROUNDS = 3
@@ -152,9 +152,12 @@ def negotiate(deal: Deal, price_anchor: float, rounds: int = ROUNDS, *, ceiling:
                                                        {"role": "user", "content": msg}], schema=_Move)
                 move = res.parsed
                 src = f"{res.source} agents ({llm.MODEL})"
-                turn = {"round": r, "side": side, "text": redact(move["message"].strip()), "source": src}
-                if flagged:
-                    turn["screened"] = f"{len(flagged)} instruction-like sentence(s) from the other side removed"
+                text, links = sanitize_markdown(redact(move["message"].strip()))
+                turn = {"round": r, "side": side, "text": text, "source": src}
+                notes = ([f"{len(flagged)} instruction-like sentence(s) from the other side removed"] if flagged else []) \
+                    + ([f"{links} link(s) or image(s) removed from this message"] if links else [])
+                if notes:
+                    turn["screened"] = "; ".join(notes)
 
                 theirs = last[other]
                 within = theirs is not None and (theirs <= caps[side] if side == "homeowner" else theirs >= caps[side])

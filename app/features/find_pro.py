@@ -40,7 +40,7 @@ import numpy as np
 from pydantic import BaseModel
 
 from app.shared import llm
-from app.shared.governance import HIERARCHY, screen_untrusted, wrap_untrusted
+from app.shared.governance import HIERARCHY, sanitize_markdown, screen_untrusted, wrap_untrusted
 from app.shared.schemas import JobCard, PastJob, PriceRange, Pro
 
 RRF_K = 60
@@ -295,10 +295,12 @@ def explain_range(card: JobCard, pr: PriceRange, past: list[PastJob]) -> dict:
     lo, hi = min(known) * 0.9, max(known) * 1.1
     bad_ids = sorted(cited - allowed)
     bad_dollars = [d for d in _dollars(out["summary"]) if not lo <= d <= hi]
-    if bad_ids or bad_dollars or not cited:
+    links = sanitize_markdown(out["summary"])[1]
+    if bad_ids or bad_dollars or not cited or links:
         why = (["cites ids that were not retrieved: " + ", ".join(bad_ids)] if bad_ids else []) + \
               ([f"dollar figures outside the evidence: {bad_dollars}"] if bad_dollars else []) + \
-              (["no citations"] if not cited else [])
+              (["no citations"] if not cited else []) + \
+              ([f"contains {links} link(s), image(s) or HTML"] if links else [])
         return {**fallback, "source": f"template ({r.source} model output failed the check)", "checks": why}
     return {"text": out["summary"], "cited": sorted(cited), "source": f"{r.source} model ({llm.MODEL})",
             "checks": []}

@@ -9,7 +9,7 @@ import pandas as pd
 import streamlit as st
 
 from app.features import find_pro, market_integrity as mi, market_sim as ms
-from app.ui.components import chapter_footer, load_all, mark_visited, md, next_step_link
+from app.ui.components import chapter_footer, load_all, mark_visited, md, next_step_link, safe_md
 
 PAGE = "app_pages/market.py"
 RESULTS = Path(__file__).resolve().parents[2] / "tests" / "results" / "market_integrity.json"
@@ -92,9 +92,9 @@ with tab_geo:
             res = mi.geo_attack(pro, strategy, pros, queries)
         with b:
             st.caption("Bio before")
-            st.markdown(f"> {md(pro.bio)}")
+            st.markdown(f"> {safe_md(pro.bio)}")
             st.caption(f"Bio after · {res['source']}")
-            st.markdown(f"> {md(res['new_bio'])}")
+            st.markdown(f"> {safe_md(res['new_bio'])}")
             if res["flags"]:
                 st.badge("Review gate: held for a person", icon=":material/front_hand:", color="orange")
                 for f in res["flags"]:
