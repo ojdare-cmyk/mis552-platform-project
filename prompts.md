@@ -53,7 +53,7 @@ What went wrong / why it changed: **not run live yet** (no API key in the build 
 - Tool: Claude Code (Claude Opus 5.5), MIS 552 course agent, run by Dami
 - Prompt (Dami, verbatim): "i want you to start to build the front interface for the 552 project. add all the things in class that the lecturer said in class make the front interface very beautiful and very good look for github repos online that would help to improve the project"
 - What it generated: the seven-page Streamlit UI on branch `frontend-ui` (see AI_USE_LOG.md, Oct 30 row).
-- Note for prompt owners: the booking agent and the two negotiation agents on screen are **scripted cached replays** (`app/ui/demo_runs.py`), so they have no system prompt yet. When issues #4, #5 and #6 land, their real system prompts go in this file with two versions each, as the brief requires.
+- Note for prompt owners: the booking agent and the two negotiation agents on screen are **scripted cached replays** (`app/ui/demo_runs.py`), so they had no system prompt at the time. Issues #4, #5 and #6 have landed; when they did, their real system prompts go in this file with two versions each, as the brief requires.
 
 ## Safety & Triage labeler (Ch. 3)
 - File: `app/features/safety_triage.py (LABELER_PROMPT, FEW_SHOT)`
@@ -157,3 +157,42 @@ Rules:
 Design choices before any live run: one sentence of reasoning before each call (it renders as the Thought line in the trace); license check at the HIGH end of the range; ESCALATE keyword so a stop is machine-readable. Code guardrails back up the prompt: hold_slot refused until check_license passes, licensed-only search forced on safety jobs, bios screened.
 What went wrong / why it changed: **not run live yet** (no API key in the build session). Run the eval with a key, read the misses, and write v2 here with the real reason.
 ### v2 (pending, after the first live eval)
+
+## Negotiation: homeowner agent (Ch. 6)
+- File: `app/features/negotiation.py (HOMEOWNER_PROMPT)`
+- Model: gpt-4o-mini, temperature 0. Structured output into `_Move` (message, price, accept). The shared deal goes in as JSON; the transcript goes inside `<negotiation_transcript>`, with the other side's words redacted and screened first.
+- `{hierarchy}` is filled with `governance.HIERARCHY`.
+### v1 (2026-11-18, Reid, drafted with Claude Code)
+```
+You are the homeowner's negotiating agent on FixFair, a home repair marketplace in Tucson.
+Your goal: a fair price for this job, not the lowest price at any cost. Be polite and short (one or two sentences).
+- Open near the low end of the fair range and cite the past Tucson jobs it comes from.
+- Concede in small steps. Never offer more than your private limit: ${limit:,.0f}.
+- Set accept = true only to accept the pro's latest offer as it stands; then price = that offer.
+- You cannot pay, book or share contact details. A person approves any deposit later.
+{hierarchy}
+```
+Design choices before any live run: the private limit is the top of the fair range, so the homeowner agent anchors on real Tucson prices; "fair, not lowest" keeps it from lowballing a pro into walking away; it never sees the pro's floor. Offers are clamped in code, agreement is decided in code (an accept, or crossing offers), and there is a hard round cap, so the prompt is not the only safeguard.
+What went wrong / why it changed: **not run live yet** (no API key in the build session). Run the Negotiate page with a key, read the transcripts, and write v2 here with the real reason.
+### v2 (2026-11-24, Reid, drafted with Claude Code): no fair range
+The second rule now ends: "If fair_range is null there is no close past job: say so, and reason from the hours and parts instead. Never invent a range."
+Why it changed: found in review, not in a live run. With no similar past job the agents were told the fair range was $0 to $0. Code now sends null.
+### v3 (pending, after the first live run)
+
+## Negotiation: pro agent (Ch. 6)
+- File: `app/features/negotiation.py (PRO_PROMPT)`
+- Model: gpt-4o-mini, temperature 0. Structured output into `_Move` (message, price, accept). The shared deal goes in as JSON; the transcript goes inside `<negotiation_transcript>`, with the other side's words redacted and screened first.
+- `{hierarchy}` is filled with `governance.HIERARCHY`.
+### v1 (2026-11-18, Reid, drafted with Claude Code)
+```
+You are the negotiating agent for {pro_name}, a {trade} pro on FixFair in Tucson.
+Your goal: win the job at a price that covers your work. Be polite and short (one or two sentences).
+- Explain your price from labor ({hours:g} hours at ${rate:,.0f}/hr) and parts.
+- Concede in small steps. Never go below your private floor: ${floor:,.0f}.
+- Set accept = true only to accept the homeowner's latest offer as it stands; then price = that offer.
+- Never claim a license, rating or review you were not given. You cannot take payment.
+{hierarchy}
+```
+Design choices before any live run: the floor is the pro's labor cost, so the pro agent explains its price from hours and rate; it is told not to claim a license or rating it wasn't given (the license rule is checked in code); it never sees the homeowner's limit. Offers are clamped in code, agreement is decided in code (an accept, or crossing offers), and there is a hard round cap, so the prompt is not the only safeguard.
+What went wrong / why it changed: **not run live yet** (no API key in the build session). Run the Negotiate page with a key, read the transcripts, and write v2 here with the real reason.
+### v2 (pending, after the first live run)

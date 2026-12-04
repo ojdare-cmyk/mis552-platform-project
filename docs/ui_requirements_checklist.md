@@ -22,7 +22,7 @@ Built Oct 30, 2026 on branch `frontend-ui`. Sources: the project brief (`MIS552_
 | 14 | Hard step cap on every agent loop | Brief s.5, s.9 | Step cap slider on Booking agent (set it to 3 to watch the cap stop the loop); round cap on Negotiate | Met |
 | 15 | Approval gates as explicit UI actions | Brief s.5 | "Approve plan" button; "Approve deposit" button, locked until the license gate passes | Met |
 | 16 | State-changing tools are mocks; no real payments, messages or bookings | Brief s.5, s.9 | hold_slot and the deposit write to session state only. The deposit is not an agent tool (the Ch. 5 lab's "keep it out of the toolbox" rule) | Met |
-| 17 | Ch. 6: 2+ agents, 3+ messages over shared state, two stakeholder sides | Brief Part B Ch. 6 | Negotiate: homeowner agent and pro agent, 4 to 6 messages, shared deal panel and offer chart | Screen ready (issue #4) |
+| 17 | Ch. 6: 2+ agents, 3+ messages over shared state, two stakeholder sides | Brief Part B Ch. 6 | Negotiate: homeowner agent and pro agent (`app/features/negotiation.py`), each with its own system prompt and private limit, 4 to 12 messages, shared deal panel, offer chart, guardrail badges | Met (scripted fallback until a key is used) |
 | 18 | Monitoring view | Brief Part B Ch. 6, Part D | Negotiate, Monitoring tab: agreement rate, gate blocks, deposits, median price by ZIP chart, run log | Met (session data) |
 | 19 | Judge and safeguard verdicts as badges | Brief s.5 | Safety check verdict badges; license gate Passes / Blocked; injection and redaction badges | Met |
 | 20 | Governance safeguards visible where they act | Brief s.5 | Redaction notice on Snap & scope; DIY refusal on Safety check; both gates on Negotiate; Trust & governance page | Met |
