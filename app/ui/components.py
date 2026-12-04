@@ -30,6 +30,7 @@ STEPS = [
     ("app_pages/booking.py", "Booking agent", "Ch. 5", ":material/smart_toy:"),
     ("app_pages/negotiate.py", "Negotiate", "Ch. 6", ":material/handshake:"),
     ("app_pages/governance.py", "Trust & governance", "Ch. 7", ":material/policy:"),
+    ("app_pages/market.py", "Market integrity", "Ch. 7+", ":material/balance:"),
 ]
 
 # Cross-component interactions (README section 3). Numbered once, shown as badges where they fire.

@@ -39,6 +39,8 @@ People who own or rent a home often can't tell which trade they need. They don't
 | 5 | Booking Agent | Shows its plan for human approval first, then runs a ReAct loop over mock tools: search_pros, check_availability, get_price_range, check_license, hold_slot. The trace renders as a timeline. Hard step cap. | Homeowners, landlords |
 | 6 | Quote Negotiation | A homeowner agent and a pro agent trade 3+ messages over a shared deal (scope, price, time). Any deal of $1,000+ with an unlicensed pro gets blocked. An approval gate sits before the mock deposit, plus a monitoring view. | Homeowners, pros |
 
+**Extension (extra credit): Market integrity.** Stress-tests FixFair with three of the course readings on agentic markets: pros rewriting bios to game Find a Pro (E-GEO), every bio sounding alike (signal dilution, Bichler 2026), and pricing agents learning to keep quotes high (algorithmic collusion, Bichler et al.). Each experiment comes with a defense and a number: a review gate on unbacked bio claims, ranking on completed jobs, and hiding rivals' quotes. Page: Market integrity; code: `app/features/market_integrity.py`, `app/features/market_sim.py`.
+
 **Cross-component interactions (the brief needs 3+):**
 1. Snap & Scope job card > Safety judge > only cards that pass go live (badge on the card)
 2. Job card fields > search query > Find a Pro results
@@ -139,6 +141,7 @@ export OPENAI_API_KEY=...          # live mode only
 python -m pytest tests/ -q             # headless check: every page, both gates, the step cap, Snap & Scope, data
 python tests/eval_snap_scope.py        # Snap & Scope accuracy on the gold set (dev and holdout splits)
 python tests/eval_triage.py            # triage accuracy, emergency recall, unsafe DIY labels
+python scripts/run_market_integrity.py # Market integrity page: GEO attacks, dilution, pricing sim (about 3 minutes)
 ```
 
-The UI (branch `frontend-ui`) has seven pages: Start here, then one per chapter from 2 to 7. Pages call the owner's function in `app/features/` first and fall back to a cached replay in `app/ui/demo_runs.py` only while that function still raises `NotImplementedError`, so replacing a stub needs no UI change. Keep the return shapes in `app/shared/schemas.py`. What Prof. Zhang asked for and where the UI meets it: `docs/ui_requirements_checklist.md`. Design sources: `docs/inspiration.md`.
+The UI (branch `frontend-ui`) has eight pages: Start here, one per chapter from 2 to 7, then Market integrity (the extension). Pages call the owner's function in `app/features/` first and fall back to a cached replay in `app/ui/demo_runs.py` only while that function still raises `NotImplementedError`, so replacing a stub needs no UI change. Keep the return shapes in `app/shared/schemas.py`. What Prof. Zhang asked for and where the UI meets it: `docs/ui_requirements_checklist.md`. Design sources: `docs/inspiration.md`.

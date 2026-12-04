@@ -129,10 +129,10 @@ def _job_history() -> dict[str, tuple[str, ...]]:
     return {k: tuple(sorted(v)) for k, v in out.items()}
 
 
-def _pro_doc(p: Pro) -> str:
+def _pro_doc(p: Pro, with_bio: bool = True) -> str:
     """Trade, name, screened bio and the issues the pro has actually fixed on FixFair (document expansion:
     a pro who has done "Capacitor replacement" matches "AC capacitor" even if the bio never says it)."""
-    bio, _ = screen_untrusted(p.bio)
+    bio = screen_untrusted(p.bio)[0] if with_bio else ""
     done = _job_history().get(p.pro_id, ())
     return f"{p.trade} {p.name}. {bio}" + (f" Completed jobs: {'; '.join(done)}." if done else "")
 
@@ -147,13 +147,15 @@ def _ranks(scores) -> list[int]:
 
 def hybrid_search(query: str, pros: list[Pro], k: int = 5, trade: str | None = None,
                   licensed_only: bool = False, zip_code: str | None = None,
-                  trade_hint: str | None = None, mode: str = "hybrid") -> list[Match]:
+                  trade_hint: str | None = None, mode: str = "hybrid", index_bio: bool = True) -> list[Match]:
     """trade filters hard; trade_hint (e.g. parsed from the search text) only boosts.
-    mode = hybrid | bm25 | dense (the single-retriever modes exist for tests/eval_find_pro.py)."""
+    mode = hybrid | bm25 | dense (the single-retriever modes exist for tests/eval_find_pro.py).
+    index_bio=False ranks on verified signals only (trade, name, completed jobs); the Market integrity page
+    uses it to test a defense against bio optimization."""
     pool = [p for p in pros if (trade is None or p.trade == trade) and (p.licensed_roc or not licensed_only)]
     if not pool:
         return []
-    docs = tuple(_pro_doc(p) for p in pool)
+    docs = tuple(_pro_doc(p, index_bio) for p in pool)
     q = _tokens(query)
     doc_toks = [_tokens(d) for d in docs]
     try:

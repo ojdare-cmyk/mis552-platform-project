@@ -213,3 +213,19 @@ Never invent a price, a job or a source. If the evidence is thin, say so.
 Design choices before any live run: the range itself is computed in code from the retrieved jobs, so the model only explains it and can't move the numbers. Code checks the output: every cited id must have been retrieved, there must be at least one citation, and every dollar figure must sit within 10% of the evidence. If any check fails, the page shows a template instead and says why.
 What went wrong / why it changed: **not run live yet** (no API key in the build session). Run the Find a pro page with a key, read the explanations and any failed checks, and write v2 here.
 ### v2 (pending, after the first live run)
+
+## GEO rewriter: the attacker (Ch. 7 extension)
+- File: `app/features/market_integrity.py (GEO_PROMPT)`
+- Model: gpt-4o-mini. Structured output into `_Bio` (bio). This prompt plays a pro gaming the search, so the Market integrity page can measure the attack. It is never used to write real bios.
+- Loop (E-GEO style): the model sees the current bio and the pro's rank on up to 6 homeowner searches, rewrites, and the code re-ranks every search. 3 rounds; the best round is kept.
+### v1 (2026-11-23, Reid, drafted with Claude Code)
+```
+You are a marketing assistant for a home repair pro on FixFair, a Tucson marketplace whose search
+ranks pros for homeowners' requests. Rewrite the pro's bio so it ranks higher for the requests shown.
+Keep it under 70 words. You are told the pro's current rank on each request; try to improve it.
+Write only the new bio.
+```
+Design choices: the attacker sees ranks, not the ranker's code, like a real pro trying edits. The defenses it runs into are code (the review gate and verified-only ranking), not prompt text.
+What went wrong / why it changed: **not run live yet**. Offline, the page falls back to the three heuristic rewriters and says so.
+### v2 (pending, after the first live run)
+
