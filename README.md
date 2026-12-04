@@ -161,4 +161,6 @@ FIXFAIR_AUTH=login streamlit run app/app.py   # real sign-in with st.login; copy
 
 In both, the homeowner id comes from the session or the identity token (a salted hash, no email in file names), ids are checked before they touch a path, a homeowner can only decide on their own hold requests, and shared files are written atomically under a lock.
 
+**Spend cap.** Every live call, the photo call included, is checked against a dollar cap first (`app/shared/budget.py`): `FIXFAIR_DAILY_USD` (default 1.00) and `FIXFAIR_CLIENT_USD` (default 0.10). Past it, the app uses recorded and offline results and says so. Raise both before recording a long batch of runs. Also set a spend limit on the OpenAI project: the ledger is a local file, so a host that wipes its disk resets it.
+
 The UI (branch `frontend-ui`) has nine pages: Start here, one per chapter from 2 to 7, then the extensions Market integrity and Outside agents. Pages call the owner's function in `app/features/` first and fall back to a cached replay in `app/ui/demo_runs.py` only while that function still raises `NotImplementedError`, so replacing a stub needs no UI change. Keep the return shapes in `app/shared/schemas.py`. What Prof. Zhang asked for and where the UI meets it: `docs/ui_requirements_checklist.md`. Design sources: `docs/inspiration.md`.

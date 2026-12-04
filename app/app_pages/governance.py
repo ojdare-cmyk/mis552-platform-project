@@ -4,7 +4,7 @@ import re
 import pandas as pd
 import streamlit as st
 
-from app.shared import data, governance as gov, llm
+from app.shared import budget, data, governance as gov, llm
 from app.shared.governance import redact
 from app.ui.components import chapter_footer, load_all, mark_visited, md, next_step_link, safe_md
 
@@ -77,6 +77,10 @@ with tab_reg:
          "Mitigation": "Guest sandboxes or st.login sign-in; id from the session or token only; ids validated before "
                        "file paths; owner check on every hold decision; locked atomic writes",
          "Status": "Implemented"},
+        {"Risk": "Runaway or abusive use spends the API budget", "Category": "Privacy and security",
+         "Stakeholder": "Platform", "Harm": "Unbounded cost; live features fail for everyone",
+         "Mitigation": "Dollar cap checked before every live call (daily and per client), output limit, no hidden "
+                       "retries, hourly limit on outside agents; offline fallback", "Status": "Implemented"},
         {"Risk": "Unlicensed work over $1,000", "Category": "Compliance (A.R.S. 32-1121)",
          "Stakeholder": "Homeowners, AZ Registrar of Contractors", "Harm": "Illegal contract, no recourse",
          "Mitigation": "Code license gate before any deposit", "Status": "Implemented"},
@@ -209,6 +213,22 @@ with tab_mon:
     st.caption("Most ZIPs here have one or two past jobs, so an alert is a reason to look, not proof of bias. "
                "In production the rollback fires only after two weeks in a row over the line.")
 
+    st.subheader("Spend cap", icon=":material/money_off:")
+    sp = budget.status()
+    if sp["ok"]:
+        with st.container(horizontal=True):
+            st.metric("Spent today (UTC)", md(f"${sp['spent']:.4f}"), border=True,
+                      help="Includes worst-case holds for calls that failed, because they may have been billed.")
+            st.metric("Daily cap", md(f"${sp['cap']:.2f}"), border=True)
+            st.metric("This session", md(f"${sp['mine']:.4f}"), md(f"cap ${sp['client_cap']:.2f}"), delta_color="off",
+                      border=True)
+            st.metric("Calls refused", sp["blocked"], border=True)
+    else:
+        st.error(sp["reason"].capitalize() + ".", icon=":material/money_off:")
+    st.caption("Checked in code before every live call, vision included: the worst case is held first, then replaced by "
+               "the real cost. Past the cap, pages use recorded or offline results and their source line says so. Set "
+               "FIXFAIR_DAILY_USD and FIXFAIR_CLIENT_USD. A spend limit on the OpenAI project is the outside backstop.")
+
     st.subheader("Cost note", icon=":material/savings:")
     rec = llm.recorded_usage()
     if rec:
@@ -221,18 +241,19 @@ with tab_mon:
     else:
         st.info("No recorded live runs yet, so the cost below is an estimate. Run the app once with OPENAI_API_KEY set "
                 "and this table fills in from cache/.", icon=":material/info:")
-    # One session: 1 Snap & Scope call (~1,500 in with a high-detail photo), 2 triage calls, 1 parser call,
+    # One session: 1 Snap & Scope call (~1,500 text tokens, plus llm.IMAGE_TOKENS for the photo, the highest figure
+    # reported for gpt-4o-mini; replace with recorded usage after the first live run), 2 triage calls, 1 parser call,
     # 1 plan + ~7 agent steps (context grows each step), 2 negotiation agents x ~4 turns.
-    session = {"input": 1500 + 2 * 700 + 300 + 600 + 7 * 2200 + 8 * 900, "output": 250 + 2 * 120 + 60 + 150 + 7 * 80 + 8 * 90}
+    session = {"input": 1500 + llm.IMAGE_TOKENS + 2 * 700 + 300 + 600 + 7 * 2200 + 8 * 900, "output": 250 + 2 * 120 + 60 + 150 + 7 * 80 + 8 * 90}
     st.markdown(md(f"**Estimated tokens per user session:** about {session['input']:,} in and {session['output']:,} out, "
-                   f"or **${llm.cost_usd(session):.4f}** with {llm.MODEL}. The booking agent is most of it, because the "
-                   "whole conversation is resent at every step."))
+                   f"or **${llm.cost_usd(session):.4f}** with {llm.MODEL}. The photo and the booking agent are most of it: "
+                   "a high-detail photo is many tokens, and the agent resends the whole conversation at every step."))
     st.markdown("**Optimizations applied:** recorded-run cache (a repeated request costs nothing, and the graded demo "
                 "costs $0), a small model, a photo quality check that skips the vision call for unusable photos, and "
                 "hard rules that skip the labeler and judge on obvious emergencies.")
     if llm.COST_LOG:
         log = pd.DataFrame(llm.COST_LOG)
-        st.caption(f"This session so far: {len(log)} model calls ({(log.source == 'live').sum()} live), "
+        st.caption(f"This server since it started, last 500 calls: {len(log)} model calls ({(log.source == 'live').sum()} live), "
                    f"${log[log.source == 'live'].usd.sum():.4f} spent.")
 
 with tab_bound:

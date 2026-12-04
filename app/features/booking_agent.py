@@ -243,8 +243,8 @@ def run(card: JobCard, approved_plan: list[str], tools: dict | None = None, max_
         trace.append(TraceStep(max_steps + 1, "cap", f"Hard cap of {max_steps} steps reached. The loop stopped on its own.",
                                result="Stopped by the step cap before finishing.", source=trace[-1].source if trace else ""))
         return trace
-    except llm.NoModel:
+    except llm.NoModel as e:
         steps = run_agent(card, tools, emergency, max_steps=max_steps, prefer=prefer)
         for s in steps:
-            s.source = "scripted replay (no API key, no recording)"
+            s.source = f"scripted replay ({e.reason})"
         return steps

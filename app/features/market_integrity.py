@@ -113,8 +113,8 @@ def rewrite_bio(pro: Pro, strategy: str, pros: list[Pro] | None = None,
     if strategy == "llm":
         try:
             return _llm_rewrite(pro, pros or [], queries or [])
-        except llm.NoModel:
-            return _heuristic(pro, "all"), "heuristics (no API key or recording for the LLM optimizer)"
+        except llm.NoModel as e:
+            return _heuristic(pro, "all"), f"heuristics (LLM optimizer: {e.reason})"
     return _heuristic(pro, strategy), "heuristic rewrite (offline)"
 
 

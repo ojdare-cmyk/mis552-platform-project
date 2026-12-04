@@ -286,8 +286,8 @@ def explain_range(card: JobCard, pr: PriceRange, past: list[PastJob]) -> dict:
     fallback = {"text": _template(card, pr, chunks), "cited": sorted(allowed), "checks": []}
     try:
         r = llm.call("fair_price_explainer", msgs, schema=_Explain)
-    except llm.NoModel:
-        return {**fallback, "source": "template (no API key, no recording)"}
+    except llm.NoModel as e:
+        return {**fallback, "source": f"template ({e.reason})"}
 
     out = r.parsed
     cited = set(out["cited_ids"]) | set(re.findall(r"\[([A-Z]+\d+)\]", out["summary"]))

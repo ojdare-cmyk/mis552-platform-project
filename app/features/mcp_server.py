@@ -27,22 +27,24 @@ The rules live at the boundary, in code, because an outside agent ignores our pr
 - Text from the agent is redacted for PII and screened for injection; pro bios are screened before they leave.
 - Data minimization: get_preferences shares day, window and ZIP. The budget stays private, because it is the
   homeowner's negotiating position, and booking history stays private.
-- Hard cap of MAX_CALLS tool calls per session; every call goes to an audit log.
+- Hard cap of MAX_CALLS tool calls per session and MAX_CALLS_PER_HOUR per homeowner; model spend goes through the
+  same dollar cap as the app (budget.py); every call goes to an audit log.
 """
 from __future__ import annotations
 
 import json
 import uuid
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp_types import ToolAnnotations
 
-from app.shared import memory
+from app.shared import budget, memory
 from app.shared.governance import LICENSE_LIMIT, license_check, redact, sanitize_markdown, screen_untrusted
 
 MAX_CALLS = 25
+MAX_CALLS_PER_HOUR = 100           # per homeowner across sessions, so reconnecting does not reset it
 READ = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False)
 REQUEST = ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False)
 
@@ -143,7 +145,14 @@ def build_server(homeowner_id: str = "HO1", client_name: str = "outside agent") 
         audit(tool, args, {"error": msg})
         raise ToolError(msg)
 
+    def calls_last_hour() -> int:
+        since = (datetime.now() - timedelta(hours=1)).isoformat(timespec="seconds")
+        return sum(r["when"] >= since for r in load_audit(MAX_CALLS_PER_HOUR, homeowner_id))
+
     def guard(tool: str, args: dict) -> None:
+        budget.set_client(f"mcp:{homeowner_id}")       # model spend counts against the homeowner, not the session
+        if calls_last_hour() >= MAX_CALLS_PER_HOUR:    # not logged again: a flood must not grow the log
+            raise ToolError(f"Hourly limit of {MAX_CALLS_PER_HOUR} tool calls reached. Try again later.")
         if session["calls"] >= MAX_CALLS:
             fail(tool, args, f"Session cap of {MAX_CALLS} tool calls reached. Start a new session.")
 
