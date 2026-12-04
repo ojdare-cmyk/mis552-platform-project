@@ -10,8 +10,7 @@ from app.shared.governance import LICENSE_LIMIT, license_check
 from app.shared.schemas import Deal
 from app.ui import demo_runs
 from app.ui.components import (chapter_footer, current_job, interactions_row, load_all, mark_visited, md,
-                               next_step_link,
-                               require_released)
+                               memory_store, next_step_link, require_released)
 
 PAGE = "app_pages/negotiate.py"
 mark_visited(PAGE)
@@ -25,7 +24,10 @@ with st.container(horizontal=True, gap="small"):
     st.badge("Two LLM agents, code guardrails", icon=":material/smart_toy:", color="violet")
 st.caption("Two agents with their own system prompts, one for the homeowner and one for the pro, trade offers over "
            "one shared deal. Code, not the agents, checks the Arizona license rule. Then a person approves the deposit.")
-interactions_row([(4, "the fair price range opens the bidding; the agreed price goes through the license gate")])
+interactions_row([(4, "the fair price range opens the bidding; the agreed price goes through the license gate"),
+                  (5, "your remembered budget caps the homeowner agent; an approved deposit is saved to memory")])
+mem = memory_store()
+remembered_budget = mem.profile().get("budget")
 
 require_released(card)
 # ---- who are we negotiating with --------------------------------------------------------------
@@ -39,6 +41,8 @@ if pro_key not in st.session_state:
     st.session_state[pro_key] = held["pro_id"] if held else trade_pros[0].pro_id
 
 low, high, comp_ids, anchor_src = demo_runs.anchor_for(card, past)
+# the remembered budget is for small repairs: it never applies to jobs whose fair range reaches the license limit
+budget = remembered_budget if remembered_budget and high and high < LICENSE_LIMIT else None
 
 tab_deal, tab_monitor = st.tabs([":material/forum: Negotiation", ":material/monitoring: Monitoring view"])
 
@@ -55,16 +59,24 @@ with tab_deal:
     pro = next(p for p in trade_pros if p.pro_id == st.session_state[pro_key])
     if held and held["pro_id"] == pro.pro_id:
         st.badge(f"Pro and slot handed over by the booking agent: {held['slot']}", icon=":material/input:", color="violet")
+    if budget:
+        st.badge(md(f"Budget from your memory: up to ${budget:,.0f}"), icon=":material/neurology:", color="violet",
+                 help="It can only lower the homeowner agent's limit, never raise it above the fair range, so a "
+                      "returning homeowner never pays more because FixFair remembers them.")
+    elif remembered_budget:
+        st.caption(md(f":material/neurology: Your remembered budget (${remembered_budget:,.0f}) is for small repairs, "
+                      f"so it doesn't apply to a job whose fair range reaches ${LICENSE_LIMIT:,}."))
 
     turns = negotiation.negotiate(Deal(job_id=card.job_id, pro_id=pro.pro_id, price=low, scope=card.issue,
                                        when=held["slot"] if held else "to agree"), price_anchor=low,
-                                  rounds=int(rounds), ceiling=high, card=card, pro=pro, comps=comp_ids)
+                                  rounds=int(rounds), ceiling=high, card=card, pro=pro, comps=comp_ids,
+                                  budget=budget)
     st.caption(f"Source: {turns[0].get('source', 'scripted replay')}")
 
     agreed = next((t for t in turns if t.get("agreed")), None)
     final_price = agreed["price"] if agreed else None
 
-    run_key = (card.job_id, pro.pro_id, int(rounds))
+    run_key = (card.job_id, pro.pro_id, int(rounds), budget)
     if not any(r["key"] == run_key for r in st.session_state.neg_log):
         ok_lic = license_check(final_price, pro.licensed_roc)[0] if final_price else None
         st.session_state.neg_log.append({"key": run_key, "Job": card.job_id, "Pro": pro.pro_id, "ZIP": card.zip_code,
@@ -157,6 +169,8 @@ with tab_deal:
             def _approve() -> None:
                 st.session_state.deposits.append({"job_id": card.job_id, "pro_id": pro.pro_id,
                                                   "price": final_price, "amount": deposit})
+                memory_store().write("deal", pro.pro_id, f"{card.issue.lower()}, ${final_price:,} agreed with {pro.name}",
+                                     "platform", {"job_id": card.job_id, "price": final_price})
 
             with st.container(horizontal=True):
                 st.button("Approve deposit", type="primary", icon=":material/payments:", on_click=_approve)

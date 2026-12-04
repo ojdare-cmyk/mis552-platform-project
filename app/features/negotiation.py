@@ -120,9 +120,12 @@ def limits(card: JobCard, pro: Pro, low: float, high: float) -> tuple[float, flo
 
 
 def negotiate(deal: Deal, price_anchor: float, rounds: int = ROUNDS, *, ceiling: float | None = None,
-              card: JobCard | None = None, pro: Pro | None = None, comps: list[str] | None = None) -> list[dict]:
+              card: JobCard | None = None, pro: Pro | None = None, comps: list[str] | None = None,
+              budget: float | None = None) -> list[dict]:
     """Run the two agents for up to `rounds` rounds. price_anchor is the low end of the fair range (the opening
-    anchor); ceiling is the high end. Returns the chat turns for the Negotiate page."""
+    anchor); ceiling is the high end. budget comes from homeowner memory and can only lower the homeowner's limit,
+    never raise it (so remembering a high budget never makes a returning homeowner pay more).
+    Returns the chat turns for the Negotiate page."""
     from app.ui.demo_runs import negotiate_script
 
     card, pro = _context(deal, card, pro)
@@ -130,6 +133,8 @@ def negotiate(deal: Deal, price_anchor: float, rounds: int = ROUNDS, *, ceiling:
     low = float(price_anchor or 0)
     high = float(ceiling or low)
     limit, floor = limits(card, pro, low, high)
+    if budget:
+        limit = round(min(limit, budget))
     sys_prompt = {"homeowner": HOMEOWNER_PROMPT.format(limit=limit, hierarchy=HIERARCHY),
                   "pro": PRO_PROMPT.format(pro_name=pro.name, trade=card.trade, hours=card.est_hours,
                                            rate=pro.hourly_rate, floor=floor, hierarchy=HIERARCHY)}
@@ -183,6 +188,14 @@ def negotiate(deal: Deal, price_anchor: float, rounds: int = ROUNDS, *, ceiling:
         for t in out:
             t["source"] = "scripted replay (no API key, no recording)"
         agreed = next((t for t in out if t.get("agreed")), None)
+        if agreed and budget and agreed["price"] > budget:        # the script doesn't know the budget
+            agreed.pop("agreed")
+            agreed["guardrail"] = f"above the homeowner's remembered budget ${budget:,.0f}"
+            out.append({"round": agreed["round"], "side": "system", "price": None, "source": out[0]["source"],
+                        "text": f"The pro's ${agreed['price']:,} is above the homeowner's remembered budget of "
+                                f"${budget:,.0f}, so the homeowner agent did not accept. A person decides next: "
+                                "raise the budget or try another pro."})
+            return out
         return _finish(out, deal, pro, out[0]["source"]) if agreed else out
 
 

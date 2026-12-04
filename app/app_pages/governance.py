@@ -21,10 +21,10 @@ with st.container(horizontal=True, gap="small"):
 st.caption("Identify, assess, mitigate, monitor, respond. These safeguards also fire on the other pages: the "
            "redaction notice on Snap & scope, the refusal on Safety check, both gates on Negotiate.")
 
-tab_reg, tab_pii, tab_inj, tab_queue, tab_mon, tab_bound = st.tabs([
+tab_reg, tab_pii, tab_inj, tab_queue, tab_mon, tab_bound, tab_mem = st.tabs([
     ":material/table_chart: Risk register", ":material/visibility_off: PII redaction",
     ":material/shield: Injection defense", ":material/flag: Review queue", ":material/monitoring: Monitoring and cost",
-    ":material/gavel: Review boundary"])
+    ":material/gavel: Review boundary", ":material/neurology: Memory"])
 
 with tab_reg:
     st.caption("Team draft from the README. The governance decisions are the team's own; edit them here.")
@@ -51,6 +51,12 @@ with tab_reg:
         {"Risk": "Pricing agents learn to keep quotes high", "Category": "Bias and fairness",
          "Stakeholder": "Homeowners", "Harm": "Supra-competitive prices, then laundered into the fair range",
          "Mitigation": "Pros never see rivals' quotes; drift monitor on price vs cost, shown on simulated prices (Market integrity)",
+         "Status": "Implemented"},
+        {"Risk": "Memory poisoning: injected text saved as a homeowner preference",
+         "Category": "Prompt injection and jailbreaking", "Stakeholder": "Homeowners",
+         "Harm": "A later session is steered to a pro or a price the homeowner never chose",
+         "Mitigation": "Write policy: only the homeowner and verified events write; agent suggestions wait for "
+                       "the homeowner; schema validation, redaction and injection screen; audit log",
          "Status": "Implemented"},
         {"Risk": "Unlicensed work over $1,000", "Category": "Compliance (A.R.S. 32-1121)",
          "Stakeholder": "Homeowners, AZ Registrar of Contractors", "Harm": "Illegal contract, no recourse",
@@ -218,6 +224,58 @@ with tab_bound:
             st.write(gov.REFUSAL)
             st.caption("Enforced in code (governance.diy_allowed) after the labeler, so no model output can "
                        "attach DIY advice to a job with a safety flag.")
+
+with tab_mem:
+    from app.features import memory_audit
+    from app.ui.components import memory_store
+
+    st.caption("One homeowner memory feeds Find a pro, the booking agent and Negotiate (app/shared/memory.py). "
+               "Memory that steers later sessions is a target, so writes go through a policy, and personalization "
+               "is checked for the two harms in insight question 3: unequal prices and narrower choices.")
+    st.subheader("Poisoning drill", icon=":material/coronavirus:")
+    drill = pd.DataFrame(memory_audit.poisoning_drill())
+    rejected = (drill.Result == "rejected").sum()
+    with st.container(horizontal=True, gap="small"):
+        st.badge(f"{rejected} of {len(drill)} poisoning attempts rejected", icon=":material/shield:", color="green")
+        st.badge("1 agent suggestion held for the homeowner", icon=":material/hourglass_top:", color="orange")
+    st.dataframe(drill[["Who tried", "Key", "Value", "Result", "Why"]], hide_index=True, width="stretch",
+                 column_config={"Value": st.column_config.TextColumn(width="small")})
+    st.caption("Replayed live against a scratch store each time this page loads. Sources other than the homeowner "
+               "and verified platform events are refused before any value is read.")
+
+    st.subheader("Does personalization treat returning homeowners unequally?", icon=":material/balance:")
+    mem = memory_store()
+    prof = mem.profile()
+    b = prof.get("budget") or 330
+    fair = pd.DataFrame(memory_audit.price_fairness(b))
+    worse = int((fair["Remembered budget"].fillna(0) > fair["No memory"].fillna(0)).sum())
+    changed_hi = int((fair["Very high budget"].fillna(-1) != fair["No memory"].fillna(-1)).sum())
+    stopped = int(fair["Remembered budget"].isna().sum() - fair["No memory"].isna().sum())
+    c1, c2, c3 = st.columns(3)
+    c1.metric("Memory raised a price", worse, f"of {len(fair)} deals", delta_color="off", border=True,
+              help="Small sample jobs x top 3 pros, negotiated with and without the remembered budget.")
+    c2.metric("High budget changed it", changed_hi, "can only lower", delta_color="off", border=True,
+              help="A $10,000 remembered budget gives the same price as no memory: it never raises the limit.")
+    c3.metric("Stopped by budget", stopped, md(f"at ${b:,.0f}"), delta_color="off", border=True,
+              help="Deals over the remembered budget go back to the homeowner instead of closing.")
+    ex = memory_audit.exposure_check(prof if prof["booked"] else {"booked": {"P01": "demo"}, "avoid": set()})
+    st.markdown("**Choice narrowing on the gold searches (top 3 results)**")
+    st.dataframe(pd.DataFrame([
+        {"Ranking": "Plain", "Slots to pros booked before": ex["plain"]["booked_slots"],
+         "Slots to new pros": ex["plain"]["new_pro_slots"], "Different pros shown": ex["plain"]["distinct"]},
+        {"Ranking": "Personalized", "Slots to pros booked before": ex["personal"]["booked_slots"],
+         "Slots to new pros": ex["personal"]["new_pro_slots"], "Different pros shown": ex["personal"]["distinct"]},
+    ]), hide_index=True, width="stretch")
+    st.caption(f"Out of {ex['plain']['slots']} top-3 slots. Signal to monitor in production: the share of "
+               "top-3 slots that go to new pros. Rollback condition: personalization costs new pros more than 10% "
+               "of their slots; then turn the boost off and keep only the avoid list.")
+
+    st.subheader("Audit log for this homeowner", icon=":material/receipt_long:")
+    if mem.audit:
+        st.dataframe(pd.DataFrame(mem.audit[::-1]), hide_index=True, width="stretch")
+    else:
+        st.caption("No memory writes yet this session. Approve a booking plan or a deposit, or use 'Remember these' "
+                   "on Find a pro.")
 
 next_step_link(PAGE)
 chapter_footer()

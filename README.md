@@ -46,6 +46,10 @@ People who own or rent a home often can't tell which trade they need. They don't
 2. Job card fields > search query > Find a Pro results
 3. Retrieval index and price range > tools inside the Booking Agent (visible in the trace)
 4. Fair price range > opening anchor for the negotiation; agreed terms > license check before the deposit
+5. Booking hold and approved deposit > homeowner memory > personalized Find a Pro ranking and the homeowner agent's budget
+6. Booking agent proposes a memory (`remember_preference`) > the homeowner confirms it > used in the next session
+
+**Shared memory.** One homeowner memory (`app/shared/memory.py`, a mock over local files in `state/`) is read and written by Find a Pro, the booking agent and Negotiate. Only the homeowner's own clicks and verified events (a hold, an approved deposit) write directly; agent suggestions wait for the homeowner; pro bios and negotiation messages can never write (memory-poisoning defense). The homeowner can see, confirm, delete, pause or clear it from the sidebar. Demo homeowners are in `data/homeowners.json`: one returning, one new.
 
 **Governance (Ch. 7), draft:** risk register (unsafe DIY advice, price gaps by neighborhood, prompt injection hidden in pro bios, PII in addresses and phone numbers, faked portfolio photos). Two safeguards work in the demo: PII redaction before every API call, and a delimiter plus instruction-hierarchy injection defense that our own test bios attack. Never automated: refunds and disputes, bans, license verification, and any gas, electrical-panel or structural job.
 

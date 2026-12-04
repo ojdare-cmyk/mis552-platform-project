@@ -4,9 +4,9 @@ import streamlit as st
 
 from app.features import find_pro
 from app.features.safety_triage import parse_query
+from app.shared import memory
 from app.ui.components import (chapter_footer, comparables_table, current_job, interactions_row, load_all,
-                               mark_visited, md, next_step_link, price_band_chart, pro_card,
-                               require_released)
+                               mark_visited, md, memory_store, next_step_link, price_band_chart, pro_card, require_released)
 
 PAGE = "app_pages/find_pro.py"
 mark_visited(PAGE)
@@ -20,7 +20,10 @@ with st.container(horizontal=True, gap="small"):
 st.caption("Type what you need and the matching pros come back from our data right away, each with the reason it "
            "matched. The price range on the right is built only from similar past Tucson jobs, and every one is cited.")
 interactions_row([(2, "the search is prefilled from the job card"),
-                  (3, "this search and this price range are the booking agent's tools")])
+                  (3, "this search and this price range are the booking agent's tools"),
+                  (5, "your memory personalizes the results")])
+mem = memory_store()
+profile = mem.profile()
 
 require_released(card)
 left, right = st.columns([1.55, 1], gap="large")
@@ -34,7 +37,33 @@ with left:
             st.caption("Read as:")
             for k, v in parsed.items():
                 st.badge(f"{k} = {v}", color="blue")
-    results = find_pro.hybrid_search(query, pros, k=4, trade_hint=parsed.get("trade"), zip_code=parsed.get("zip"))
+        wanted = {k: v for k, v in parsed.items() if k in ("zip", "budget", "day", "window")}
+        if wanted:
+            def _remember(prefs: dict) -> None:
+                for k, v in prefs.items():
+                    val = memory.budget_from_filter(v) if k == "budget" else v
+                    text = {"zip": f"Home ZIP is {v}", "budget": f"Usual budget is {v.lower()}",
+                            "day": f"Prefers {v} appointments", "window": f"Prefers {v.lower()} slots"}[k]
+                    memory.Store(mem.homeowner_id).write(k, val, text, "homeowner")
+
+            st.button("Remember these for next time", icon=":material/bookmark_add:", type="tertiary",
+                      on_click=_remember, args=(wanted,), help="Saves " + ", ".join(wanted) + " to your memory.")
+    personal = st.toggle("Personalize with my memory", value=bool(profile["booked"] or profile["avoid"]),
+                         disabled=not (profile["booked"] or profile["avoid"] or profile.get("zip")),
+                         help="Pros you booked before get a small boost and say so; pros you asked to avoid are "
+                              "hidden. Turn it off to see the plain ranking.")
+    zip_code = parsed.get("zip") or (profile.get("zip") if personal else None)
+    results = find_pro.hybrid_search(query, pros, k=8, trade_hint=parsed.get("trade"), zip_code=zip_code)
+    if personal:
+        plain = [m.pro.pro_id for m in results]
+        results = memory.personalize(results, profile)
+        moved = [m.pro.name for i, m in enumerate(results[:4]) if plain.index(m.pro.pro_id) > i]
+        hidden = [pid for pid in plain[:4] if pid in profile["avoid"]]
+        note = "; ".join(filter(None, [f"moved up {', '.join(moved)}" if moved else "",
+                                       f"hid {len(hidden)} pro(s) you asked to avoid" if hidden else ""]))
+        st.badge("Personalized from your memory: " + (note or "no change to the order"),
+                 icon=":material/neurology:", color="violet")
+    results = results[:4]
     backend = {"bge": "bge-small embeddings (local)", "tfidf": "TF-IDF + LSA stand-in (embedding model not found)"}
     st.caption(f"Ranked by BM25 and {backend[find_pro.embed_backend()]}, fused with reciprocal rank fusion. "
                "Bios are screened for injection before they are indexed.")

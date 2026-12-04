@@ -1,0 +1,15 @@
+{
+  "about": "Synthetic demo homeowners for the shared memory (app/shared/memory.py). HO1 is a returning homeowner with a memory; HO2 is new. Reset restores these seeds.",
+  "homeowners": [
+    {"homeowner_id": "HO1", "label": "Returning homeowner (85719)",
+     "memory": [
+       {"key": "zip", "value": "85719", "text": "Home ZIP is 85719", "source": "homeowner"},
+       {"key": "budget", "value": 350, "text": "Usual budget for small repairs is up to $350", "source": "homeowner"},
+       {"key": "day", "value": "Saturday", "text": "Prefers Saturday appointments", "source": "homeowner"},
+       {"key": "window", "value": "Morning", "text": "Prefers morning slots", "source": "homeowner"},
+       {"key": "booked_pro", "value": "P01", "text": "clogged drain, $209, on time", "source": "platform",
+        "detail": {"job_id": "H008"}}
+     ]},
+    {"homeowner_id": "HO2", "label": "New homeowner (no memory yet)", "memory": []}
+  ]
+}
