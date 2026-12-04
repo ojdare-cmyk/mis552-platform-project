@@ -61,7 +61,8 @@ def test_step_cap_stops_loop():
 
 def test_license_gate_blocks_then_deposit_after_switch():
     at = _app()
-    at.session_state["job_id"] = "J06"           # AC replacement, top-rated pro has no ROC license
+    at.session_state["job_id"] = "J06"           # AC replacement
+    at.session_state["neg_pro_J06"] = "P07"      # the top-rated HVAC pro, who has no ROC license
     at.switch_page("app_pages/negotiate.py").run()
     switch = [b for b in at.button if b.label.startswith("Renegotiate with")]
     assert switch, "license gate offers a licensed pro"
