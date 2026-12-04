@@ -4,7 +4,8 @@ import streamlit as st
 from app.features.find_pro import price_range
 from app.ui import demo_runs
 from app.ui.components import (chapter_footer, comparables_table, current_job, interactions_row, load_all,
-                               mark_visited, md, next_step_link, price_band_chart, pro_card)
+                               mark_visited, md, next_step_link, price_band_chart, pro_card,
+                               require_released)
 
 PAGE = "app_pages/find_pro.py"
 mark_visited(PAGE)
@@ -20,6 +21,7 @@ st.caption("Type what you need and the matching pros come back from our data rig
 interactions_row([(2, "the search is prefilled from the job card"),
                   (3, "this search and this price range are the booking agent's tools")])
 
+require_released(card)
 left, right = st.columns([1.55, 1], gap="large")
 with left:
     default_q = f"{card.issue.lower()}, {card.trade}, near {card.zip_code}"

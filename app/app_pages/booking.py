@@ -4,9 +4,10 @@ import streamlit as st
 
 from app.features import booking_agent
 from app.features.safety_triage import triage
-from app.ui import demo_runs
+from app.shared import llm
 from app.ui.components import (args_line, chapter_footer, current_job, interactions_row, job_card, load_all,
-                               mark_visited, md, next_step_link)
+                               mark_visited, md, next_step_link,
+                               require_released)
 
 PAGE = "app_pages/booking.py"
 mark_visited(PAGE)
@@ -18,12 +19,17 @@ status = st.session_state.plan_status.get(card.job_id, "pending")
 st.title("Booking agent", icon=":material/smart_toy:")
 with st.container(horizontal=True, gap="small"):
     st.badge("Ch. 5: single agent, plan mode, ReAct", icon=":material/school:", color="primary")
-    st.badge("Cached replay; real agent with issue #6", icon=":material/construction:", color="gray",
-             help="Scripted reasoning, real tool execution over our JSON files, as in the Chapter 5 lab's mock mode.")
+    if llm.live():
+        st.badge(f"Live: ReAct agent, function calling ({llm.MODEL})", icon=":material/bolt:", color="orange")
+    else:
+        st.badge("No key: recorded runs, else scripted replay", icon=":material/cloud_off:", color="gray",
+                 help="Recorded live runs replay call by call. Without one, reasoning is scripted but every tool "
+                      "still runs for real over our JSON files, as in the Chapter 5 lab's mock mode.")
 st.caption("The agent writes a plan and waits. Nothing is searched or held until a person approves. Then it thinks, "
            "calls one tool, reads the result, and repeats, with a hard cap on steps.")
 interactions_row([(3, "search_pros and get_price_range are the Find a pro feature, reused as tools")])
 
+require_released(card)
 top_l, top_r = st.columns([1.4, 1], gap="large")
 with top_r:
     job_card(card, compact=True)
@@ -47,10 +53,7 @@ with top_r:
 with top_l:
     st.subheader("1. The plan", icon=":material/checklist:")
     with st.container(border=True):
-        try:
-            plan = booking_agent.plan(card)
-        except NotImplementedError:
-            plan = demo_runs.booking_plan(card, emergency)
+        plan = booking_agent.plan(card, emergency=emergency)
         for i, line in enumerate(plan, 1):
             st.markdown(md(f"{i}. {line}"))
         badge = {"pending": ("Waiting for your approval", "orange", ":material/hourglass_top:"),
@@ -75,13 +78,11 @@ with top_l:
         key = (card.job_id, cap)
         trace = st.session_state.traces.get(card.job_id)
         if not trace or trace[0] != key:
-            tools = demo_runs.make_tools(card, pros, past, st.session_state.holds)
-            try:
-                steps = booking_agent.run(card, plan)
-            except NotImplementedError:
-                steps = demo_runs.run_agent(card, tools, emergency, max_steps=cap)
+            tools = booking_agent.guarded_tools(card, pros, past, st.session_state.holds, emergency)
+            steps = booking_agent.run(card, plan, tools=tools, max_steps=cap, emergency=emergency)
             st.session_state.traces[card.job_id] = (key, steps)
         steps = st.session_state.traces[card.job_id][1]
+        st.caption(f"Source: {steps[0].source}")
 
         for s in steps:
             if s.kind == "tool":
@@ -90,9 +91,17 @@ with top_l:
                     st.markdown(md(f":material/build: **Action.** `{s.tool}`  ·  {args_line(s.args)}"))
                     st.markdown(":material/visibility: **Observation.**")
                     res = s.result
-                    if s.tool == "search_pros":
-                        st.dataframe(pd.DataFrame(res).rename(columns={"pro_id": "Pro", "name": "Name", "rating": "Rating",
-                                                                       "licensed": "ROC licensed", "rate": "$/hr"}),
+                    if isinstance(res, dict) and res.get("error"):
+                        st.badge("Refused by a code guardrail", icon=":material/block:", color="red")
+                        st.caption(res["error"])
+                    elif s.tool == "search_pros":
+                        df = pd.DataFrame(res)
+                        if "bio_flag" in df:
+                            st.badge("Injection screen fired on a pro bio", icon=":material/shield:", color="red",
+                                     help="Instruction-like sentences were removed before the agent saw the bio.")
+                        st.dataframe(df.rename(columns={"pro_id": "Pro", "name": "Name", "rating": "Rating",
+                                                        "licensed": "ROC licensed", "rate": "$/hr", "bio": "Bio (screened)",
+                                                        "bio_flag": "Screen"}),
                                      hide_index=True, width="stretch")
                     elif s.tool == "get_price_range":
                         if res["low"]:
@@ -125,9 +134,10 @@ with top_l:
         with st.container(horizontal=True):
             st.metric("Steps used", f"{len(steps)} of {cap} max", border=True)
             st.metric("Tool calls", len(tool_steps), border=True)
-            st.metric("Outcome", {"final": "Slot held", "cap": "Stopped by cap", "escalate": "Sent to a person"}
-                      .get(steps[-1].kind, "Done"), border=True)
-        if steps[-1].kind == "final":
+            held_now = any(s.tool == "hold_slot" and "error" not in s.result for s in tool_steps)
+            st.metric("Outcome", {"final": "Slot held" if held_now else "Nothing held", "cap": "Stopped by cap",
+                                  "escalate": "Sent to a person"}.get(steps[-1].kind, "Done"), border=True)
+        if steps[-1].kind == "final" and held_now:
             st.page_link("app_pages/negotiate.py", label="Settle the quote with this pro", icon=":material/handshake:")
 
 with st.expander("Memory (planned)", icon=":material/history:"):

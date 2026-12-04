@@ -11,11 +11,11 @@ Every part is open. Pick the one you want:
 |---|---|---|---|
 | Snap & Scope (photo to job card) | 2 | `app/features/snap_scope.py` | Reid |
 | Synthetic data and photos | all | `data/`, `app/shared/data.py`, `scripts/` | Reid |
-| Safety & Triage + judge | 3 | `app/features/safety_triage.py` | open |
+| Safety & Triage + judge | 3 | `app/features/safety_triage.py` | Reid |
 | Find a Pro + Fair Price | 4 | `app/features/find_pro.py` | open |
-| Booking Agent | 5 | `app/features/booking_agent.py` | open |
+| Booking Agent | 5 | `app/features/booking_agent.py` | Reid |
 | Quote Negotiation | 6 | `app/features/negotiation.py` | open |
-| Governance layer | 7 | `app/shared/governance.py` | open |
+| Governance layer | 7 | `app/shared/governance.py`, `app/shared/llm.py` | Reid |
 | App shell and integration | all | `app/app.py` | open |
 | Proposal and report assembly | all | `docs/` | open |
 

@@ -10,7 +10,8 @@ from app.shared.governance import LICENSE_LIMIT, license_check
 from app.shared.schemas import Deal
 from app.ui import demo_runs
 from app.ui.components import (chapter_footer, current_job, interactions_row, load_all, mark_visited, md,
-                               next_step_link)
+                               next_step_link,
+                               require_released)
 
 PAGE = "app_pages/negotiate.py"
 mark_visited(PAGE)
@@ -26,6 +27,7 @@ st.caption("Two agents with their own system prompts, one for the homeowner and 
            "one shared deal. Code, not the agents, checks the Arizona license rule. Then a person approves the deposit.")
 interactions_row([(4, "the fair price range opens the bidding; the agreed price goes through the license gate")])
 
+require_released(card)
 # ---- who are we negotiating with --------------------------------------------------------------
 trade_pros = [p for p, _ in search_pros(card, pros, k=10)]
 if not trade_pros:

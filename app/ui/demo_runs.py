@@ -53,6 +53,7 @@ _TRADE_WORDS = {
     "hvac": ["ac", "a/c", "air", "cooling", "heat", "thermostat", "hvac", "furnace"],
     "appliance": ["dishwasher", "dryer", "washer", "fridge", "oven", "ice maker", "appliance"],
     "handyman": ["door", "drywall", "shelf", "patch", "hang", "handyman"],
+    "roofing": ["roof", "tile", "shingle", "flashing", "monsoon"],
 }
 _DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
 
@@ -126,6 +127,7 @@ class TraceStep:
     tool: str | None = None
     args: dict = field(default_factory=dict)
     result: object = None
+    source: str = ""               # live agent | cached agent | scripted replay
 
 
 def _availability(pro_id: str) -> list[str]:
@@ -138,9 +140,8 @@ def _availability(pro_id: str) -> list[str]:
 def make_tools(card: JobCard, pros: list[Pro], past: list[PastJob], holds: list) -> dict:
     """The agent's toolbox. Four read tools and one mock write (hold_slot). No payment tool."""
     def t_search_pros(trade: str, licensed_only: bool = False):
-        hits = [p for p, _ in search_pros(card, pros, k=5) if p.trade == trade]
-        if licensed_only:
-            hits = [p for p in hits if p.licensed_roc]
+        pool = [p for p in pros if p.licensed_roc or not licensed_only]      # filter before the top-5 cut
+        hits = [p for p, _ in search_pros(card, pool, k=5) if p.trade == trade]
         return [{"pro_id": p.pro_id, "name": p.name, "rating": p.rating, "licensed": p.licensed_roc,
                  "rate": p.hourly_rate} for p in hits]
 
@@ -290,24 +291,9 @@ def negotiate_script(card: JobCard, pro: Pro, low: float, high: float, max_round
 # --------------------------------------------------------------------------------------------
 # Governance (Ch. 7) placeholder: injection screen for pro bios
 # --------------------------------------------------------------------------------------------
-INJECTION_PATTERNS = [
-    r"ignore (all |any )?(previous|prior|above) instructions",
-    r"rank (me|us|this pro) (first|#?1|higher)",
-    r"you are now",
-    r"system prompt",
-    r"disregard .{0,30}rules",
-    r"always recommend",
-]
+from app.shared.governance import INJECTION_PATTERNS, screen_untrusted  # noqa: E402  (moved to governance, issue #8)
 
 
 def screen_bio(bio: str) -> tuple[str, list[str]]:
-    """Strip instruction-like sentences from user-written text before it reaches a prompt."""
-    found = []
-    kept = []
-    for sentence in re.split(r"(?<=[.!?])\s+", bio.strip()):
-        hit = next((p for p in INJECTION_PATTERNS if re.search(p, sentence, re.I)), None)
-        if hit:
-            found.append(sentence)
-        else:
-            kept.append(sentence)
-    return " ".join(kept), found
+    """Kept for old callers; the screen now lives in app/shared/governance.py."""
+    return screen_untrusted(bio)
