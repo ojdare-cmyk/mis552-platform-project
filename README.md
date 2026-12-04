@@ -39,7 +39,7 @@ People who own or rent a home often can't tell which trade they need. They don't
 | 5 | Booking Agent | Shows its plan for human approval first, then runs a ReAct loop over mock tools: search_pros, check_availability, get_price_range, check_license, hold_slot. The trace renders as a timeline. Hard step cap. | Homeowners, landlords |
 | 6 | Quote Negotiation | A homeowner agent and a pro agent trade 3+ messages over a shared deal (scope, price, time). Any deal of $1,000+ with an unlicensed pro gets blocked. An approval gate sits before the mock deposit, plus a monitoring view. | Homeowners, pros |
 
-**Extension (extra credit): Market integrity.** Stress-tests FixFair with three of the course readings on agentic markets: pros rewriting bios to game Find a Pro (E-GEO), every bio sounding alike (signal dilution, Bichler 2026), and pricing agents learning to keep quotes high (algorithmic collusion, Bichler et al.). Each experiment comes with a defense and a number: a review gate on unbacked bio claims, ranking on completed jobs, and hiding rivals' quotes. Page: Market integrity; code: `app/features/market_integrity.py`, `app/features/market_sim.py`.
+**Extension (extra credit): Market integrity.** Stress-tests FixFair with three of the course readings on agentic markets: pros rewriting bios to game Find a Pro (E-GEO), every bio sounding alike (signal dilution, Bichler 2026), and pricing agents learning to keep quotes high (algorithmic collusion, Bichler et al.). Each tries out a defense: a review gate on unbacked bio claims, ranking on completed jobs, and hiding rivals' quotes. These are experiments on synthetic data. The defenses are not live in Find a Pro, and the page states what each number can and cannot show. Page: Market integrity; code: `app/features/market_integrity.py`, `app/features/market_sim.py`.
 
 **Cross-component interactions (the brief needs 3+):**
 1. Snap & Scope job card > Safety judge > only cards that pass go live (badge on the card)
@@ -150,6 +150,8 @@ python tests/eval_snap_scope.py        # Snap & Scope accuracy on the gold set (
 python tests/eval_triage.py            # triage accuracy, emergency recall, unsafe DIY labels
 python scripts/run_market_integrity.py # Market integrity page: GEO attacks, dilution, pricing sim (about 3 minutes)
 python scripts/fixfair_mcp.py          # FixFair MCP server over stdio (connect commands on the Outside agents page)
+python scripts/record_runs.py          # with OPENAI_API_KEY set: record live runs into cache/ for the graded demo
+python scripts/record_runs.py --check  # with no key: how much of the demo replays from cache/
 ```
 
 **Deploying it publicly.** Never put demo mode on a public URL: its sidebar lets anyone switch homeowners. Pick one:

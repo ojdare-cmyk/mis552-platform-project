@@ -105,3 +105,38 @@ def test_saved_results_tell_the_story():
     s, pr = res["geo"]["summary"], res["pricing"]["summary"]
     assert s["keywords"]["none"]["mean_lift"] > 2 and s["all"]["verified"]["mean_lift"] == 0
     assert pr["see_rival"]["delta"] > 0.5 > pr["own_only"]["delta"]
+
+
+# ---- the page must not claim more than is true -------------------------------------------------------
+def _risk_status(risk: str) -> str:
+    import re
+
+    src = (ROOT / "app" / "app_pages" / "governance.py").read_text()
+    block = src[src.index(f'"Risk": "{risk}"'):]
+    return re.search(r'"Status": "(\w+)"', block).group(1)
+
+
+@pytest.mark.parametrize("risk,function", [
+    ("Pros rewrite bios to game the search (GEO)", "review_bio_edit("),
+    ("Pricing agents learn to keep quotes high", "drift_monitor(")])
+def test_a_defense_used_only_in_the_experiment_is_not_marked_implemented(risk, function):
+    """If someone wires the defense into the product, this reminds them to update the register, and the reverse."""
+    experiment = {"market_integrity.py", "market_sim.py", "market.py"}
+    live = [p.name for p in (ROOT / "app").rglob("*.py")
+            if p.name not in experiment and function in p.read_text()]
+    assert (_risk_status(risk) == "Implemented") == bool(live), (risk, live)
+
+
+def test_the_numbers_quoted_in_the_page_text_match_the_saved_run():
+    import json
+
+    R = json.loads((ROOT / "tests" / "results" / "market_integrity.json").read_text())
+    missed = [a for a in R["geo"]["attacks"] if not a["flags"]]
+    hist = fp._job_history()
+    unbacked = [a for a in missed if set(mi.trade_vocabulary(a["trade"])) - set(hist.get(a["pro_id"], ()))]
+    assert len(R["geo"]["attacks"]) == 160 and len(missed) == 9 and len(unbacked) == 8
+    assert {a["trade"] for a in missed} == {"appliance", "handyman", "roofing"}
+    assert all(a["strategy"] == "keywords" for a in missed)
+    p35 = next(a for a in missed if a["pro_id"] == "P35")
+    assert round(p35["defenses"]["none"]["lift"], 1) == 5.0
+    assert [r["pro_id"] for r in R["cold_start"]["pros"] if r["verified"] > r["today"]] == ["P17"]

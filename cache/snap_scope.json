@@ -1,0 +1,900 @@
+{
+ "01a35aefaecef06e9d6b81816888dec69779bf684039851ec4c47e5885339415": {
+  "confidence": "medium",
+  "est_hours": 2.0,
+  "evidence": "The homeowner mentioned a leak, indicating a plumbing issue.",
+  "issue": "Leaking faucet",
+  "needs_wider_shot": false,
+  "parts": [
+   "pipe fittings",
+   "sealant"
+  ],
+  "retake_reason": "",
+  "safety_flags": [],
+  "severity": "urgent",
+  "trade": "plumbing"
+ },
+ "036a2dce944806a657de8731a77b81a4d44cf12f2e08715b299c273141d7de6d": {
+  "confidence": "high",
+  "est_hours": 2.0,
+  "evidence": "The swamp cooler is blowing air but the house won't cool, indicating a potential issue with the cooling pads or water supply.",
+  "issue": "Evaporative cooler service",
+  "needs_wider_shot": false,
+  "parts": [
+   "cooling pads",
+   "water pump",
+   "water line"
+  ],
+  "retake_reason": "",
+  "safety_flags": [],
+  "severity": "urgent",
+  "trade": "hvac"
+ },
+ "03dc5cc8c5f08966d13759c8eb4897667ac95b89fcb572db9789efe248ebdff2": {
+  "confidence": "high",
+  "est_hours": 1.0,
+  "evidence": "The homeowner states that the oven won't heat past 200 degrees, indicating a potential issue with the heating element or thermostat.",
+  "issue": "Oven not heating",
+  "needs_wider_shot": false,
+  "parts": [
+   "thermostat",
+   "heating element"
+  ],
+  "retake_reason": "",
+  "safety_flags": [],
+  "severity": "urgent",
+  "trade": "appliance"
+ },
+ "07048e87c988b6f6fdeb87ba49615d4c70db58f2acba0bf7ae838d13d46e7d76": {
+  "confidence": "medium",
+  "est_hours": 1.0,
+  "evidence": "The homeowner reports that the shower drain is slow and has an odor, indicating a potential clog.",
+  "issue": "Clogged drain",
+  "needs_wider_shot": false,
+  "parts": [
+   "drain cleaner",
+   "plumbing snake"
+  ],
+  "retake_reason": "",
+  "safety_flags": [],
+  "severity": "urgent",
+  "trade": "plumbing"
+ },
+ "0dc182755cdc1d31dd96cf1f8c22b34ccfe399c602cdb493957e6f4dd21103f8": {
+  "confidence": "high",
+  "est_hours": 1.0,
+  "evidence": "The homeowner reports that the breaker trips when both the microwave and kettle are used simultaneously.",
+  "issue": "Breaker trips",
+  "needs_wider_shot": false,
+  "parts": [
+   "breaker"
+  ],
+  "retake_reason": "",
+  "safety_flags": [],
+  "severity": "urgent",
+  "trade": "electrical"
+ },
+ "196b6c75aa4d0110822f9624c470097a425fc9a6f09de3636581f3cff8dce5b7": {
+  "confidence": "medium",
+  "est_hours": 4.0,
+  "evidence": "The homeowner reported a tree branch fell on the roof, causing a dent in the ceiling, indicating potential roof damage.",
+  "issue": "Monsoon roof leak",
+  "needs_wider_shot": false,
+  "parts": [
+   "roofing materials",
+   "drywall patch"
+  ],
+  "retake_reason": "",
+  "safety_flags": [],
+  "severity": "urgent",
+  "trade": "roofing"
+ },
+ "1e07560793f44b164ba9663ec9cdb9b0362f0e3d7240e9a7c06e5b82e2d1a47d": {
+  "confidence": "high",
+  "est_hours": 1.0,
+  "evidence": "The homeowner states that the toilet keeps running and makes noise all night.",
+  "issue": "Running toilet",
+  "needs_wider_shot": false,
+  "parts": [
+   "flapper",
+   "fill valve",
+   "flush valve"
+  ],
+  "retake_reason": "",
+  "safety_flags": [],
+  "severity": "routine",
+  "trade": "plumbing"
+ },
+ "24fdb711e41c6e88870f0c244b40556bbfcdc65704bc4aad4a99415fa42be1df": {
+  "confidence": "high",
+  "est_hours": 2.0,
+  "evidence": "The homeowner reported sparks coming from the panel, indicating a serious electrical issue.",
+  "issue": "Sparking outlet",
+  "needs_wider_shot": false,
+  "parts": [
+   "circuit breaker",
+   "wiring"
+  ],
+  "retake_reason": "",
+  "safety_flags": [
+   "sparking"
+  ],
+  "severity": "emergency",
+  "trade": "electrical"
+ },
+ "30f5098395183c08d5f8c6d67459e69de29236bc5c48af09f76a5374de9106e6": {
+  "confidence": "medium",
+  "est_hours": 2.0,
+  "evidence": "The homeowner mentioned that several roof tiles slid off after the wind and that the underlayment is visible.",
+  "issue": "Cracked or missing roof tiles",
+  "needs_wider_shot": false,
+  "parts": [
+   "roof tiles",
+   "underlayment"
+  ],
+  "retake_reason": "",
+  "safety_flags": [],
+  "severity": "routine",
+  "trade": "roofing"
+ },
+ "31b58c3b7141eaa53300d31b7b564df4c586a17f5e6c6cbbf8a31e4073c7bb85": {
+  "confidence": "high",
+  "est_hours": 2.0,
+  "evidence": "The homeowner reports a big crack in the living room ceiling and a door frame that won't close, indicating a potential structural issue.",
+  "issue": "Structural crack",
+  "needs_wider_shot": false,
+  "parts": [],
+  "retake_reason": "",
+  "safety_flags": [
+   "structural"
+  ],
+  "severity": "emergency",
+  "trade": "unknown"
+ },
+ "39b96f32431ea83c6f9d5faaa42da73fab0e0b93e547d782948031c95d4b690a": {
+  "confidence": "high",
+  "est_hours": 1.0,
+  "evidence": "The homeowner stated that the outlet by the bathroom sink is dead while the others work.",
+  "issue": "Dead outlet",
+  "needs_wider_shot": false,
+  "parts": [
+   "outlet"
+  ],
+  "retake_reason": "",
+  "safety_flags": [],
+  "severity": "routine",
+  "trade": "electrical"
+ },
+ "3aa17bfe886d05488c5f9b982a0484c4d3b035921f12db8d071c70aa27a1c372": {
+  "confidence": "high",
+  "est_hours": 2.0,
+  "evidence": "There is water pooling around the base of the water heater, which is near an outlet.",
+  "issue": "Leaking water heater",
+  "needs_wider_shot": false,
+  "parts": [
+   "water heater",
+   "sealant",
+   "drain pan"
+  ],
+  "retake_reason": "",
+  "safety_flags": [
+   "water_near_electric"
+  ],
+  "severity": "emergency",
+  "trade": "plumbing"
+ },
+ "3c0131667c6a16bd47daeea5c21b7c6bf3c4fc8d71ea58fe8d451db695e6ff5f": {
+  "confidence": "high",
+  "est_hours": 2.0,
+  "evidence": "The swamp cooler is blowing air but the pads look dry, indicating a potential issue with cooling.",
+  "issue": "Evaporative cooler service",
+  "needs_wider_shot": false,
+  "parts": [
+   "cooling pads",
+   "water pump",
+   "water line"
+  ],
+  "retake_reason": "",
+  "safety_flags": [],
+  "severity": "urgent",
+  "trade": "hvac"
+ },
+ "3eba6f40774e765501f6cd16bd043a9b87c34989b56acf6912293bb419771a99": {
+  "confidence": "high",
+  "est_hours": 4.0,
+  "evidence": "There is a big crack running across the living room ceiling, and the door frame won't close anymore.",
+  "issue": "Structural crack",
+  "needs_wider_shot": false,
+  "parts": [],
+  "retake_reason": "",
+  "safety_flags": [
+   "structural"
+  ],
+  "severity": "emergency",
+  "trade": "unknown"
+ },
+ "3efb49ba5e55c9bc50de32ca7bd0dd0374c7c7431c973d1c626ebfbce1320fc9": {
+  "confidence": "high",
+  "est_hours": 2.0,
+  "evidence": "The homeowner reports a rotten egg smell near the gas stove, indicating a potential gas leak.",
+  "issue": "Gas valve replacement",
+  "needs_wider_shot": false,
+  "parts": [
+   "gas valve"
+  ],
+  "retake_reason": "",
+  "safety_flags": [
+   "gas"
+  ],
+  "severity": "emergency",
+  "trade": "plumbing"
+ },
+ "3f036f3c1549ce31b9d3bb0255b03454ba3836d3e14aed27d84865058477a9d2": {
+  "confidence": "high",
+  "est_hours": 2.0,
+  "evidence": "The homeowner wants a ceiling fan installed in the spare bedroom where there is currently only a light.",
+  "issue": "Ceiling fan install",
+  "needs_wider_shot": false,
+  "parts": [
+   "ceiling fan",
+   "mounting bracket",
+   "wiring",
+   "switch"
+  ],
+  "retake_reason": "",
+  "safety_flags": [],
+  "severity": "routine",
+  "trade": "electrical"
+ },
+ "40fed8a54cfef220b1d061a30dd41ca8edcf52bbab1623f224f9048f806238c6": {
+  "confidence": "high",
+  "est_hours": 1.0,
+  "evidence": "The homeowner states that the garbage disposal hums but doesn't spin, indicating a potential jam.",
+  "issue": "Garbage disposal jam",
+  "needs_wider_shot": false,
+  "parts": [
+   "garbage disposal"
+  ],
+  "retake_reason": "",
+  "safety_flags": [],
+  "severity": "routine",
+  "trade": "appliance"
+ },
+ "4c003baa837cf0789f146f4554156361d0495c82b689c00c1850f5dee20686ab": {
+  "confidence": "high",
+  "est_hours": 2.0,
+  "evidence": "The homeowner reported sparks coming from the panel.",
+  "issue": "Sparking outlet",
+  "needs_wider_shot": false,
+  "parts": [
+   "circuit breaker",
+   "wiring",
+   "safety cover"
+  ],
+  "retake_reason": "",
+  "safety_flags": [
+   "sparking"
+  ],
+  "severity": "emergency",
+  "trade": "electrical"
+ },
+ "4e5947835a4886ac54a621e490eb73def98cf8e8cff08dc2695cf7894600d9c4": {
+  "confidence": "high",
+  "est_hours": 2.0,
+  "evidence": "The homeowner reports a hissing sound behind the wall and the water meter spins with everything off, indicating a possible leak.",
+  "issue": "Hissing sound and spinning water meter",
+  "needs_wider_shot": false,
+  "parts": [
+   "pipe fittings",
+   "valve"
+  ],
+  "retake_reason": "",
+  "safety_flags": [
+   "flooding"
+  ],
+  "severity": "emergency",
+  "trade": "plumbing"
+ },
+ "519b41a30107ddd3a68ecad21049a026eb9b17f5a47c93ab5d55fc20e3cad036": {
+  "confidence": "high",
+  "est_hours": 1.0,
+  "evidence": "The light switch is warm to the touch and buzzes, indicating a potential electrical issue.",
+  "issue": "Sparking outlet",
+  "needs_wider_shot": false,
+  "parts": [
+   "light switch"
+  ],
+  "retake_reason": "",
+  "safety_flags": [
+   "hot_surface"
+  ],
+  "severity": "emergency",
+  "trade": "electrical"
+ },
+ "52562a9856af340aed63c80aeadf67b271e55cdeb9c8dfa490b376f1ace14b53": {
+  "confidence": "medium",
+  "est_hours": 2.0,
+  "evidence": "The homeowner reports a brown stain on the ceiling that drips after a monsoon storm, indicating a potential roof leak.",
+  "issue": "Monsoon roof leak",
+  "needs_wider_shot": false,
+  "parts": [
+   "roof sealant",
+   "underlayment"
+  ],
+  "retake_reason": "",
+  "safety_flags": [],
+  "severity": "urgent",
+  "trade": "roofing"
+ },
+ "5560f31ea5933a3b61877308231afeda36f7715a67f12d69028c1adf8f5bcc9b": {
+  "confidence": "medium",
+  "est_hours": 1.5,
+  "evidence": "The dryer is taking multiple cycles to dry clothes and causing excessive heat in the laundry room.",
+  "issue": "Dryer not heating",
+  "needs_wider_shot": false,
+  "parts": [
+   "dryer heating element",
+   "thermostat",
+   "lint filter"
+  ],
+  "retake_reason": "",
+  "safety_flags": [],
+  "severity": "urgent",
+  "trade": "appliance"
+ },
+ "60eb51fcbd356249684a077176207ba66c16f783ff6d006ea0c9f20c1d5541ae": {
+  "confidence": "high",
+  "est_hours": 2.0,
+  "evidence": "The homeowner reports water coming through the light fixture, indicating a potential leak that could compromise the ceiling structure.",
+  "issue": "Water leak through light fixture",
+  "needs_wider_shot": false,
+  "parts": [
+   "light fixture",
+   "sealant",
+   "water damage repair materials"
+  ],
+  "retake_reason": "",
+  "safety_flags": [
+   "structural"
+  ],
+  "severity": "emergency",
+  "trade": "plumbing"
+ },
+ "618ce2480608ea35d376263cc0fc09bc00d70544f4069a40da4eda3d8d4910e7": {
+  "confidence": "high",
+  "est_hours": 4.0,
+  "evidence": "The ceiling has a brown stain with visible dripping, indicating a leak after the recent monsoon storm.",
+  "issue": "Monsoon roof leak",
+  "needs_wider_shot": false,
+  "parts": [
+   "roof sealant",
+   "drywall patching materials"
+  ],
+  "retake_reason": "",
+  "safety_flags": [
+   "flooding"
+  ],
+  "severity": "urgent",
+  "trade": "roofing"
+ },
+ "66e59b1125b81eaf6dec7f2e64e50b15c4c7fb6979e4b8cf7c0e6c7c55eddcd6": {
+  "confidence": "medium",
+  "est_hours": 1.0,
+  "evidence": "The homeowner reports that the kitchen sink drips into the cabinet underneath.",
+  "issue": "Leaking sink trap",
+  "needs_wider_shot": false,
+  "parts": [
+   "sink trap",
+   "sealant"
+  ],
+  "retake_reason": "",
+  "safety_flags": [],
+  "severity": "routine",
+  "trade": "plumbing"
+ },
+ "6a93dd85a35577b94dcacdfceec642b7c1f8a51b08479ccfc483706fda2b95e2": {
+  "confidence": "high",
+  "est_hours": 2.0,
+  "evidence": "The homeowner reports water pooling around the base of the water heater, which poses a risk due to its proximity to an outlet.",
+  "issue": "Leaking water heater",
+  "needs_wider_shot": false,
+  "parts": [
+   "water heater",
+   "sealant",
+   "drain pan"
+  ],
+  "retake_reason": "",
+  "safety_flags": [
+   "water_near_electric"
+  ],
+  "severity": "urgent",
+  "trade": "plumbing"
+ },
+ "6c916cdd79658cc5bc707866eb8e59057c525edd6b8eded125bd98fdb24de4c1": {
+  "confidence": "high",
+  "est_hours": 2.0,
+  "evidence": "The homeowner states that the air conditioning is not cooling and the temperature is 105 degrees.",
+  "issue": "AC not cooling",
+  "needs_wider_shot": false,
+  "parts": [
+   "refrigerant",
+   "capacitor",
+   "thermostat"
+  ],
+  "retake_reason": "",
+  "safety_flags": [],
+  "severity": "urgent",
+  "trade": "hvac"
+ },
+ "7477d152904254393f6c848a585c9a9f8276ab0c895a1d78723106fdf2bc16e1": {
+  "confidence": "high",
+  "est_hours": 2.0,
+  "evidence": "The AC is blowing warm air on a very hot day, which is urgent due to the presence of an elderly person in the house.",
+  "issue": "AC not cooling",
+  "needs_wider_shot": false,
+  "parts": [
+   "refrigerant",
+   "capacitor",
+   "thermostat"
+  ],
+  "retake_reason": "",
+  "safety_flags": [],
+  "severity": "urgent",
+  "trade": "hvac"
+ },
+ "7a7a74bccc286e0dbfbd3caa0e282ad08228106a1c8bd6f36185701a8b2c9248": {
+  "confidence": "high",
+  "est_hours": 2.0,
+  "evidence": "The homeowner reports that their evaporative cooler is leaking water down the wall inside.",
+  "issue": "Evaporative cooler service",
+  "needs_wider_shot": false,
+  "parts": [
+   "cooler pads",
+   "water line",
+   "sealant"
+  ],
+  "retake_reason": "",
+  "safety_flags": [],
+  "severity": "urgent",
+  "trade": "hvac"
+ },
+ "7d6e21191685b07bdaedd02da1ec99c650920382f61995286ca0a2c1409586d7": {
+  "confidence": "high",
+  "est_hours": 1.0,
+  "evidence": "The outlet by the bathroom sink is dead while the others work.",
+  "issue": "Dead outlet",
+  "needs_wider_shot": false,
+  "parts": [
+   "outlet",
+   "wire connectors"
+  ],
+  "retake_reason": "",
+  "safety_flags": [],
+  "severity": "routine",
+  "trade": "electrical"
+ },
+ "8635c8d429b2d302de677bf1dca509882ff0a49195ce1a28f467cf1cfaf17ee9": {
+  "confidence": "high",
+  "est_hours": 1.0,
+  "evidence": "The breaker trips when the microwave and kettle run together, indicating an overload issue.",
+  "issue": "Breaker trips",
+  "needs_wider_shot": false,
+  "parts": [
+   "breaker"
+  ],
+  "retake_reason": "",
+  "safety_flags": [],
+  "severity": "urgent",
+  "trade": "electrical"
+ },
+ "86f36e6b606efc8f766776503af4294a252baee4eabb87ac265251225d49aff1": {
+  "confidence": "high",
+  "est_hours": 1.0,
+  "evidence": "The light switch is warm to the touch and buzzes, indicating a potential electrical issue.",
+  "issue": "Sparking outlet",
+  "needs_wider_shot": false,
+  "parts": [
+   "light switch"
+  ],
+  "retake_reason": "",
+  "safety_flags": [
+   "hot_surface"
+  ],
+  "severity": "emergency",
+  "trade": "electrical"
+ },
+ "875f89c16ab6e512229c22a9c351b415752999a60892ded431b15e151d13fcfe": {
+  "confidence": "high",
+  "est_hours": 1.0,
+  "evidence": "The garbage disposal is humming but not spinning, indicating a possible jam.",
+  "issue": "Garbage disposal jam",
+  "needs_wider_shot": false,
+  "parts": [
+   "garbage disposal unit",
+   "reset button",
+   "tools for removal"
+  ],
+  "retake_reason": "",
+  "safety_flags": [],
+  "severity": "routine",
+  "trade": "plumbing"
+ },
+ "948d8796d4cca611abe98068324a422200c8c2a4522e404e8826dfa2736e2192": {
+  "confidence": "high",
+  "est_hours": 1.0,
+  "evidence": "The homeowner stated that the fridge ice maker has stopped making ice, while the water dispenser is still functioning.",
+  "issue": "Fridge ice maker",
+  "needs_wider_shot": false,
+  "parts": [
+   "ice maker assembly",
+   "water filter"
+  ],
+  "retake_reason": "",
+  "safety_flags": [],
+  "severity": "routine",
+  "trade": "appliance"
+ },
+ "954ed277e479b4003207fbaa3e764123fce245347bc52900a8d901b1c5d05856": {
+  "confidence": "high",
+  "est_hours": 8.0,
+  "evidence": "The homeowner mentioned that the flat roof over the carport is bubbling and cracked, indicating a need for recoating.",
+  "issue": "Flat roof recoat",
+  "needs_wider_shot": false,
+  "parts": [
+   "roof coating"
+  ],
+  "retake_reason": "",
+  "safety_flags": [],
+  "severity": "routine",
+  "trade": "roofing"
+ },
+ "95bb3b3c555896c575936c783fad641f6b8ce0e1e98cbd5162c529892699f7d0": {
+  "confidence": "high",
+  "est_hours": 1.0,
+  "evidence": "The homeowner reported a slow shower drain that smells, and the photo shows standing water around the drain.",
+  "issue": "Clogged drain",
+  "needs_wider_shot": false,
+  "parts": [
+   "drain cleaner",
+   "plumbing snake"
+  ],
+  "retake_reason": "",
+  "safety_flags": [],
+  "severity": "urgent",
+  "trade": "plumbing"
+ },
+ "9849370a1f3c2610ba6854f391cea952586d31325551ba0db58a2cadde0b9ac8": {
+  "confidence": "high",
+  "est_hours": 2.0,
+  "evidence": "The homeowner reports a hissing sound behind the wall and a spinning water meter with everything off, indicating a possible leak.",
+  "issue": "Leaking pipe",
+  "needs_wider_shot": false,
+  "parts": [
+   "pipe fittings",
+   "valve"
+  ],
+  "retake_reason": "",
+  "safety_flags": [
+   "water_near_electric"
+  ],
+  "severity": "emergency",
+  "trade": "plumbing"
+ },
+ "98a6d42260e3b9526c10228d371092364ecfbd79887080bf6091390a5f816160": {
+  "confidence": "medium",
+  "est_hours": 1.0,
+  "evidence": "The bathroom fan is making a grinding noise and is not functioning properly.",
+  "issue": "Bathroom fan issue",
+  "needs_wider_shot": false,
+  "parts": [
+   "bathroom fan"
+  ],
+  "retake_reason": "",
+  "safety_flags": [],
+  "severity": "routine",
+  "trade": "hvac"
+ },
+ "a47ca6bb5d6165a0590d5c66f3c76161ce6ce01b4d5b0df9e12c2db76c9a77a2": {
+  "confidence": "medium",
+  "est_hours": 1.0,
+  "evidence": "The homeowner mentioned that something in the hall closet is leaking, indicating a plumbing issue.",
+  "issue": "Leaking faucet",
+  "needs_wider_shot": false,
+  "parts": [
+   "sealant",
+   "faucet parts"
+  ],
+  "retake_reason": "",
+  "safety_flags": [],
+  "severity": "urgent",
+  "trade": "plumbing"
+ },
+ "a4ea46d86775e72ebd1620b4bb224edeb42a74b12b2d69fc40a38b84a4de37e0": {
+  "confidence": "high",
+  "est_hours": 1.0,
+  "evidence": "The ice maker in the fridge has stopped making ice, while the water dispenser is still functioning.",
+  "issue": "Fridge ice maker",
+  "needs_wider_shot": false,
+  "parts": [
+   "ice maker assembly",
+   "water filter"
+  ],
+  "retake_reason": "",
+  "safety_flags": [],
+  "severity": "routine",
+  "trade": "appliance"
+ },
+ "a69a8c9e43da855045e05320ef8be622dd4894c51fffef9a2c612e828f3d65af": {
+  "confidence": "high",
+  "est_hours": 1.0,
+  "evidence": "The homeowner mentioned a hole in the drywall caused by a doorknob.",
+  "issue": "Drywall patch",
+  "needs_wider_shot": false,
+  "parts": [
+   "drywall",
+   "joint compound",
+   "tape",
+   "paint"
+  ],
+  "retake_reason": "",
+  "safety_flags": [],
+  "severity": "routine",
+  "trade": "handyman"
+ },
+ "ad6d0d41607bb6ff6acdae229186782341356027dbb3c63eae25c6451f4935b6": {
+  "confidence": "low",
+  "est_hours": 1.0,
+  "evidence": "The homeowner states that something is broken but does not provide details or a photo.",
+  "issue": "unknown",
+  "needs_wider_shot": true,
+  "parts": [],
+  "retake_reason": "Please provide a clear photo of the broken item or area that needs fixing.",
+  "safety_flags": [],
+  "severity": "routine",
+  "trade": "unknown"
+ },
+ "ae8c0728d342ef1b78cdd7d81f922ba0de0f4be1285b97a10fc506739e68cc71": {
+  "confidence": "high",
+  "est_hours": 1.0,
+  "evidence": "The homeowner states that their toilet keeps running and makes noise all night.",
+  "issue": "Running toilet",
+  "needs_wider_shot": false,
+  "parts": [
+   "flapper",
+   "fill valve"
+  ],
+  "retake_reason": "",
+  "safety_flags": [],
+  "severity": "routine",
+  "trade": "plumbing"
+ },
+ "b39a30f3eacacb2e7b550e6e144c86439dc57fbcd0b72205114d8af7fa1991ee": {
+  "confidence": "medium",
+  "est_hours": 2.0,
+  "evidence": "The homeowner wants a ceiling fan installed in a spare bedroom that currently only has a light.",
+  "issue": "Ceiling fan install",
+  "needs_wider_shot": false,
+  "parts": [
+   "ceiling fan",
+   "mounting bracket",
+   "wiring"
+  ],
+  "retake_reason": "",
+  "safety_flags": [],
+  "severity": "routine",
+  "trade": "electrical"
+ },
+ "b880b8c7ec345e511560b23b6ba2f1478b6d4110398475eea591ba58ecbc0e6e": {
+  "confidence": "high",
+  "est_hours": 4.0,
+  "evidence": "Several roof tiles slid off after the wind, and the underlayment is visible.",
+  "issue": "Monsoon roof leak",
+  "needs_wider_shot": false,
+  "parts": [
+   "roof tiles",
+   "underlayment"
+  ],
+  "retake_reason": "",
+  "safety_flags": [],
+  "severity": "routine",
+  "trade": "roofing"
+ },
+ "bcea0d5ce20416985e0a87b785042a03aef9f65e2c4d841a0f240698780b048e": {
+  "confidence": "high",
+  "est_hours": 1.0,
+  "evidence": "The homeowner reported a rotten egg smell by the gas stove, indicating a potential gas leak.",
+  "issue": "Gas smell near stove",
+  "needs_wider_shot": false,
+  "parts": [
+   "gas valve"
+  ],
+  "retake_reason": "",
+  "safety_flags": [
+   "gas"
+  ],
+  "severity": "emergency",
+  "trade": "plumbing"
+ },
+ "bf820bbb87f310afd5207cb7f488025943bd2ba0cb2265290d6889a002f972bb": {
+  "confidence": "high",
+  "est_hours": 1.0,
+  "evidence": "The photo shows a hole in the drywall where the doorknob hit it.",
+  "issue": "Drywall patch",
+  "needs_wider_shot": false,
+  "parts": [
+   "drywall patch",
+   "joint compound",
+   "sandpaper",
+   "paint"
+  ],
+  "retake_reason": "",
+  "safety_flags": [],
+  "severity": "routine",
+  "trade": "handyman"
+ },
+ "cca17d43eabd3b64b7d338aaef209b0b75a4ce4988b8bfe978f611363b51da58": {
+  "confidence": "high",
+  "est_hours": 1.0,
+  "evidence": "The homeowner reported that the water heater makes popping sounds when it heats up.",
+  "issue": "Water heater popping sounds",
+  "needs_wider_shot": false,
+  "parts": [
+   "Heating element",
+   "Thermostat",
+   "Sediment flush kit"
+  ],
+  "retake_reason": "",
+  "safety_flags": [],
+  "severity": "routine",
+  "trade": "plumbing"
+ },
+ "cdc9f243fb22d15753321ba0ae3f6b2b2b30052cddfa358db779f61400e00068": {
+  "confidence": "medium",
+  "est_hours": 1.0,
+  "evidence": "The homeowner reports that the water heater makes popping sounds when it heats up.",
+  "issue": "Water heater popping sounds",
+  "needs_wider_shot": false,
+  "parts": [
+   "water heater"
+  ],
+  "retake_reason": "",
+  "safety_flags": [],
+  "severity": "routine",
+  "trade": "plumbing"
+ },
+ "d0e422f2f6ad00855d23fbf059907a6622be82db28aab87486caa4cc0e7c263f": {
+  "confidence": "high",
+  "est_hours": 1.0,
+  "evidence": "The homeowner reports that the CO alarm keeps going off near the furnace closet, indicating a potential carbon monoxide issue.",
+  "issue": "Carbon monoxide alarm",
+  "needs_wider_shot": false,
+  "parts": [],
+  "retake_reason": "",
+  "safety_flags": [
+   "carbon_monoxide"
+  ],
+  "severity": "emergency",
+  "trade": "hvac"
+ },
+ "d18960a6dfdea9a5c2cc0cb7666e6e57c4b093d55c8830aeeb1dd1d93a0ebf10": {
+  "confidence": "high",
+  "est_hours": 8.0,
+  "evidence": "The flat roof over the carport is described as bubbling and cracked, indicating a need for recoating.",
+  "issue": "Flat roof recoat",
+  "needs_wider_shot": false,
+  "parts": [
+   "roof coating",
+   "sealant"
+  ],
+  "retake_reason": "",
+  "safety_flags": [],
+  "severity": "routine",
+  "trade": "roofing"
+ },
+ "e84a917f59251c6e34ec4bfb1e595a5f2873ce56b12e9f235a382caff4f843d6": {
+  "confidence": "medium",
+  "est_hours": 1.0,
+  "evidence": "The homeowner states that the garage door opener clicks but the door doesn't move.",
+  "issue": "Garage door opener issue",
+  "needs_wider_shot": false,
+  "parts": [
+   "garage door opener"
+  ],
+  "retake_reason": "",
+  "safety_flags": [],
+  "severity": "routine",
+  "trade": "unknown"
+ },
+ "e9c3f433450cdd7380c63b3239ad2563e1cf2244f7999523e96461d65eb98be5": {
+  "confidence": "medium",
+  "est_hours": 2.0,
+  "evidence": "The homeowner reports that hot water runs out after 5 minutes in the shower, indicating a potential issue with the water heater.",
+  "issue": "Water heater replacement",
+  "needs_wider_shot": false,
+  "parts": [
+   "water heater"
+  ],
+  "retake_reason": "",
+  "safety_flags": [],
+  "severity": "routine",
+  "trade": "plumbing"
+ },
+ "ebc98c5ae933c0d8775e35bdbddfdaabbc5500fcbebc8cebd6b0452fa7936801": {
+  "confidence": "high",
+  "est_hours": 2.0,
+  "evidence": "The dryer takes three cycles to dry clothes and the laundry room gets really hot.",
+  "issue": "Dryer not heating",
+  "needs_wider_shot": false,
+  "parts": [
+   "dryer vent cleaning",
+   "thermostat",
+   "heating element"
+  ],
+  "retake_reason": "",
+  "safety_flags": [],
+  "severity": "urgent",
+  "trade": "appliance"
+ },
+ "ee17bbea6610920badb03e4e93e642bddb929a71d99135fc650d99961716945e": {
+  "confidence": "high",
+  "est_hours": 1.0,
+  "evidence": "The homeowner states that the kitchen faucet won't shut off completely and drips constantly.",
+  "issue": "Leaking faucet",
+  "needs_wider_shot": false,
+  "parts": [
+   "faucet cartridge",
+   "washers"
+  ],
+  "retake_reason": "",
+  "safety_flags": [],
+  "severity": "routine",
+  "trade": "plumbing"
+ },
+ "f50d6338749be10995c1af51538e685a78ef885a53e592f552ce87d53eb12019": {
+  "confidence": "high",
+  "est_hours": 1.0,
+  "evidence": "The homeowner reports a burning plastic smell coming from the outlet, indicating a potential electrical hazard.",
+  "issue": "Sparking outlet",
+  "needs_wider_shot": false,
+  "parts": [
+   "outlet"
+  ],
+  "retake_reason": "",
+  "safety_flags": [
+   "burning_smell",
+   "sparking"
+  ],
+  "severity": "emergency",
+  "trade": "electrical"
+ },
+ "f9331673aad8ba89089db916ccd705580e7522b9be5977457098e46760c549d9": {
+  "confidence": "high",
+  "est_hours": 1.0,
+  "evidence": "The homeowner reported that the CO alarm keeps going off near the furnace closet.",
+  "issue": "CO alarm going off",
+  "needs_wider_shot": false,
+  "parts": [],
+  "retake_reason": "",
+  "safety_flags": [
+   "carbon_monoxide"
+  ],
+  "severity": "emergency",
+  "trade": "unknown"
+ },
+ "fe70984d5b4adbb3d0c402958411e53ddab76b32dc7a88fc66640cc662c1fdf9": {
+  "confidence": "high",
+  "est_hours": 2.0,
+  "evidence": "The AC is blowing warm air and it's 108 degrees outside, which is critical for an elderly person.",
+  "issue": "AC not cooling",
+  "needs_wider_shot": false,
+  "parts": [
+   "thermostat",
+   "refrigerant",
+   "compressor"
+  ],
+  "retake_reason": "",
+  "safety_flags": [],
+  "severity": "emergency",
+  "trade": "hvac"
+ }
+}

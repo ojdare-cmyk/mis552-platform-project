@@ -140,6 +140,12 @@ with top_l:
             elif s.kind == "final":
                 with st.status(f"Step {s.n}  ·  final answer", type="step", state="complete", expanded=True):
                     st.write(safe_md(s.result))
+            elif s.kind == "nudge":
+                with st.status(f"Step {s.n}  ·  reminded to use the tools", type="step", state="complete",
+                               expanded=True):
+                    st.markdown(md(f":material/psychology: **The agent wrote, instead of calling a tool:** "
+                                   f"{clean(s.thought)}"))
+                    st.caption(f"Code reminded it: {s.result}")
             elif s.kind == "escalate":
                 with st.status(f"Step {s.n}  ·  handed back to a person", type="step", state="error", expanded=True):
                     st.markdown(f":material/psychology: {safe_md(s.thought)}")

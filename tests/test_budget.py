@@ -240,5 +240,13 @@ def test_an_unreadable_tool_call_falls_back_and_names_the_reason(openai, monkeyp
     assert "JSONDecodeError" in e.value.reason and budget.status()["spent"] > 0
 
 
+def test_a_send_error_is_explained_by_spend_itself(openai):
+    """spend() is also Snap & Scope's path, so it has to explain errors without help from call()."""
+    def boom(req):
+        raise TimeoutError()
+    with pytest.raises(llm.ModelFailed, match="TimeoutError"):
+        llm.spend({"model": llm.MODEL, "messages": MSGS}, boom)
+
+
 def test_there_is_one_modelfailed_and_it_carries_the_reason():
     assert llm.ModelFailed("why").reason == "why" and issubclass(llm.ModelFailed, (llm.NoModel, RuntimeError))

@@ -4,7 +4,8 @@ poisoning_drill()      replays six write attempts (from a counterparty, a pro bi
                        against a scratch store and returns what the write policy did with each.
 price_fairness()       insight question 3: does remembering a homeowner ever make them pay more? Runs the
                        negotiation for each small sample job with no memory, the remembered budget and a very high
-                       budget. The budget can only lower the homeowner agent's limit, so with-memory <= without.
+                       budget. Offline the scripted negotiation ignores the budget, so equal prices are expected
+                       there and are not evidence; the check means something only on live or recorded runs.
 exposure_check()       insight question 3: does personalization narrow choices? On the gold searches, compares the
                        top 3 with and without the "booked before" boost: how many slots go to pros the homeowner
                        already used, and how many new pros (no completed job) still get shown.

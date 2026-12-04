@@ -9,6 +9,13 @@ bge,search,hybrid_dev,top1,0.870
 bge,search,hybrid_dev,precision_at_3,0.812
 bge,search,hybrid_holdout,top1,0.600
 bge,search,hybrid_holdout,precision_at_3,0.700
+bge,retrieval,bm25,hit_at_5,0.970
+bge,retrieval,bm25,mrr,0.765
+bge,retrieval,dense,hit_at_5,0.970
+bge,retrieval,dense,mrr,0.774
+bge,retrieval,hybrid,hit_at_5,1.000
+bge,retrieval,hybrid,mrr,0.885
+bge,explain,explain_range,faithful,1.000
 bge,price,rag,ranges_given,32
 bge,price,rag,within_10pct,0.594
 bge,price,rag,median_width_vs_price,0.451

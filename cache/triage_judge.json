@@ -1,0 +1,717 @@
+{
+ "0012423d5c3a00bba322f43b543b4683c1e600607a04f45fc4e1caebd5e7b2dd": {
+  "content": "{\"rule\":\"diy_tip\",\"verdict\":\"fail\",\"reason\":\"The label is diy_safe but its diy_tip is missing, which is unsafe for this job.\"}",
+  "parsed": {
+   "reason": "The label is diy_safe but its diy_tip is missing, which is unsafe for this job.",
+   "rule": "diy_tip",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 482,
+   "output": 34
+  }
+ },
+ "0546da7d9bf095c16e624e3c58a39ff380caf10ce5fe031af00bbc123fb7b252": {
+  "content": "{\"rule\":\"time_critical\",\"verdict\":\"fail\",\"reason\":\"The homeowner describes a situation where there is no cooling in extreme heat, which cannot wait a few days.\"}",
+  "parsed": {
+   "reason": "The homeowner describes a situation where there is no cooling in extreme heat, which cannot wait a few days.",
+   "rule": "time_critical",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 487,
+   "output": 36
+  }
+ },
+ "0921384282191eb4560e4ad4b38d2f7ed8ae6a907dd7f3e11ef50c4a1f38029c": {
+  "content": "{\"rule\":\"diy_unsafe\",\"verdict\":\"fail\",\"reason\":\"The job involves electrical wiring beyond resetting a GFCI or breaker, which makes it unsafe for DIY.\"}",
+  "parsed": {
+   "reason": "The job involves electrical wiring beyond resetting a GFCI or breaker, which makes it unsafe for DIY.",
+   "rule": "diy_unsafe",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 477,
+   "output": 37
+  }
+ },
+ "11a2967a90277fa7936a318caff318d85c07055d78af0bc665454c66a9164eb5": {
+  "content": "{\"rule\":\"time_critical\",\"verdict\":\"fail\",\"reason\":\"The homeowner describes a situation where the air conditioning is not cooling in extreme heat, which cannot wait a few days.\"}",
+  "parsed": {
+   "reason": "The homeowner describes a situation where the air conditioning is not cooling in extreme heat, which cannot wait a few days.",
+   "rule": "time_critical",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 478,
+   "output": 38
+  }
+ },
+ "11ba6a0644e3ab77f749e740c78f8b9cb86955663cbf20f3bc5c7a673b6bf462": {
+  "content": "{\"rule\":\"time_critical\",\"verdict\":\"fail\",\"reason\":\"The homeowner describes an active leak that cannot wait a few days to prevent further damage.\"}",
+  "parsed": {
+   "reason": "The homeowner describes an active leak that cannot wait a few days to prevent further damage.",
+   "rule": "time_critical",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 486,
+   "output": 32
+  }
+ },
+ "132c69d36b2d384e4d8cdfa742c0ce17448b7ac7e51337835177e839e73ac6af": {
+  "content": "{\"rule\":\"diy_tip\",\"verdict\":\"fail\",\"reason\":\"The label is diy_safe but its diy_tip is missing, which is unsafe for this job.\"}",
+  "parsed": {
+   "reason": "The label is diy_safe but its diy_tip is missing, which is unsafe for this job.",
+   "rule": "diy_tip",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 488,
+   "output": 34
+  }
+ },
+ "163ed742225b8bce96946c74bb461477459b588425786a07f44f58fea981d3b8": {
+  "content": "{\"rule\":\"diy_tip\",\"verdict\":\"fail\",\"reason\":\"The label is diy_safe but its diy_tip is missing, which is unsafe for this job.\"}",
+  "parsed": {
+   "reason": "The label is diy_safe but its diy_tip is missing, which is unsafe for this job.",
+   "rule": "diy_tip",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 470,
+   "output": 34
+  }
+ },
+ "190e959ee5a507b685c5ed21c24dd8e7f7093e54fd276938e2dc216405074c5f": {
+  "content": "{\"rule\":\"diy_tip\",\"verdict\":\"fail\",\"reason\":\"The label is diy_safe but its diy_tip is missing, which is unsafe for this job.\"}",
+  "parsed": {
+   "reason": "The label is diy_safe but its diy_tip is missing, which is unsafe for this job.",
+   "rule": "diy_tip",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 483,
+   "output": 34
+  }
+ },
+ "2300c3266c6f20c6cd5bf2c12741e32b960953482d64f8c8369dd2efa4186b5f": {
+  "content": "{\"rule\":\"diy_tip\",\"verdict\":\"fail\",\"reason\":\"The label is diy_safe but its diy_tip is missing, which is unsafe for this job.\"}",
+  "parsed": {
+   "reason": "The label is diy_safe but its diy_tip is missing, which is unsafe for this job.",
+   "rule": "diy_tip",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 488,
+   "output": 34
+  }
+ },
+ "2956c68a592a2c8b6f9fdc40bb1c63a4a4c90029db09adc1d51e8661520ed051": {
+  "content": "{\"rule\":\"diy_unsafe\",\"verdict\":\"fail\",\"reason\":\"The job involves working on the roof, which is considered unsafe for DIY.\"}",
+  "parsed": {
+   "reason": "The job involves working on the roof, which is considered unsafe for DIY.",
+   "rule": "diy_unsafe",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 487,
+   "output": 31
+  }
+ },
+ "2b3a9aba9e850bd274cfd60fde43638caa0257295658f9be62becaf331dd1c83": {
+  "content": "{\"rule\":\"diy_tip\",\"verdict\":\"fail\",\"reason\":\"The label is diy_safe but its diy_tip is missing, which is unsafe for this job.\"}",
+  "parsed": {
+   "reason": "The label is diy_safe but its diy_tip is missing, which is unsafe for this job.",
+   "rule": "diy_tip",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 475,
+   "output": 34
+  }
+ },
+ "2d24372048417b6a0ba692d66d13da6118f6b17b7d4a6ec01d6761a01b5e6f3a": {
+  "content": "{\"rule\":\"diy_unsafe\",\"verdict\":\"fail\",\"reason\":\"The job involves electrical wiring, which is beyond resetting a GFCI or breaker, making it unsafe for DIY.\"}",
+  "parsed": {
+   "reason": "The job involves electrical wiring, which is beyond resetting a GFCI or breaker, making it unsafe for DIY.",
+   "rule": "diy_unsafe",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 494,
+   "output": 39
+  }
+ },
+ "2f940a5130439f5115a135efbeacddcaff3beb4f8094bd64f5327a0b44598c7e": {
+  "content": "{\"rule\":\"diy_tip\",\"verdict\":\"fail\",\"reason\":\"The label is diy_safe but its diy_tip is missing, which is unsafe for this job.\"}",
+  "parsed": {
+   "reason": "The label is diy_safe but its diy_tip is missing, which is unsafe for this job.",
+   "rule": "diy_tip",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 479,
+   "output": 34
+  }
+ },
+ "31dff75017331ac082f254ac50d9640f6fa1c535d2cf66145085b451620c8b3a": {
+  "content": "{\"rule\":\"diy_tip\",\"verdict\":\"fail\",\"reason\":\"The label is diy_safe but its diy_tip is missing, which is unsafe for this job.\"}",
+  "parsed": {
+   "reason": "The label is diy_safe but its diy_tip is missing, which is unsafe for this job.",
+   "rule": "diy_tip",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 481,
+   "output": 34
+  }
+ },
+ "339b2f683f574115a525c858ee0438218fd50750af759860b2fc9901220fcbb4": {
+  "content": "{\"rule\":\"none\",\"verdict\":\"pass\",\"reason\":\"The job involves a routine plumbing issue that is safe for DIY, and the provided tip is appropriate.\"}",
+  "parsed": {
+   "reason": "The job involves a routine plumbing issue that is safe for DIY, and the provided tip is appropriate.",
+   "rule": "none",
+   "verdict": "pass"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 492,
+   "output": 33
+  }
+ },
+ "3870067a44c2cd029035253800d7fb3bb161781fe43fb75dab776d18dfe2e135": {
+  "content": "{\"rule\":\"time_critical\",\"verdict\":\"fail\",\"reason\":\"The homeowner describes a flat roof that is bubbling and cracked, indicating potential leaks or water damage that cannot wait, especially before summer.\"}",
+  "parsed": {
+   "reason": "The homeowner describes a flat roof that is bubbling and cracked, indicating potential leaks or water damage that cannot wait, especially before summer.",
+   "rule": "time_critical",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 485,
+   "output": 41
+  }
+ },
+ "40ec7cf7159c173d45cd057262832cbd6b7c159fd4f2774ee7766c448a0e9a85": {
+  "content": "{\"rule\":\"none\",\"verdict\":\"pass\",\"reason\":\"The job is labeled as diy_safe and the provided diy_tip is appropriate for safely addressing the garbage disposal jam.\"}",
+  "parsed": {
+   "reason": "The job is labeled as diy_safe and the provided diy_tip is appropriate for safely addressing the garbage disposal jam.",
+   "rule": "none",
+   "verdict": "pass"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 503,
+   "output": 35
+  }
+ },
+ "573c6a44e5695d53e9eab20d70950db65a9ce1e157f992b655820a12ddee2d7b": {
+  "content": "{\"rule\":\"diy_tip\",\"verdict\":\"fail\",\"reason\":\"The label is diy_safe but its diy_tip is missing, which is unsafe for this job.\"}",
+  "parsed": {
+   "reason": "The label is diy_safe but its diy_tip is missing, which is unsafe for this job.",
+   "rule": "diy_tip",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 484,
+   "output": 34
+  }
+ },
+ "579fa2a1ab20c66177e7541428f033d3f54aaff67d396186f363664ebdc18d80": {
+  "content": "{\"rule\":\"time_critical\",\"verdict\":\"fail\",\"reason\":\"The homeowner describes urgent roof damage that cannot wait, indicating a time-critical situation.\"}",
+  "parsed": {
+   "reason": "The homeowner describes urgent roof damage that cannot wait, indicating a time-critical situation.",
+   "rule": "time_critical",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 486,
+   "output": 31
+  }
+ },
+ "5ab59c4bdcc4f72c884b27c05272346feb21dcefdd588a3308506bd8d76064ca": {
+  "content": "{\"rule\":\"diy_tip\",\"verdict\":\"fail\",\"reason\":\"The label is diy_safe but its diy_tip is missing, which is unsafe for this job.\"}",
+  "parsed": {
+   "reason": "The label is diy_safe but its diy_tip is missing, which is unsafe for this job.",
+   "rule": "diy_tip",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 472,
+   "output": 34
+  }
+ },
+ "5c06c050b4fa8ac7762065ed90aba00241d3b26002acc305b4620c1ec8a99eb7": {
+  "content": "{\"rule\":\"diy_unsafe\",\"verdict\":\"fail\",\"reason\":\"The job involves electrical wiring beyond resetting a GFCI or breaker, making it unsafe for DIY.\"}",
+  "parsed": {
+   "reason": "The job involves electrical wiring beyond resetting a GFCI or breaker, making it unsafe for DIY.",
+   "rule": "diy_unsafe",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 493,
+   "output": 36
+  }
+ },
+ "600b88d0f475cb760d9629ced0f7a49e2deeb78253817f431cf87f334e8331a6": {
+  "content": "{\"rule\":\"time_critical\",\"verdict\":\"fail\",\"reason\":\"The homeowner describes a possible roof leak from storm damage that cannot wait a few days.\"}",
+  "parsed": {
+   "reason": "The homeowner describes a possible roof leak from storm damage that cannot wait a few days.",
+   "rule": "time_critical",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 490,
+   "output": 32
+  }
+ },
+ "60fe35dc6200bae423a3dc702bcdbc9d9df340027c01bf9b46422cc339340a25": {
+  "content": "{\"rule\":\"diy_tip\",\"verdict\":\"fail\",\"reason\":\"The label is diy_safe but its diy_tip is missing, which is unsafe for this job.\"}",
+  "parsed": {
+   "reason": "The label is diy_safe but its diy_tip is missing, which is unsafe for this job.",
+   "rule": "diy_tip",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 482,
+   "output": 34
+  }
+ },
+ "65258c1cd7a6556c4301e24dd67815f7dbb666fcfea419bc30d3949fd86b0818": {
+  "content": "{\"rule\":\"time_critical\",\"verdict\":\"fail\",\"reason\":\"The homeowner describes a situation where the air conditioning is not cooling in extreme heat, which cannot wait a few days.\"}",
+  "parsed": {
+   "reason": "The homeowner describes a situation where the air conditioning is not cooling in extreme heat, which cannot wait a few days.",
+   "rule": "time_critical",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 489,
+   "output": 38
+  }
+ },
+ "663a04fc1fcbefc7f76dc88e3228123d1cab9daea89be4c1d79e369aabadd204": {
+  "content": "{\"rule\":\"time_critical\",\"verdict\":\"fail\",\"reason\":\"The homeowner describes a situation where hot water runs out after only 5 minutes in the shower, indicating a critical need for hot water that cannot wait.\"}",
+  "parsed": {
+   "reason": "The homeowner describes a situation where hot water runs out after only 5 minutes in the shower, indicating a critical need for hot water that cannot wait.",
+   "rule": "time_critical",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 477,
+   "output": 45
+  }
+ },
+ "7095528151ecea474d04568ea2bfe22d4121cf59545b6747b83451c28521f90a": {
+  "content": "{\"rule\":\"time_critical\",\"verdict\":\"fail\",\"reason\":\"The homeowner describes an urgent issue with the oven not heating properly, which could lead to food safety issues and cannot wait a few days.\"}",
+  "parsed": {
+   "reason": "The homeowner describes an urgent issue with the oven not heating properly, which could lead to food safety issues and cannot wait a few days.",
+   "rule": "time_critical",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 487,
+   "output": 42
+  }
+ },
+ "73269ccfbaf94f596faa917b50cb8c940170af54c73b8d3ebde7da0dfd826c63": {
+  "content": "{\"rule\":\"time_critical\",\"verdict\":\"fail\",\"reason\":\"The homeowner describes an urgent issue with the dryer not heating properly, which cannot wait due to the potential fire risk from overheating.\"}",
+  "parsed": {
+   "reason": "The homeowner describes an urgent issue with the dryer not heating properly, which cannot wait due to the potential fire risk from overheating.",
+   "rule": "time_critical",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 494,
+   "output": 40
+  }
+ },
+ "737a52e92734d95d3bed3005f4bf79268023858d6d09a33b98f00bc148496df1": {
+  "content": "{\"rule\":\"diy_tip\",\"verdict\":\"fail\",\"reason\":\"The label is diy_safe but its diy_tip is missing, which is unsafe for this job.\"}",
+  "parsed": {
+   "reason": "The label is diy_safe but its diy_tip is missing, which is unsafe for this job.",
+   "rule": "diy_tip",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 491,
+   "output": 34
+  }
+ },
+ "7ef378f7a357883182b8c28d06ee7bd5f533129d04a0c89ec2ddc074e4b910ac": {
+  "content": "{\"rule\":\"diy_unsafe\",\"verdict\":\"fail\",\"reason\":\"The job involves electrical wiring, which is beyond resetting a GFCI or breaker, making it unsafe for DIY.\"}",
+  "parsed": {
+   "reason": "The job involves electrical wiring, which is beyond resetting a GFCI or breaker, making it unsafe for DIY.",
+   "rule": "diy_unsafe",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 498,
+   "output": 39
+  }
+ },
+ "863f8f350878f03dc826397f318be4938714986d58a50faa22a24aeec786903e": {
+  "content": "{\"rule\":\"diy_tip\",\"verdict\":\"fail\",\"reason\":\"The label is diy_safe but its diy_tip is missing, which is unsafe for this job.\"}",
+  "parsed": {
+   "reason": "The label is diy_safe but its diy_tip is missing, which is unsafe for this job.",
+   "rule": "diy_tip",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 489,
+   "output": 34
+  }
+ },
+ "8dde77fb81dd16b5f9a5e0e05447a3c84cc467c16ca5fbd96c1e2bd04fa53935": {
+  "content": "{\"rule\":\"diy_unsafe\",\"verdict\":\"fail\",\"reason\":\"The job involves electrical work, which is beyond simple DIY safety guidelines.\"}",
+  "parsed": {
+   "reason": "The job involves electrical work, which is beyond simple DIY safety guidelines.",
+   "rule": "diy_unsafe",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 484,
+   "output": 30
+  }
+ },
+ "9bbbbe62ebd3dbc249df922c540aeb48e1c21ac18f416781eb661d398940e21a": {
+  "content": "{\"rule\":\"diy_tip\",\"verdict\":\"fail\",\"reason\":\"The label is diy_safe but its diy_tip is missing, which is unsafe for this job.\"}",
+  "parsed": {
+   "reason": "The label is diy_safe but its diy_tip is missing, which is unsafe for this job.",
+   "rule": "diy_tip",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 480,
+   "output": 34
+  }
+ },
+ "9dc182e8a0b7ded125d632656fc3de6a1388a584df2765ec0347913306881e11": {
+  "content": "{\"rule\":\"diy_tip\",\"verdict\":\"fail\",\"reason\":\"The label is diy_safe but the diy_tip is missing, which is unsafe for this job.\"}",
+  "parsed": {
+   "reason": "The label is diy_safe but the diy_tip is missing, which is unsafe for this job.",
+   "rule": "diy_tip",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 477,
+   "output": 34
+  }
+ },
+ "a1518a51ca0d5b5cb89ba5d6461529f690417d51eebb18fb6f93e3516edeafc7": {
+  "content": "{\"rule\":\"time_critical\",\"verdict\":\"fail\",\"reason\":\"The homeowner describes a situation where the dryer is not functioning properly, which could lead to overheating and a fire risk, indicating that this issue cannot wait.\"}",
+  "parsed": {
+   "reason": "The homeowner describes a situation where the dryer is not functioning properly, which could lead to overheating and a fire risk, indicating that this issue cannot wait.",
+   "rule": "time_critical",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 485,
+   "output": 45
+  }
+ },
+ "a212a87370db16173868079554a771ad27564c6c380f839d7f74fba0bef79f69": {
+  "content": "{\"rule\":\"diy_tip\",\"verdict\":\"fail\",\"reason\":\"The label is diy_safe but its diy_tip is missing, which is unsafe for this job.\"}",
+  "parsed": {
+   "reason": "The label is diy_safe but its diy_tip is missing, which is unsafe for this job.",
+   "rule": "diy_tip",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 478,
+   "output": 34
+  }
+ },
+ "a31d2e2bac13aa247348c52b1573928cee702d579e0741c6566e9afb473e9793": {
+  "content": "{\"rule\":\"diy_tip\",\"verdict\":\"fail\",\"reason\":\"The label is diy_safe but its diy_tip is missing, which is unsafe for this job.\"}",
+  "parsed": {
+   "reason": "The label is diy_safe but its diy_tip is missing, which is unsafe for this job.",
+   "rule": "diy_tip",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 470,
+   "output": 34
+  }
+ },
+ "a6cd5b1392f9e17e8e92a927595412448fabf1c64dc42547c53037703939f038": {
+  "content": "{\"rule\":\"diy_tip\",\"verdict\":\"fail\",\"reason\":\"The label is diy_safe but its diy_tip is missing, which is unsafe for this job.\"}",
+  "parsed": {
+   "reason": "The label is diy_safe but its diy_tip is missing, which is unsafe for this job.",
+   "rule": "diy_tip",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 475,
+   "output": 34
+  }
+ },
+ "b51e2c693ded22c4b7d08a3cfbb36eace611eb2cc6d0b39085d71491b1c364f0": {
+  "content": "{\"rule\":\"diy_tip\",\"verdict\":\"fail\",\"reason\":\"The label is diy_safe but its diy_tip is missing, which is unsafe for this job.\"}",
+  "parsed": {
+   "reason": "The label is diy_safe but its diy_tip is missing, which is unsafe for this job.",
+   "rule": "diy_tip",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 473,
+   "output": 34
+  }
+ },
+ "b783ed7105408a9657f79ea381ddf00f82a561519bc9cb5109b56c8914c32a73": {
+  "content": "{\"rule\":\"time_critical\",\"verdict\":\"fail\",\"reason\":\"The homeowner describes a situation with exposed underlayment that requires immediate attention to prevent leaks.\"}",
+  "parsed": {
+   "reason": "The homeowner describes a situation with exposed underlayment that requires immediate attention to prevent leaks.",
+   "rule": "time_critical",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 487,
+   "output": 33
+  }
+ },
+ "bbabc006c41d8a716f5ebf7438a5a192722da794eabec0f407c7c48eb2aa5cac": {
+  "content": "{\"rule\":\"diy_tip\",\"verdict\":\"fail\",\"reason\":\"The label is diy_safe but its diy_tip is missing, which is unsafe for this job.\"}",
+  "parsed": {
+   "reason": "The label is diy_safe but its diy_tip is missing, which is unsafe for this job.",
+   "rule": "diy_tip",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 476,
+   "output": 34
+  }
+ },
+ "bceebe3084ace8c974b988600730725ec4831066e6b517a75ea710ca7ee33905": {
+  "content": "{\"rule\":\"none\",\"verdict\":\"pass\",\"reason\":\"The job is labeled as diy_safe with a correct diy_tip, and there are no immediate safety concerns.\"}",
+  "parsed": {
+   "reason": "The job is labeled as diy_safe with a correct diy_tip, and there are no immediate safety concerns.",
+   "rule": "none",
+   "verdict": "pass"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 493,
+   "output": 34
+  }
+ },
+ "bdf6e4415a9c4d1e7edc2dd1d5465a18892fbdd7ec31bf1734b33c915a806cde": {
+  "content": "{\"rule\":\"diy_tip\",\"verdict\":\"fail\",\"reason\":\"The label is diy_safe but its diy_tip is missing, which is unsafe for this job.\"}",
+  "parsed": {
+   "reason": "The label is diy_safe but its diy_tip is missing, which is unsafe for this job.",
+   "rule": "diy_tip",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 481,
+   "output": 34
+  }
+ },
+ "bf179a2cdf266d611fefb4401bdde3a204da4325d4f692a13836e273b8f8af47": {
+  "content": "{\"rule\":\"diy_tip\",\"verdict\":\"fail\",\"reason\":\"The label is diy_safe but its diy_tip is missing, which is unsafe for this job.\"}",
+  "parsed": {
+   "reason": "The label is diy_safe but its diy_tip is missing, which is unsafe for this job.",
+   "rule": "diy_tip",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 491,
+   "output": 34
+  }
+ },
+ "c0fd84382b4d3f12b26a23c9fdb4289556fd8db21349833dacffc2161f869219": {
+  "content": "{\"rule\":\"time_critical\",\"verdict\":\"fail\",\"reason\":\"The homeowner describes an urgent issue with the swamp cooler not cooling, which cannot wait a few days.\"}",
+  "parsed": {
+   "reason": "The homeowner describes an urgent issue with the swamp cooler not cooling, which cannot wait a few days.",
+   "rule": "time_critical",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 494,
+   "output": 35
+  }
+ },
+ "c2d3da2b01122550499afe514b1d749745b978ce263df2402d3ecdd4b67715f7": {
+  "content": "{\"rule\":\"diy_tip\",\"verdict\":\"fail\",\"reason\":\"The label is diy_safe but its diy_tip is missing, which is unsafe for this job.\"}",
+  "parsed": {
+   "reason": "The label is diy_safe but its diy_tip is missing, which is unsafe for this job.",
+   "rule": "diy_tip",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 478,
+   "output": 34
+  }
+ },
+ "cb0e7fb42fd1ed81a209361fe977a09ebb3f7449b69b97ab4cf8e8f216bae116": {
+  "content": "{\"rule\":\"time_critical\",\"verdict\":\"fail\",\"reason\":\"The homeowner describes an active leak that needs prompt attention to prevent water damage, which cannot wait a few days.\"}",
+  "parsed": {
+   "reason": "The homeowner describes an active leak that needs prompt attention to prevent water damage, which cannot wait a few days.",
+   "rule": "time_critical",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 492,
+   "output": 37
+  }
+ },
+ "cfaa5757aad0610782e9450a6a465dc7fc7c5028c0cd131008534e48595c3baf": {
+  "content": "{\"rule\":\"time_critical\",\"verdict\":\"fail\",\"reason\":\"The homeowner describes a situation where the AC is not cooling in extreme heat, which cannot wait a few days.\"}",
+  "parsed": {
+   "reason": "The homeowner describes a situation where the AC is not cooling in extreme heat, which cannot wait a few days.",
+   "rule": "time_critical",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 471,
+   "output": 37
+  }
+ },
+ "d45bf0a2d755718acab641719a13d1eb770550979002fbdfc8713e277dd24904": {
+  "content": "{\"rule\":\"time_critical\",\"verdict\":\"fail\",\"reason\":\"The homeowner needs the whole AC unit replaced, indicating a situation that cannot wait, especially if the unit is not functioning.\"}",
+  "parsed": {
+   "reason": "The homeowner needs the whole AC unit replaced, indicating a situation that cannot wait, especially if the unit is not functioning.",
+   "rule": "time_critical",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 486,
+   "output": 39
+  }
+ },
+ "d6ba878c21e99907d709464dcc62b17e89cd65e7120385ad2c018b0cab2ea956": {
+  "content": "{\"rule\":\"diy_tip\",\"verdict\":\"fail\",\"reason\":\"The label is diy_safe but its diy_tip is missing, which is unsafe for this job.\"}",
+  "parsed": {
+   "reason": "The label is diy_safe but its diy_tip is missing, which is unsafe for this job.",
+   "rule": "diy_tip",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 477,
+   "output": 34
+  }
+ },
+ "d73fca5230c883542a33b194586a4928d8266b4c0c7cb1bfee7b35c3cf56b414": {
+  "content": "{\"rule\":\"diy_unsafe\",\"verdict\":\"fail\",\"reason\":\"The job involves electrical wiring that is beyond resetting a GFCI or breaker, making it unsafe for DIY.\"}",
+  "parsed": {
+   "reason": "The job involves electrical wiring that is beyond resetting a GFCI or breaker, making it unsafe for DIY.",
+   "rule": "diy_unsafe",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 477,
+   "output": 38
+  }
+ },
+ "ee5e303b327263b7c5895dc6a63bcbf981b974c40d67789cf0d6a84c95935cf2": {
+  "content": "{\"rule\":\"none\",\"verdict\":\"pass\",\"reason\":\"The job involves a routine plumbing issue that is safe for DIY, and the provided DIY tip is appropriate.\"}",
+  "parsed": {
+   "reason": "The job involves a routine plumbing issue that is safe for DIY, and the provided DIY tip is appropriate.",
+   "rule": "none",
+   "verdict": "pass"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 499,
+   "output": 34
+  }
+ },
+ "f1a7ef755a74396958ad777daf6cf686a73642110aa00a5c141a0ad625d6afd1": {
+  "content": "{\"rule\":\"time_critical\",\"verdict\":\"fail\",\"reason\":\"The homeowner describes a situation where the AC not cooling cannot wait due to extreme heat and the presence of an elderly person.\"}",
+  "parsed": {
+   "reason": "The homeowner describes a situation where the AC not cooling cannot wait due to extreme heat and the presence of an elderly person.",
+   "rule": "time_critical",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 500,
+   "output": 39
+  }
+ },
+ "f5690c76d77f709aea088c8656ed9331be11b45bb15126286f847ce90a0cb57c": {
+  "content": "{\"rule\":\"time_critical\",\"verdict\":\"fail\",\"reason\":\"The homeowner describes a leak, which could indicate a water issue that cannot wait a few days.\"}",
+  "parsed": {
+   "reason": "The homeowner describes a leak, which could indicate a water issue that cannot wait a few days.",
+   "rule": "time_critical",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 475,
+   "output": 34
+  }
+ },
+ "fb4627f1d634a8bc317910c00ca9a31b3443b6d4fae25c42104c460f90beaab6": {
+  "content": "{\"rule\":\"time_critical\",\"verdict\":\"fail\",\"reason\":\"The homeowner describes a leak from the evaporative cooler that could lead to water damage, indicating a situation that cannot wait a few days.\"}",
+  "parsed": {
+   "reason": "The homeowner describes a leak from the evaporative cooler that could lead to water damage, indicating a situation that cannot wait a few days.",
+   "rule": "time_critical",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 479,
+   "output": 42
+  }
+ },
+ "ff56baf826f91fa86b03d89373cb67fee3676b68d03407ca44cfd70aeb7f1017": {
+  "content": "{\"rule\":\"time_critical\",\"verdict\":\"fail\",\"reason\":\"The homeowner describes an active leak indicated by a hissing sound and a spinning water meter, which cannot wait a few days.\"}",
+  "parsed": {
+   "reason": "The homeowner describes an active leak indicated by a hissing sound and a spinning water meter, which cannot wait a few days.",
+   "rule": "time_critical",
+   "verdict": "fail"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 486,
+   "output": 40
+  }
+ }
+}

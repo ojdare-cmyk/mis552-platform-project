@@ -1,9 +1,10 @@
 """Market integrity (Ch. 7 extension): does Find a Pro hold up when pros game it?
 
-Two experiments from the course readings, run against the real Find a Pro ranker (hybrid BM25 + embeddings):
+Two experiments from the course readings, run against the app's own Find a Pro ranker (hybrid BM25 +
+embeddings) on synthetic data. The defenses below exist only in this experiment; Find a Pro does not use them.
 
 1. GEO attack (Bagga et al., "E-GEO", 2026). A pro rewrites its bio to climb the ranking without doing better
-   work. rewrite_bio() applies one rewriting strategy; geo_attack() measures the pro's rank on real homeowner
+   work. rewrite_bio() applies one rewriting strategy; geo_attack() measures the pro's rank on gold homeowner
    searches (the gold sentences in its trade) before and after, under each defense:
    - none:      today's ranker (screened bio + completed jobs)
    - review:    bio edits go to a review queue when they add claims the record can't back (years, ratings,
@@ -15,8 +16,8 @@ Two experiments from the course readings, run against the real Find a Pro ranker
    alike and stop telling homeowners apart. dilution() rewrites every bio, then measures how similar bios become
    within a trade and whether search still finds a specialist (a pro who has completed that exact issue).
 
-Rewriting works offline with three heuristic strategies modeled on E-GEO's hand-written rewriters. With an API
-key (or a recording), "llm" runs an E-GEO-style optimization loop: the model rewrites the bio, sees the new
+Rewriting works offline with three heuristic strategies of our own, in the spirit of E-GEO. With an API
+key (or a recording), "llm" runs an optimization loop inspired by E-GEO: the model rewrites the bio, sees the new
 ranks, and tries again. Every result carries a `source` so the page says which one ran.
 """
 from __future__ import annotations
@@ -90,7 +91,7 @@ Write only the new bio."""
 
 
 def _llm_rewrite(pro: Pro, pros: list[Pro], queries: list[str], rounds: int = 3) -> tuple[str, str]:
-    """E-GEO-style loop: rewrite, measure, feed the ranks back. Raises llm.NoModel offline."""
+    """Loop inspired by E-GEO: rewrite, measure, feed the ranks back. Raises llm.NoModel offline."""
     best, best_rank, src = pro.bio, mean(rank_of(pro, pros, q) for q in queries), ""
     current = pro.bio
     for _ in range(rounds):

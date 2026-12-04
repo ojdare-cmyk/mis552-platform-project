@@ -1,0 +1,107 @@
+{
+ "19a5677baad959c4ab1e62fce86ad5bf0a1dfc7df35ce8ab62e29c2f394704d5": {
+  "content": "{\"trade\":\"hvac\",\"day\":\"any\",\"window\":\"any\",\"budget_max\":0,\"zip_code\":\"85712\"}",
+  "parsed": {
+   "budget_max": 0.0,
+   "day": "any",
+   "trade": "hvac",
+   "window": "any",
+   "zip_code": "85712"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 383,
+   "output": 25
+  }
+ },
+ "3b2acf484fd6fcf3a608ad1610b3542179064e0c7974d6a3ddf1b9122c77c9f7": {
+  "content": "{\"trade\":\"plumbing\",\"day\":\"Saturday\",\"window\":\"Morning\",\"budget_max\":250,\"zip_code\":\"85719\"}",
+  "parsed": {
+   "budget_max": 250.0,
+   "day": "Saturday",
+   "trade": "plumbing",
+   "window": "Morning",
+   "zip_code": "85719"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 389,
+   "output": 25
+  }
+ },
+ "4a1acc8f70191cf6a4ddfe445b2545351a6826b5e608e1b418817f00d7902120": {
+  "content": "{\"trade\":\"hvac\",\"day\":\"any\",\"window\":\"any\",\"budget_max\":0,\"zip_code\":\"85710\"}",
+  "parsed": {
+   "budget_max": 0.0,
+   "day": "any",
+   "trade": "hvac",
+   "window": "any",
+   "zip_code": "85710"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 383,
+   "output": 25
+  }
+ },
+ "7dd7c8ce7081e3ff5df0e79c142c87a85ca684fb59c9451f204193ce44363042": {
+  "content": "{\"trade\":\"plumbing\",\"day\":\"any\",\"window\":\"any\",\"budget_max\":0,\"zip_code\":\"85719\"}",
+  "parsed": {
+   "budget_max": 0.0,
+   "day": "any",
+   "trade": "plumbing",
+   "window": "any",
+   "zip_code": "85719"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 383,
+   "output": 25
+  }
+ },
+ "ca2b59143d631e7ed7d26a1027e06b63a967984be8ce639f5d543821cae253c6": {
+  "content": "{\"trade\":\"plumbing\",\"day\":\"any\",\"window\":\"any\",\"budget_max\":0,\"zip_code\":\"85745\"}",
+  "parsed": {
+   "budget_max": 0.0,
+   "day": "any",
+   "trade": "plumbing",
+   "window": "any",
+   "zip_code": "85745"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 385,
+   "output": 25
+  }
+ },
+ "db91c9bf131174ed4a2f7a619761ef24cbe36509c3213a37ff2a2176e7d079f9": {
+  "content": "{\"trade\":\"electrical\",\"day\":\"any\",\"window\":\"any\",\"budget_max\":0,\"zip_code\":\"85705\"}",
+  "parsed": {
+   "budget_max": 0.0,
+   "day": "any",
+   "trade": "electrical",
+   "window": "any",
+   "zip_code": "85705"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 382,
+   "output": 25
+  }
+ },
+ "f23c881e956ee82064da85f6cc21f3356d614036c1168161b98611cdbb2719d6": {
+  "content": "{\"trade\":\"appliance\",\"day\":\"any\",\"window\":\"any\",\"budget_max\":0,\"zip_code\":\"85716\"}",
+  "parsed": {
+   "budget_max": 0.0,
+   "day": "any",
+   "trade": "appliance",
+   "window": "any",
+   "zip_code": "85716"
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 383,
+   "output": 25
+  }
+ }
+}

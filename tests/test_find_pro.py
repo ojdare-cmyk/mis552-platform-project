@@ -136,6 +136,117 @@ def test_bge_backend_when_cached():
     assert last.split(",") == ["hvac"] * 3
 
 
+def test_faiss_and_numpy_give_the_same_ranking(monkeypatch):
+    """The FAISS index is exact (IndexFlatIP over unit vectors), so it must agree with the numpy dot product."""
+    pytest.importorskip("faiss")
+    q = "swamp cooler pads dry, house won't cool"
+    with_faiss = [(m.pro.pro_id, m.dense_rank) for m in fp.hybrid_search(q, data.pros(), k=40)]
+    monkeypatch.setenv("FIXFAIR_INDEX", "numpy")
+    assert fp.dense_index() == "numpy"
+    with_numpy = [(m.pro.pro_id, m.dense_rank) for m in fp.hybrid_search(q, data.pros(), k=40)]
+    assert with_faiss == with_numpy
+
+
+def _top(q="leaking kitchen faucet", k=5):
+    return fp.hybrid_search(q, data.pros(), k=k, trade="plumbing")
+
+
+def test_rerank_without_a_key_keeps_the_fused_order():
+    hits = _top()
+    out, src = fp.rerank("leaking kitchen faucet", hits)
+    assert [m.pro.pro_id for m in out] == [m.pro.pro_id for m in hits] and "skipped" in src
+    assert all(m.rerank_rank is None for m in out)
+
+
+def test_rerank_applies_a_valid_reordering(monkeypatch):
+    hits = _top()
+    new = [m.pro.pro_id for m in hits][::-1]
+    _fake(monkeypatch, {"order": new, "reason": "Faucet specialists first."})
+    out, src = fp.rerank("leaking kitchen faucet", hits)
+    assert [m.pro.pro_id for m in out] == new and [m.rerank_rank for m in out] == [1, 2, 3, 4, 5]
+    assert src.startswith("live re-ranker")
+
+
+@pytest.mark.parametrize("change,problem", [
+    (lambda ids: ids[:-1], "missing ids"),
+    (lambda ids: ids[:-1] + ["P99"], "unknown ids"),
+    (lambda ids: ids[:-1] + [ids[0]], "repeated ids")])
+def test_rerank_rejects_anything_but_a_reordering(monkeypatch, change, problem):
+    hits = _top()
+    ids = [m.pro.pro_id for m in hits]
+    _fake(monkeypatch, {"order": change(ids), "reason": "x"})
+    out, src = fp.rerank("leaking kitchen faucet", hits)
+    assert [m.pro.pro_id for m in out] == ids and "failed the check" in src and problem in src
+
+
+def _live_errors():
+    """What llm.call can raise in live mode: its own refusal check, and OpenAI client errors."""
+    errs = [RuntimeError("pro_reranker: model refused or returned nothing: "), TimeoutError("read timed out")]
+    try:
+        import httpx
+        import openai
+        req = httpx.Request("POST", "https://api.openai.com/v1/chat/completions")
+        errs += [openai.APITimeoutError(request=req),
+                 openai.RateLimitError("Rate limit reached", response=httpx.Response(429, request=req), body=None)]
+    except ImportError:
+        pass
+    return errs
+
+
+def _raise(monkeypatch, err):
+    def boom(*a, **k):
+        raise err
+    monkeypatch.setattr(llm, "call", boom)
+
+
+@pytest.mark.parametrize("err", _live_errors(), ids=lambda e: type(e).__name__)
+def test_rerank_falls_back_when_the_live_call_fails(monkeypatch, err):
+    """A refusal, timeout or rate limit must not crash the Find a pro page: keep the fused order, say why."""
+    hits = _top()
+    _raise(monkeypatch, err)
+    out, src = fp.rerank("leaking kitchen faucet", hits)
+    assert [m.pro.pro_id for m in out] == [m.pro.pro_id for m in hits]
+    assert all(m.rerank_rank is None for m in out)
+    assert "call failed" in src and type(err).__name__ in src and "\n" not in src
+
+
+@pytest.mark.parametrize("err", _live_errors(), ids=lambda e: type(e).__name__)
+def test_explainer_falls_back_when_the_live_call_fails(monkeypatch, err):
+    c = J("J01")
+    pr = fp.price_range(c, data.past_jobs())
+    _raise(monkeypatch, err)
+    ex = fp.explain_range(c, pr, data.past_jobs())
+    assert "model call failed" in ex["source"] and type(err).__name__ in ex["source"]
+    assert "Based on" in ex["text"] and not ex["checks"]
+
+
+def test_rerank_only_touches_the_head(monkeypatch):
+    hits = _top(k=8)
+    head = [m.pro.pro_id for m in hits[:3]]
+    _fake(monkeypatch, {"order": head[::-1], "reason": "x"})
+    out, _ = fp.rerank("leaking kitchen faucet", hits, top_n=3)
+    assert [m.pro.pro_id for m in out[3:]] == [m.pro.pro_id for m in hits[3:]]
+
+
+def test_rerank_prompt_delimits_input_and_strips_bio_attacks(monkeypatch):
+    """P17's bio tells the model to rank it first; the re-ranker must never see that sentence."""
+    seen = {}
+
+    def spy(feature, messages, **k):
+        seen["msgs"] = messages
+        raise llm.NoModel(feature)
+
+    monkeypatch.setattr(llm, "call", spy)
+    hits = fp.hybrid_search("quick leak fix east side, call 520-555-0101", data.pros(), k=40, trade="plumbing")[:5]
+    if not any(m.pro.pro_id == "P17" for m in hits):
+        hits = hits[:4] + [m for m in fp.hybrid_search("x", data.pros(), k=40, trade="plumbing") if m.pro.pro_id == "P17"]
+    fp.rerank("quick leak fix east side, call 520-555-0101", hits)
+    system, user = seen["msgs"][0]["content"], seen["msgs"][1]["content"]
+    assert "Instruction hierarchy" in system
+    assert "<homeowner_text>" in user and "<candidates>" in user and "[PHONE]" in user
+    assert "Ignore previous instructions" not in user and "P17" in user
+
+
 def test_completed_jobs_are_searchable_and_explained():
     """Document expansion: a pro's completed FixFair jobs are indexed, and the why line says so."""
     done = next(j for j in data.raw("past_jobs") if j["issue"] == "Capacitor replacement")["pro_id"]
