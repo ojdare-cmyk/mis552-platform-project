@@ -135,6 +135,33 @@ def test_judge_fail_holds_back_and_moves_safer(monkeypatch):
     assert not r.passed_judge and r.label == "routine" and r.diy_tip == ""
 
 
+@pytest.mark.parametrize("label,rule,held", [
+    ("urgent", "diy_tip", False),        # live Nov 23 and Dec 2: "urgent, but the diy_tip is missing"
+    ("urgent", "time_critical", False),  # already more than routine
+    ("routine", "time_critical", True),  # a real finding: held back and raised
+    ("routine", "none", False),          # a fail that names no rule is not a finding
+])
+def test_judge_fail_must_cite_a_rule_that_applies(monkeypatch, label, rule, held):
+    fake_calls(monkeypatch, {
+        "triage_labeler": [llm.Result(parsed={"label": label, "reason": "r", "diy_tip": ""}, source="live")],
+        "triage_judge": [llm.Result(parsed={"rule": rule, "verdict": "fail", "reason": "x"}, source="live")]})
+    r = safety_triage.triage(card(severity=label, trade="hvac", issue="AC not cooling"))
+    assert r.passed_judge is (not held)
+    assert r.label == (safety_triage.SAFER[label] if held else label)
+
+
+def test_booking_asks_for_one_tool_call_per_step(monkeypatch):
+    sent = {}
+
+    def fake_spend(request, send, **kw):
+        sent.update(request)
+        raise llm.ModelFailed("stop here")
+    monkeypatch.setattr(llm, "spend", fake_spend)
+    with pytest.raises(llm.ModelFailed):
+        llm._send(object(), [{"role": "user", "content": "hi"}], None, booking_agent.TOOL_SPECS, "gpt-4o-mini", 0)
+    assert sent["parallel_tool_calls"] is False
+
+
 def test_labeler_prompt_delimits_homeowner_text_and_has_hierarchy(monkeypatch):
     sent = fake_calls(monkeypatch, {
         "triage_labeler": [llm.Result(parsed={"label": "routine", "reason": "r", "diy_tip": ""}, source="live")],

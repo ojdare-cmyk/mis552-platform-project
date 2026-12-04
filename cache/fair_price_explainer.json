@@ -1,0 +1,101 @@
+{
+ "095deb6d11673755532308ed2932e3911a213780ca06d1bd99bd97facb746258": {
+  "content": "{\"summary\":\"The fair price range for repairing a sparking outlet in Tucson is between $225 and $260, based on past jobs completed in the area [H053][H054]. It's important to note that issues like sparks or scorch marks indicate a loose or failing connection, and a typical repair can cost between $180 and $300, emphasizing the need for a licensed electrician [CG12].\",\"cited_ids\":[\"H053\",\"H054\",\"CG12\"]}",
+  "parsed": {
+   "cited_ids": [
+    "H053",
+    "H054",
+    "CG12"
+   ],
+   "summary": "The fair price range for repairing a sparking outlet in Tucson is between $225 and $260, based on past jobs completed in the area [H053][H054]. It's important to note that issues like sparks or scorch marks indicate a loose or failing connection, and a typical repair can cost between $180 and $300, emphasizing the need for a licensed electrician [CG12]."
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 461,
+   "output": 95
+  }
+ },
+ "43cfb12607742d1232ae3b1a5b2aaeab0ba91ec5d82bd962dc26efc0fdf796cc": {
+  "content": "{\"summary\":\"The fair price range for a dishwasher drain clog repair in Tucson is between $129.5 and $271.5, based on past jobs that reflect similar issues and their costs in the area. A useful note from the cost guide indicates that a professional visit typically costs between $130 and $220, while a failed drain pump replacement can range from $250 to $380.\",\"cited_ids\":[\"H025\",\"H027\",\"H028\",\"H030\",\"H032\",\"CG21\"]}",
+  "parsed": {
+   "cited_ids": [
+    "H025",
+    "H027",
+    "H028",
+    "H030",
+    "H032",
+    "CG21"
+   ],
+   "summary": "The fair price range for a dishwasher drain clog repair in Tucson is between $129.5 and $271.5, based on past jobs that reflect similar issues and their costs in the area. A useful note from the cost guide indicates that a professional visit typically costs between $130 and $220, while a failed drain pump replacement can range from $250 to $380."
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 571,
+   "output": 101
+  }
+ },
+ "6c14e5599ecdf028a0479fb5fdaffdcd06428fd8a594e2d5c4c34c7a213f99f5": {
+  "content": "{\"summary\":\"The fair price range for an AC system replacement in Tucson is between $7,800 and $9,400, based on past jobs in the area [H041][H058]. It's important to note that replacing a 3 to 4 ton split system typically runs from $7,500 to $13,000 installed with a permit, and heat pumps are at the higher end of that range [CG17].\",\"cited_ids\":[\"H041\",\"H058\",\"CG17\"]}",
+  "parsed": {
+   "cited_ids": [
+    "H041",
+    "H058",
+    "CG17"
+   ],
+   "summary": "The fair price range for an AC system replacement in Tucson is between $7,800 and $9,400, based on past jobs in the area [H041][H058]. It's important to note that replacing a 3 to 4 ton split system typically runs from $7,500 to $13,000 installed with a permit, and heat pumps are at the higher end of that range [CG17]."
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 460,
+   "output": 102
+  }
+ },
+ "a0d1783b0f084d4abdb32071211419d8bb261701a341059a6740d331274c1079": {
+  "content": "{\"summary\":\"The fair price range for an AC repair job in Tucson is between $282 and $341, based on past jobs for similar issues in the area [H019][H020]. A useful note from the cost guide indicates that diagnosis plus repair for AC issues typically runs between $150 and $450, especially urgent in extreme heat [CG15].\",\"cited_ids\":[\"H019\",\"H020\",\"CG15\"]}",
+  "parsed": {
+   "cited_ids": [
+    "H019",
+    "H020",
+    "CG15"
+   ],
+   "summary": "The fair price range for an AC repair job in Tucson is between $282 and $341, based on past jobs for similar issues in the area [H019][H020]. A useful note from the cost guide indicates that diagnosis plus repair for AC issues typically runs between $150 and $450, especially urgent in extreme heat [CG15]."
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 454,
+   "output": 87
+  }
+ },
+ "def2e8aa01ffcee803ae7228143ae7299f1cbf0ab415f84ed86440171adb21cf": {
+  "content": "{\"summary\":\"The fair price range for fixing a leaking sink trap in Tucson is between $320 and $346, based on past jobs completed in the area [H001][H004]. A useful note from the cost guide indicates that most Tucson plumbers charge between $180 to $360 for such repairs, including parts, and suggests checking for water damage if the cabinet floor is soft [CG01].\",\"cited_ids\":[\"H001\",\"H004\",\"CG01\"]}",
+  "parsed": {
+   "cited_ids": [
+    "H001",
+    "H004",
+    "CG01"
+   ],
+   "summary": "The fair price range for fixing a leaking sink trap in Tucson is between $320 and $346, based on past jobs completed in the area [H001][H004]. A useful note from the cost guide indicates that most Tucson plumbers charge between $180 to $360 for such repairs, including parts, and suggests checking for water damage if the cabinet floor is soft [CG01]."
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 454,
+   "output": 95
+  }
+ },
+ "f6fa1870ef329efd966fcf0dfb84da6dafcbfe81f8ffd018737ffd3a6b410dd3": {
+  "content": "{\"summary\":\"The fair price range for a plumbing job related to a possible gas leak at a water heater in Tucson is between $1,720 and $1,890. This range is based on past jobs involving water heater replacements, with one job costing $1,720 and another $1,890 [H049][H050]. A useful note from the cost guide is that if you smell a rotten-egg odor, you should leave the house and call Southwest Gas, as DIY gas work is not advisable [CG08].\",\"cited_ids\":[\"H049\",\"H050\",\"CG08\"]}",
+  "parsed": {
+   "cited_ids": [
+    "H049",
+    "H050",
+    "CG08"
+   ],
+   "summary": "The fair price range for a plumbing job related to a possible gas leak at a water heater in Tucson is between $1,720 and $1,890. This range is based on past jobs involving water heater replacements, with one job costing $1,720 and another $1,890 [H049][H050]. A useful note from the cost guide is that if you smell a rotten-egg odor, you should leave the house and call Southwest Gas, as DIY gas work is not advisable [CG08]."
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 455,
+   "output": 122
+  }
+ }
+}

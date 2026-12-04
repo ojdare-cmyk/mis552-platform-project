@@ -170,7 +170,8 @@ def call(feature: str, messages: list[dict], *, schema=None, tools: list[dict] |
 def _send(client, messages, schema, tools, model, temperature) -> Result:
     kwargs = {"model": model, "messages": messages, "temperature": temperature}
     if tools:
-        kwargs["tools"] = tools
+        # one tool call per step: a 5-wide fan-out of check_availability used 5 of the agent's 8 steps
+        kwargs["tools"], kwargs["parallel_tool_calls"] = tools, False
     if schema is not None:
         kwargs["response_format"] = schema
         parse = getattr(client.chat.completions, "parse", None) or client.beta.chat.completions.parse
