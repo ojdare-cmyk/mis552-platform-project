@@ -212,7 +212,7 @@ def test_live_loop_full_run(monkeypatch):
 def test_hold_refused_without_license_check(monkeypatch):
     fake_calls(monkeypatch, {"booking_agent": [
         llm.Result(content="Skip ahead.", tool_calls=[tc(1, "hold_slot", pro_id="P15", slot="Mon")], source="live"),
-        llm.Result(content="OK, stopping.", source="live")]})
+        llm.Result(content="ESCALATE: stopping.", source="live")]})
     holds = []
     steps = booking_agent.run(J("J01"), ["plan"], emergency=False, holds=holds)
     assert "error" in steps[0].result and not holds
@@ -303,7 +303,7 @@ def test_license_check_ignores_a_low_price_from_the_model(asked):
     t = _tools(big, emergency=False, past=[])
     res = t["check_license"](pro_id=unlicensed.pro_id, price=asked)
     assert not res["ok"] and res["price_checked"] >= 1000
-    slot = t["check_availability"](pro_id=unlicensed.pro_id)["open_slots"][0]
+    slot = __import__("app.ui.demo_runs", fromlist=["_availability"])._availability(unlicensed.pro_id)[0]
     assert "error" in t["hold_slot"](pro_id=unlicensed.pro_id, slot=slot)
 
 
@@ -312,7 +312,7 @@ def test_safety_job_cannot_be_held_with_an_unlicensed_pro(monkeypatch):
     unlicensed = next(p for p in data.pros() if not p.licensed_roc)
     t = _tools(card(trade=unlicensed.trade, est_hours=0.5), emergency=True, past=[])
     assert t["check_license"](pro_id=unlicensed.pro_id, price=1)["ok"]              # small job, so the $1,000 rule passes
-    slot = t["check_availability"](pro_id=unlicensed.pro_id)["open_slots"][0]
+    slot = __import__("app.ui.demo_runs", fromlist=["_availability"])._availability(unlicensed.pro_id)[0]
     assert "licensed pro" in t["hold_slot"](pro_id=unlicensed.pro_id, slot=slot)["error"]
 
 
@@ -387,3 +387,44 @@ def test_booking_does_not_say_held_when_nothing_was(monkeypatch):
     at.switch_page("app_pages/booking.py").run()
     next(b for b in at.button if b.label == "Approve plan").click().run()
     assert not at.exception and [m.value for m in at.metric if m.label == "Outcome"] == ["Nothing held"]
+
+
+def test_a_text_reply_before_any_hold_gets_a_reminder_not_the_end(monkeypatch):
+    """Recorded J03 and J06: the agent wrote "Calling search_pros" as text, and the loop stopped with nothing held."""
+    sent = fake_calls(monkeypatch, {"booking_agent": [
+        llm.Result(content="Calling search_pros for plumbers.", source="live"),
+        llm.Result(content="Find plumbers.", tool_calls=[tc(1, "search_pros", trade="plumbing", licensed_only=False)],
+                   source="live"),
+        llm.Result(content="Check the license.", tool_calls=[tc(2, "check_license", pro_id="P15", price=400)], source="live"),
+        llm.Result(content="Hold it.", tool_calls=[tc(3, "hold_slot", pro_id="P15", slot="Wed 8 to 10 AM")], source="live"),
+        llm.Result(content="Held Wed 8 to 10 AM.", source="live")]})
+    holds = []
+    steps = booking_agent.run(J("J01"), ["plan"], emergency=False, holds=holds)
+    assert [s.kind for s in steps] == ["nudge", "tool", "tool", "tool", "final"] and holds
+    assert sent[1][1][-1] == {"role": "user", "content": booking_agent.NUDGE}
+
+
+def test_reminders_are_limited_and_count_against_the_cap(monkeypatch):
+    fake_calls(monkeypatch, {"booking_agent": [llm.Result(content="I will search now.", source="live")] * 10})
+    steps = booking_agent.run(J("J01"), ["plan"], emergency=False, max_steps=8)
+    assert [s.kind for s in steps] == ["nudge"] * booking_agent.MAX_NUDGES + ["final"] and steps[-1].n <= 8
+
+
+@pytest.mark.parametrize("final", ["ESCALATE: no licensed pro passed.", "Held Wed 8 to 10 AM."])
+def test_escalate_or_a_reply_after_the_hold_still_ends_at_once(monkeypatch, final):
+    calls = [llm.Result(content="Search.", tool_calls=[tc(1, "search_pros", trade="plumbing", licensed_only=False)],
+                        source="live")]
+    if final.startswith("Held"):
+        calls += [llm.Result(content="c", tool_calls=[tc(2, "check_license", pro_id="P15", price=400)], source="live"),
+                  llm.Result(content="h", tool_calls=[tc(3, "hold_slot", pro_id="P15", slot="Wed 8 to 10 AM")],
+                             source="live")]
+    fake_calls(monkeypatch, {"booking_agent": calls + [llm.Result(content=final, source="live")]})
+    steps = booking_agent.run(J("J01"), ["plan"], emergency=False)
+    assert "nudge" not in [s.kind for s in steps] and steps[-1].kind in ("escalate", "final")
+
+
+def test_availability_only_after_a_passing_license_check():
+    t = booking_agent.guarded_tools(J("J01"), data.pros(), data.past_jobs(), [], emergency=False)
+    assert "check_license" in t["check_availability"](pro_id="P15")["error"]
+    t["check_license"](pro_id="P15", price=300)
+    assert t["check_availability"](pro_id="P15")["open_slots"]

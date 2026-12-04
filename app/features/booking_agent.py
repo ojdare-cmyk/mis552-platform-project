@@ -30,6 +30,9 @@ from app.shared.governance import HIERARCHY, LICENSE_LIMIT, redact, screen_untru
 from app.shared.schemas import JobCard
 
 MAX_STEPS = 8
+MAX_NUDGES = 2
+NUDGE = ("Use the tools: make the next tool call now. Reply in text only after hold_slot has succeeded, "
+         "or start with ESCALATE if no pro qualifies.")
 TOOLS = ["search_pros", "check_availability", "get_price_range", "check_license", "hold_slot", "remember_preference"]
 
 TOOL_SPECS = [
@@ -169,6 +172,13 @@ def guarded_tools(card: JobCard, pros, past, holds: list, emergency: bool, memor
             passed.add(pro_id)
         return res
 
+    def check_availability(pro_id: str):
+        # live J05: the agent checked five calendars before any license check and ran out of steps
+        if pro_id not in passed:
+            return {"error": "Refused by FixFair: run check_license for this pro first; check availability only for a "
+                             "pro whose license check passed."}
+        return base["check_availability"](pro_id=pro_id)
+
     def hold_slot(pro_id: str, slot: str):
         if pro_id not in passed:
             return {"error": "Refused by FixFair: check_license must pass for this pro before hold_slot."}
@@ -186,6 +196,7 @@ def guarded_tools(card: JobCard, pros, past, holds: list, emergency: bool, memor
                 "saved as pending: the homeowner confirms it in the memory panel"}
 
     return {**base, "search_pros": search_pros, "check_license": check_license, "hold_slot": hold_slot,
+            "check_availability": check_availability,
             "remember_preference": remember_preference}
 
 
@@ -217,7 +228,7 @@ def run(card: JobCard, approved_plan: list[str], tools: dict | None = None, max_
                  + wrap_untrusted("approved_plan", plan_txt)
                  + ("\n" + wrap_untrusted("homeowner_memory", redact(memory_block)) if memory_block else "")}]
     trace: list[TraceStep] = []
-    n = 0
+    n = nudges = 0
     try:
         while n < max_steps:
             r = llm.call("booking_agent", messages, tools=TOOL_SPECS)
@@ -225,6 +236,15 @@ def run(card: JobCard, approved_plan: list[str], tools: dict | None = None, max_
             if not r.tool_calls:
                 text = (r.content or "").strip()
                 n += 1
+                held = any(s.tool == "hold_slot" and "error" not in (s.result or {}) for s in trace)
+                if not held and not text.upper().startswith("ESCALATE") and nudges < MAX_NUDGES and n < max_steps:
+                    # live runs: the model sometimes wrote "Calling search_pros" as text instead of calling it, and
+                    # the loop took that as the final answer, so nothing was held. Remind it once or twice; each
+                    # reminder counts as a step, so the step cap still bounds the loop.
+                    nudges += 1
+                    trace.append(TraceStep(n, "nudge", text or "(no text)", result=NUDGE, source=src))
+                    messages += [{"role": "assistant", "content": text or ""}, {"role": "user", "content": NUDGE}]
+                    continue
                 if text.upper().startswith("ESCALATE"):
                     trace.append(TraceStep(n, "escalate", text[8:].strip(" :.-") or "Handed back to a person.",
                                            result="Handed back to a person: no pro passed the license rule.", source=src))
