@@ -15,7 +15,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import streamlit as st
 
-from app.shared.memory import homeowners
+from app.shared import auth
+from app.shared.memory import homeowners, state_dir
 from app.ui.components import STEPS, all_jobs, load_all, memory_panel
 
 st.set_page_config(page_title="FixFair", page_icon=":material/home_repair_service:", layout="wide")
@@ -30,7 +31,32 @@ st.session_state.setdefault("holds", [])            # mock slot holds (never rea
 st.session_state.setdefault("deals", {})            # job_id -> negotiation result
 st.session_state.setdefault("deposits", [])         # mock deposits, only after a person approves
 st.session_state.setdefault("custom_cards", {})     # job_id -> SnapCard scoped by the user on Snap & scope
-st.session_state.setdefault("homeowner_id", "HO1")   # whose memory every page reads (app/shared/memory.py)
+
+# ---- who is using FixFair (app/shared/auth.py). The homeowner id decides whose memory, hold requests and audit
+# rows every page reads. In guest and login mode it comes only from the session or the identity token, never from
+# a widget the visitor controls.
+AUTH = auth.mode()
+if AUTH == "login":
+    if not auth.login_configured():
+        st.error("Login mode needs Authlib and an [auth] section in .streamlit/secrets.toml "
+                 "(see .streamlit/secrets.example.toml). Or run with FIXFAIR_AUTH=demo locally.", icon=":material/lock:")
+        st.stop()
+    if not st.user.is_logged_in:
+        st.title("FixFair", icon=":material/home_repair_service:")
+        st.write("Tucson home repair, scoped and priced fairly. Sign in to see your jobs, memory and hold requests.")
+        st.button("Sign in", type="primary", icon=":material/login:", on_click=st.login)
+        st.stop()
+    st.session_state["homeowner_id"] = auth.id_for_subject(str(st.user.get("sub") or st.user.get("email")))
+elif AUTH == "guest":
+    if not str(st.session_state.get("homeowner_id", "")).startswith("g_"):
+        st.session_state["homeowner_id"] = auth.new_guest_id()
+
+        @st.cache_resource(ttl=3600)
+        def _prune() -> int:
+            return auth.prune_guests(state_dir())
+        _prune()
+else:
+    st.session_state.setdefault("homeowner_id", "HO1")
 
 LIVE = bool(os.environ.get("OPENAI_API_KEY"))
 
@@ -60,10 +86,20 @@ with st.sidebar:
         help="Every page works on this job, so you can watch one request travel through all five features.",
     )
 
-    people = homeowners()
-    st.selectbox("Homeowner", [h["homeowner_id"] for h in people], key="homeowner_id",
-                 format_func=lambda hid: next(h["label"] for h in people if h["homeowner_id"] == hid),
-                 help="Switch to the new homeowner to see every page without memory.")
+    if AUTH == "demo":
+        people = homeowners()
+        st.selectbox("Homeowner", [h["homeowner_id"] for h in people], key="homeowner_id",
+                     format_func=lambda hid: next(h["label"] for h in people if h["homeowner_id"] == hid),
+                     help="Switch to the new homeowner to see every page without memory. Demo mode only: a public "
+                          "deployment runs in guest or login mode, where nobody can switch to someone else.")
+    elif AUTH == "guest":
+        st.badge("Private guest session", icon=":material/shield_person:", color="green",
+                 help="Your memory and hold requests are yours alone and are deleted after a day. Nobody else who "
+                      "opens this link can see them.")
+    else:
+        with st.container(horizontal=True, vertical_alignment="center"):
+            st.caption(f":material/account_circle: {st.user.get('name') or st.user.get('email')}")
+            st.button("Log out", icon=":material/logout:", on_click=st.logout, type="tertiary")
     memory_panel()
 
     st.markdown("**Demo path**")

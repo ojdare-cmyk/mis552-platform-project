@@ -123,7 +123,7 @@ def test_session_call_cap(monkeypatch):
 def test_homeowner_approval_saves_to_memory_and_status_follows():
     steps = mcp_demo.run_demo("HO2")
     req = next(s["result"] for s in steps if s["tool"] == "request_hold" and s["ok"])
-    mcp_server.decide(req["request_id"], True)
+    mcp_server.decide(req["request_id"], True, "HO2")
     booked = [i for i in memory.Store("HO2").active() if i.key == "booked_pro"]
     assert booked and "via outside agent" in booked[0].text
 

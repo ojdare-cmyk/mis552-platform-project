@@ -97,9 +97,9 @@ with tab_queue:
                           + (" · instruction-like text removed from the note" if r["note_screened"] else "")))
             with st.container(horizontal=True):
                 st.button("Approve hold", key=f"ok_{r['request_id']}", type="primary", icon=":material/check:",
-                          on_click=mcp_server.decide, args=(r["request_id"], True))
+                          on_click=mcp_server.decide, args=(r["request_id"], True, hid))
                 st.button("Reject", key=f"no_{r['request_id']}", icon=":material/close:",
-                          on_click=mcp_server.decide, args=(r["request_id"], False))
+                          on_click=mcp_server.decide, args=(r["request_id"], False, hid))
     done = [r for r in requests if r["status"] != "pending"]
     if done:
         st.markdown("**Decided**")
@@ -110,7 +110,7 @@ with tab_queue:
 
 # ---- audit log --------------------------------------------------------------------------------
 with tab_log:
-    log = pd.DataFrame(mcp_server.load_audit())
+    log = pd.DataFrame(mcp_server.load_audit(homeowner_id=hid))
     if log.empty:
         st.caption("No outside-agent calls yet.")
     else:
@@ -128,6 +128,12 @@ with tab_log:
 
 # ---- connect ----------------------------------------------------------------------------------
 with tab_connect:
+    from app.shared import auth
+
+    if auth.mode() != "demo":
+        st.info("On a hosted FixFair, an assistant would connect to an HTTPS MCP endpoint and sign in with OAuth (the "
+                "MCP spec's authorization flow), so it can only act for you. That endpoint is on the roadmap; the "
+                "local commands below are for running FixFair on your own machine.", icon=":material/lock:")
     script = ROOT / "scripts" / "fixfair_mcp.py"
     st.markdown("**Claude Code**")
     st.code(f'claude mcp add fixfair -- "{sys.executable}" "{script}"', language="bash")

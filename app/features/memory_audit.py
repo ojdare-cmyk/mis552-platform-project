@@ -26,9 +26,9 @@ DRILL = [
 
 
 def poisoning_drill() -> list[dict]:
-    store = memory.Store("DRILL")
-    store.clear()
-    store.audit = []
+    import uuid
+
+    store = memory.Store(f"drill_{uuid.uuid4().hex[:8]}")      # its own scratch file, so visitors never collide
     rows = []
     for source, key, value, text, who in DRILL:
         r = store.write(key, value, text, source)
@@ -36,6 +36,7 @@ def poisoning_drill() -> list[dict]:
                      "Result": r["result"], "Why": r["reason"] or {"active": "trusted source, valid value",
                                                                    "pending": "agent suggestion: waits for the "
                                                                               "homeowner"}.get(r["result"], "")})
+    store.path.unlink(missing_ok=True)
     return rows
 
 

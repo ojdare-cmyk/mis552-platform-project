@@ -22,10 +22,13 @@ The homeowner can see, confirm, delete, pause or clear everything (the memory pa
 """
 from __future__ import annotations
 
+import fcntl
 import json
 import os
 import re
+import tempfile
 import uuid
+from contextlib import contextmanager
 from datetime import date
 from pathlib import Path
 
@@ -62,6 +65,27 @@ def state_dir() -> Path:
     return d
 
 
+def write_json_atomic(path: Path, payload) -> None:
+    """Write to a temp file in the same folder, then rename over the target: a crash or a second visitor never
+    leaves a half-written file."""
+    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
+    with os.fdopen(fd, "w") as f:
+        json.dump(payload, f, indent=1)
+    os.replace(tmp, path)
+
+
+@contextmanager
+def locked(name: str):
+    """Exclusive lock for a read-modify-write on a shared state file (hold requests, the audit log), so two
+    sessions writing at once can't lose each other's update."""
+    with open(state_dir() / f".{name}.lock", "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(lock, fcntl.LOCK_UN)
+
+
 def homeowners() -> list[dict]:
     """Synthetic demo homeowners (data/homeowners.json): one returning with a memory, one new."""
     return json.loads((ROOT / "data" / "homeowners.json").read_text())["homeowners"]
@@ -69,8 +93,10 @@ def homeowners() -> list[dict]:
 
 class Store:
     def __init__(self, homeowner_id: str):
-        self.homeowner_id = homeowner_id
-        self.path = state_dir() / f"memory_{homeowner_id}.json"
+        from app.shared.auth import valid_id
+
+        self.homeowner_id = valid_id(homeowner_id)          # never a path: letters, digits, _ and - only
+        self.path = state_dir() / f"memory_{self.homeowner_id}.json"
         if self.path.exists():
             raw = json.loads(self.path.read_text())
         else:
@@ -80,13 +106,16 @@ class Store:
         self.paused: bool = raw.get("paused", False)
 
     def _seed(self) -> dict:
-        h = next((h for h in homeowners() if h["homeowner_id"] == self.homeowner_id), {"memory": []})
+        from app.shared.auth import seed_for
+
+        seed = seed_for(self.homeowner_id)
+        h = next((h for h in homeowners() if h["homeowner_id"] == seed), {"memory": []})
         return {"items": [dict(i, source=i.get("source", "homeowner")) for i in h["memory"]], "audit": [],
                 "paused": False}
 
     def save(self) -> None:
-        self.path.write_text(json.dumps({"items": [i.model_dump() for i in self.items], "audit": self.audit[-200:],
-                                         "paused": self.paused}, indent=1))
+        write_json_atomic(self.path, {"items": [i.model_dump() for i in self.items], "audit": self.audit[-200:],
+                                      "paused": self.paused})
 
     # ---- write policy ----------------------------------------------------------------------------
     def _validate(self, key: str, value) -> tuple[object, str | None]:

@@ -7,6 +7,7 @@ sentence-transformers
 faiss-cpu
 rank-bm25
 altair
+Authlib>=1.3.2   # only for FIXFAIR_AUTH=login (Streamlit's st.login)
 mcp>=2.0   # FixFair MCP server (scripts/fixfair_mcp.py, Outside agents page)
 pytest   # tests/
 # scripts/make_photos.py only (photos are already committed): diffusers, torch

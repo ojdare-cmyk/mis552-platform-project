@@ -1,6 +1,7 @@
 # secrets: the API key lives in an environment variable, never in the repo
 .env
 *.key
+.streamlit/secrets.toml
 # python
 __pycache__/
 *.pyc
