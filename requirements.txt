@@ -7,5 +7,6 @@ sentence-transformers
 faiss-cpu
 rank-bm25
 altair
+mcp>=2.0   # FixFair MCP server (scripts/fixfair_mcp.py, Outside agents page)
 pytest   # tests/
 # scripts/make_photos.py only (photos are already committed): diffusers, torch

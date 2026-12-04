@@ -48,6 +48,9 @@ People who own or rent a home often can't tell which trade they need. They don't
 4. Fair price range > opening anchor for the negotiation; agreed terms > license check before the deposit
 5. Booking hold and approved deposit > homeowner memory > personalized Find a Pro ranking and the homeowner agent's budget
 6. Booking agent proposes a memory (`remember_preference`) > the homeowner confirms it > used in the next session
+7. Outside agent (MCP) > Find a Pro, Fair Price and license tools > hold request > the homeowner approves in FixFair > memory
+
+**Outside agents (MCP).** FixFair runs as an MCP server (`scripts/fixfair_mcp.py`, `app/features/mcp_server.py`), so a homeowner's own assistant (Claude, ChatGPT) can scope a job, search pros, read the fair range, check the license rule and request a hold. The rules run at the boundary in code: no payment or negotiation tool, the license check before any hold request, licensed pros only on safety jobs, screened bios, budget and history withheld, a call cap, an audit log, and every hold approved by the homeowner on FixFair's own Outside agents page.
 
 **Shared memory.** One homeowner memory (`app/shared/memory.py`, a mock over local files in `state/`) is read and written by Find a Pro, the booking agent and Negotiate. Only the homeowner's own clicks and verified events (a hold, an approved deposit) write directly; agent suggestions wait for the homeowner; pro bios and negotiation messages can never write (memory-poisoning defense). The homeowner can see, confirm, delete, pause or clear it from the sidebar. Demo homeowners are in `data/homeowners.json`: one returning, one new.
 
@@ -146,6 +149,7 @@ python -m pytest tests/ -q             # headless check: every page, both gates,
 python tests/eval_snap_scope.py        # Snap & Scope accuracy on the gold set (dev and holdout splits)
 python tests/eval_triage.py            # triage accuracy, emergency recall, unsafe DIY labels
 python scripts/run_market_integrity.py # Market integrity page: GEO attacks, dilution, pricing sim (about 3 minutes)
+python scripts/fixfair_mcp.py          # FixFair MCP server over stdio (connect commands on the Outside agents page)
 ```
 
-The UI (branch `frontend-ui`) has eight pages: Start here, one per chapter from 2 to 7, then Market integrity (the extension). Pages call the owner's function in `app/features/` first and fall back to a cached replay in `app/ui/demo_runs.py` only while that function still raises `NotImplementedError`, so replacing a stub needs no UI change. Keep the return shapes in `app/shared/schemas.py`. What Prof. Zhang asked for and where the UI meets it: `docs/ui_requirements_checklist.md`. Design sources: `docs/inspiration.md`.
+The UI (branch `frontend-ui`) has nine pages: Start here, one per chapter from 2 to 7, then the extensions Market integrity and Outside agents. Pages call the owner's function in `app/features/` first and fall back to a cached replay in `app/ui/demo_runs.py` only while that function still raises `NotImplementedError`, so replacing a stub needs no UI change. Keep the return shapes in `app/shared/schemas.py`. What Prof. Zhang asked for and where the UI meets it: `docs/ui_requirements_checklist.md`. Design sources: `docs/inspiration.md`.

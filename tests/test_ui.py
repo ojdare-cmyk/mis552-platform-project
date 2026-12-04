@@ -11,7 +11,7 @@ from streamlit.testing.v1 import AppTest
 ROOT = Path(__file__).resolve().parents[1]
 APP = str(ROOT / "app" / "app.py")
 PAGES = ["app_pages/home.py", "app_pages/snap_scope.py", "app_pages/safety.py", "app_pages/find_pro.py",
-         "app_pages/booking.py", "app_pages/negotiate.py", "app_pages/governance.py", "app_pages/market.py"]
+         "app_pages/booking.py", "app_pages/negotiate.py", "app_pages/governance.py", "app_pages/market.py", "app_pages/outside_agents.py"]
 JOBS = ["J01", "J02", "J03", "J04", "J05", "J06"]
 
 
@@ -86,3 +86,14 @@ def test_booking_hold_is_saved_to_memory():
     at.switch_page("app_pages/booking.py").run()
     _click(at, "Approve plan")
     assert any(i.key == "booked_pro" and i.detail.get("job_id") == "J01" for i in memory.Store("HO1").active())
+
+
+def test_outside_agent_request_is_approved_on_the_page():
+    from app.shared import memory
+
+    at = _app()
+    at.switch_page("app_pages/outside_agents.py").run()
+    _click(at, "Run the assistant")
+    assert any("refused" in s.label for s in at.status), "the forbidden step shows as refused"
+    _click(at, "Approve hold")
+    assert any("via outside agent" in i.text for i in memory.Store("HO1").active())
