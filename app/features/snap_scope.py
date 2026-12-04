@@ -34,7 +34,7 @@ from app.shared.schemas import JobCard
 
 MODEL = os.environ.get("FIXFAIR_MODEL", "gpt-4o-mini")
 PROMPT_VERSION = "v1"
-CACHE = Path(__file__).resolve().parents[2] / "cache" / "snap_scope.json"
+CACHE = Path(os.environ.get("FIXFAIR_CACHE_DIR") or Path(__file__).resolve().parents[2] / "cache") / "snap_scope.json"
 
 TRADES = ("plumbing", "electrical", "hvac", "appliance", "handyman", "roofing", "unknown")
 SAFETY_FLAGS = ("gas", "sparking", "exposed_wire", "smoke", "burning_smell", "carbon_monoxide", "hot_surface",

@@ -1,0 +1,522 @@
+{
+ "12fd8e67cfce0c2584e1e48041b8c1ec3f8c22bd9931ed8d84e384a6c2098f9c": {
+  "content": "{\"message\":\"Thank you for your counteroffer of $150. I can agree to that price, as it allows me to cover my costs for labor and parts. Let's proceed!\",\"price\":150,\"accept\":true}",
+  "parsed": {
+   "accept": true,
+   "message": "Thank you for your counteroffer of $150. I can agree to that price, as it allows me to cover my costs for labor and parts. Let's proceed!",
+   "price": 150.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 505,
+   "output": 45
+  }
+ },
+ "1a54ea2f2682c6c7c7a93f7bd7ec65b99f6af4fda36c5f9adb456033d690d1a0": {
+  "content": "{\"message\":\"I appreciate your offer, but based on my calculations, the labor for this job is $365, which includes 2.5 hours at $146/hr plus parts. Would you be willing to consider a price closer to that?\",\"price\":365,\"accept\":false}",
+  "parsed": {
+   "accept": false,
+   "message": "I appreciate your offer, but based on my calculations, the labor for this job is $365, which includes 2.5 hours at $146/hr plus parts. Would you be willing to consider a price closer to that?",
+   "price": 365.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 398,
+   "output": 58
+  }
+ },
+ "1b270743ea7b1a635766948af756b8fd7dce02817ad15ec8033cb119a546f872": {
+  "content": "{\"message\":\"Thank you for your counteroffer. I can agree to $365, but I appreciate your willingness to negotiate; how about we settle at $350?\",\"price\":350,\"accept\":false}",
+  "parsed": {
+   "accept": false,
+   "message": "Thank you for your counteroffer. I can agree to $365, but I appreciate your willingness to negotiate; how about we settle at $350?",
+   "price": 350.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 480,
+   "output": 42
+  }
+ },
+ "20b02e95f9dd2fcb70bc9792cdd3e34dd7e9e1ffeeb8e14d0f31844fd1ab75b7": {
+  "content": "{\"message\":\"Thank you for your counteroffer of $1,760. I can agree to that price to get the job done for you.\",\"price\":1760,\"accept\":true}",
+  "parsed": {
+   "accept": true,
+   "message": "Thank you for your counteroffer of $1,760. I can agree to that price to get the job done for you.",
+   "price": 1760.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 497,
+   "output": 38
+  }
+ },
+ "3fe97c58686a6f97ea32b12c1fc7441653bb5c57678592794ae13afc5a753e07": {
+  "content": "{\"message\":\"Thank you for your offer of $130. My price includes $87 for labor and additional costs for parts, which brings my total to $174. Would you consider increasing your offer to meet that?\",\"price\":174,\"accept\":false}",
+  "parsed": {
+   "accept": false,
+   "message": "Thank you for your offer of $130. My price includes $87 for labor and additional costs for parts, which brings my total to $174. Would you consider increasing your offer to meet that?",
+   "price": 174.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 417,
+   "output": 52
+  }
+ },
+ "481fbdfb773f025faefa56c6b45915928bbbcdc17209904b7193fc5486d4dd4a": {
+  "content": "{\"message\":\"Thank you for your counteroffer of $230. I can agree to that price, as it covers my costs for labor and parts. Let's proceed!\",\"price\":230,\"accept\":true}",
+  "parsed": {
+   "accept": true,
+   "message": "Thank you for your counteroffer of $230. I can agree to that price, as it covers my costs for labor and parts. Let's proceed!",
+   "price": 230.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 481,
+   "output": 42
+  }
+ },
+ "532fa2a0ee2a4894aa5464345df84f20330ef9ba53b5c75ac8fd89d5e4640822": {
+  "content": "{\"message\":\"Thank you for your offer of $330. I can accept that price for the leaking sink trap repair.\",\"price\":330,\"accept\":true}",
+  "parsed": {
+   "accept": true,
+   "message": "Thank you for your offer of $330. I can accept that price for the leaking sink trap repair.",
+   "price": 330.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 487,
+   "output": 32
+  }
+ },
+ "549f9526941a9d626ff674d875ba1ca749770118d4603e1760d9b5f1d074c809": {
+  "content": "{\"message\":\"Thank you for your offer of $320. Considering the labor cost of 1.5 hours at $115/hr plus parts, I can accept a price of $340 for the repair.\",\"price\":340,\"accept\":false}",
+  "parsed": {
+   "accept": false,
+   "message": "Thank you for your offer of $320. Considering the labor cost of 1.5 hours at $115/hr plus parts, I can accept a price of $340 for the repair.",
+   "price": 340.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 406,
+   "output": 49
+  }
+ },
+ "57d46f9e82af16ef206a11b518b80258bbf9629fdfcdec09aa8c9be4f781c5c6": {
+  "content": "{\"message\":\"Thank you for your counteroffer of $8,150. I can agree to that price, as it allows me to cover the necessary labor and parts for the job.\",\"price\":8150,\"accept\":true}",
+  "parsed": {
+   "accept": true,
+   "message": "Thank you for your counteroffer of $8,150. I can agree to that price, as it allows me to cover the necessary labor and parts for the job.",
+   "price": 8150.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 504,
+   "output": 46
+  }
+ },
+ "5a0b2eac40a19de6733ae6752dc384c2c16900f7d949372089ccb2c9f6904ee1": {
+  "content": "{\"message\":\"Thank you for your offer of $302. I can meet you halfway at $312 for the AC repair. How does that sound?\",\"price\":312,\"accept\":false}",
+  "parsed": {
+   "accept": false,
+   "message": "Thank you for your offer of $302. I can meet you halfway at $312 for the AC repair. How does that sound?",
+   "price": 312.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 491,
+   "output": 39
+  }
+ },
+ "5bfc39e6e3a226bc5dbd52a97bd14e74173373e14246ee686e1531bb502de9c8": {
+  "content": "{\"message\":\"Thank you for your offer of $140. I can agree to that price for the dishwasher drain clog repair.\",\"price\":140,\"accept\":true}",
+  "parsed": {
+   "accept": true,
+   "message": "Thank you for your offer of $140. I can agree to that price for the dishwasher drain clog repair.",
+   "price": 140.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 489,
+   "output": 33
+  }
+ },
+ "5cfe73f0b127ff8c64cedc95ecec213f67af79cb2716bebddb62380f78d9f2a0": {
+  "content": "{\"message\":\"Thank you for your offer of $130. Considering my labor at $87/hr and the cost of parts, I would need to adjust the price to $150 to cover my work adequately. Would you be willing to meet me there?\",\"price\":150,\"accept\":false}",
+  "parsed": {
+   "accept": false,
+   "message": "Thank you for your offer of $130. Considering my labor at $87/hr and the cost of parts, I would need to adjust the price to $150 to cover my work adequately. Would you be willing to meet me there?",
+   "price": 150.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 409,
+   "output": 59
+  }
+ },
+ "634201079f82d048c03b96249c0e3a7e807daae0011c9336e88a4d0f473857d2": {
+  "content": "{\"message\":\"Thank you for your offer of $1,720. Considering the labor for 2 hours at $120/hr plus the cost of the gas valve, I can work with you at $1,800.\",\"price\":1800,\"accept\":false}",
+  "parsed": {
+   "accept": false,
+   "message": "Thank you for your offer of $1,720. Considering the labor for 2 hours at $120/hr plus the cost of the gas valve, I can work with you at $1,800.",
+   "price": 1800.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 413,
+   "output": 53
+  }
+ },
+ "67a70120b9349712f1fbd41fc4940613269a9e294d88e8f6887a2cc8e5b5d01d": {
+  "content": "{\"message\":\"Thank you for your offer of $320. My price includes labor for 1.5 hours at $120/hr, plus parts, which brings the total to $360. I can reduce my price to $340 to meet you halfway.\",\"price\":340,\"accept\":false}",
+  "parsed": {
+   "accept": false,
+   "message": "Thank you for your offer of $320. My price includes labor for 1.5 hours at $120/hr, plus parts, which brings the total to $360. I can reduce my price to $340 to meet you halfway.",
+   "price": 340.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 409,
+   "output": 59
+  }
+ },
+ "6cb7f7356ccc9dd01b43fbf4c3d10d517277daaea964411c56adab353f2e1799": {
+  "content": "{\"message\":\"Thank you for your offer of $225. My price includes $118 for labor and the cost of parts, which brings my total to $236. Would you be open to that?\",\"price\":236,\"accept\":false}",
+  "parsed": {
+   "accept": false,
+   "message": "Thank you for your offer of $225. My price includes $118 for labor and the cost of parts, which brings my total to $236. Would you be open to that?",
+   "price": 236.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 404,
+   "output": 49
+  }
+ },
+ "766b4166614cff1235cefd9890a53d80f34260a9b9b2a4959a29f358a5cc7d73": {
+  "content": "{\"message\":\"Thank you for your acceptance. I look forward to completing the AC repair for $350.\",\"price\":350,\"accept\":true}",
+  "parsed": {
+   "accept": true,
+   "message": "Thank you for your acceptance. I look forward to completing the AC repair for $350.",
+   "price": 350.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 609,
+   "output": 29
+  }
+ },
+ "775cab7baaf328806bf6e0248a47a5bd4688b42f05a90e4a4921fbb149f263d3": {
+  "content": "{\"message\":\"Thank you for your offer. Considering the labor cost of $345 for 2.5 hours at $138/hr plus parts, I can meet you halfway at $345.\",\"price\":345,\"accept\":false}",
+  "parsed": {
+   "accept": false,
+   "message": "Thank you for your offer. Considering the labor cost of $345 for 2.5 hours at $138/hr plus parts, I can meet you halfway at $345.",
+   "price": 345.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 401,
+   "output": 46
+  }
+ },
+ "79f1040f46e60d44875eec23234bf196d526e4d7bd02ff331e40aed3adfae2d6": {
+  "content": "{\"message\":\"Thank you for your offer of $1,720. Considering the labor and parts involved, I can accept your offer as it stands.\",\"price\":1720,\"accept\":true}",
+  "parsed": {
+   "accept": true,
+   "message": "Thank you for your offer of $1,720. Considering the labor and parts involved, I can accept your offer as it stands.",
+   "price": 1720.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 416,
+   "output": 39
+  }
+ },
+ "9afc2df9888e54d211690720af19fd292384251c4bb4b686cc3587a40a9dd511": {
+  "content": "{\"message\":\"Thank you for your offer of $130. Considering my labor at $72/hr and the cost of parts, I can accept $150 for the dishwasher drain clog repair.\",\"price\":150,\"accept\":false}",
+  "parsed": {
+   "accept": false,
+   "message": "Thank you for your offer of $130. Considering my labor at $72/hr and the cost of parts, I can accept $150 for the dishwasher drain clog repair.",
+   "price": 150.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 409,
+   "output": 45
+  }
+ },
+ "9b95f84e61f2a4d4b91fbef5ec48ea10752d52173830a4610454bb23bc8bc924": {
+  "content": "{\"message\":\"I appreciate your understanding and willingness to negotiate. I can accept your offer of $320 for the job.\",\"price\":320,\"accept\":true}",
+  "parsed": {
+   "accept": true,
+   "message": "I appreciate your understanding and willingness to negotiate. I can accept your offer of $320 for the job.",
+   "price": 320.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 585,
+   "output": 32
+  }
+ },
+ "9f0ed2239bf6916a7ea0f3014b5fe5b8648577ab09b8edda2041ac8fe5d22cce": {
+  "content": "{\"message\":\"Thank you for your offer of $130. My price includes $68 for labor and the cost of the drain hose, which brings the total to $185. Would you be willing to meet me at that price?\",\"price\":185,\"accept\":false}",
+  "parsed": {
+   "accept": false,
+   "message": "Thank you for your offer of $130. My price includes $68 for labor and the cost of the drain hose, which brings the total to $185. Would you be willing to meet me at that price?",
+   "price": 185.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 408,
+   "output": 55
+  }
+ },
+ "a4ba276fccad1d42e763b92b2dfd188dbd4196d2a3db7dab3c981487a0630c41": {
+  "content": "{\"message\":\"I appreciate your offer of $282, but considering the labor cost of $345 for 2.5 hours at $138/hr plus parts, I would need to adjust the price. How about we meet at $345?\",\"price\":345,\"accept\":false}",
+  "parsed": {
+   "accept": false,
+   "message": "I appreciate your offer of $282, but considering the labor cost of $345 for 2.5 hours at $138/hr plus parts, I would need to adjust the price. How about we meet at $345?",
+   "price": 345.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 402,
+   "output": 57
+  }
+ },
+ "a85111c9009e26b14caf6d0d9d1b9cf8ce8107bc9d7c891122905eae3bd3bcd5": {
+  "content": "{\"message\":\"Thank you for your counteroffer. I can reduce my price slightly to $330 for the AC repair, which covers my labor and parts. Let me know if that works for you!\",\"price\":330,\"accept\":false}",
+  "parsed": {
+   "accept": false,
+   "message": "Thank you for your counteroffer. I can reduce my price slightly to $330 for the AC repair, which covers my labor and parts. Let me know if that works for you!",
+   "price": 330.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 474,
+   "output": 49
+  }
+ },
+ "b07c5341a359ac76f6f39863e482d763a9436bce5383d7cd2fc2e3ed8adede61": {
+  "content": "{\"message\":\"Thank you for your offer of $320. Considering the labor and parts involved, I can accept a price of $340 for the leaking sink trap repair.\",\"price\":340,\"accept\":false}",
+  "parsed": {
+   "accept": false,
+   "message": "Thank you for your offer of $320. Considering the labor and parts involved, I can accept a price of $340 for the leaking sink trap repair.",
+   "price": 340.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 405,
+   "output": 42
+  }
+ },
+ "b0af8c61c9de83ec9d9f4ad8d394b66f0aaf47d6f2b9fc1c89fa9a50c53ffc19": {
+  "content": "{\"message\":\"Thank you for your counteroffer of $230. I can agree to that price for the outlet installation.\",\"price\":230,\"accept\":true}",
+  "parsed": {
+   "accept": true,
+   "message": "Thank you for your counteroffer of $230. I can agree to that price for the outlet installation.",
+   "price": 230.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 484,
+   "output": 32
+  }
+ },
+ "b25013a86f823e1f1b957a72e0e722d5bfddc39d3f941a5eaea0bf050e20a153": {
+  "content": "{\"message\":\"Thank you for your offer of $300. I can agree to that price, as it helps us both move forward. Let's proceed with $300.\",\"price\":300,\"accept\":true}",
+  "parsed": {
+   "accept": true,
+   "message": "Thank you for your offer of $300. I can agree to that price, as it helps us both move forward. Let's proceed with $300.",
+   "price": 300.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 497,
+   "output": 41
+  }
+ },
+ "b6e0a08556d8572e6d37b5937968d3c2722b2194cf420e896305f459b352989b": {
+  "content": "{\"message\":\"Thank you for accepting my offer. I look forward to completing the AC repair for $350.\",\"price\":350,\"accept\":true}",
+  "parsed": {
+   "accept": true,
+   "message": "Thank you for accepting my offer. I look forward to completing the AC repair for $350.",
+   "price": 350.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 550,
+   "output": 30
+  }
+ },
+ "ba19be5d816c6770ecc0eeeb2d2477eacfc45a38cff75cb6aa1c9278ac70e832": {
+  "content": "{\"message\":\"Thank you for your offer of $7,800. However, considering the labor and parts involved, I would need to adjust the price to $8,500 to ensure quality work. Would you be open to that?\",\"price\":8500,\"accept\":false}",
+  "parsed": {
+   "accept": false,
+   "message": "Thank you for your offer of $7,800. However, considering the labor and parts involved, I would need to adjust the price to $8,500 to ensure quality work. Would you be open to that?",
+   "price": 8500.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 414,
+   "output": 57
+  }
+ },
+ "c3a074b0e0309e498fc48ccfaa9384bbc7d07af8efdeff9a91871eceb68bf50e": {
+  "content": "{\"message\":\"I appreciate your willingness to negotiate. I can meet you at $240 for the outlet installation, which covers my labor and parts. Would that work for you?\",\"price\":240,\"accept\":false}",
+  "parsed": {
+   "accept": false,
+   "message": "I appreciate your willingness to negotiate. I can meet you at $240 for the outlet installation, which covers my labor and parts. Would that work for you?",
+   "price": 240.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 498,
+   "output": 44
+  }
+ },
+ "c61b745d86c4c21b8220f8a636de8e9b3264e4a3b852607cb2a7c56649dd5d80": {
+  "content": "{\"message\":\"Thank you for your counteroffer of $330. I can agree to that price, as it allows me to cover my costs for labor and parts. Let's proceed!\",\"price\":330,\"accept\":true}",
+  "parsed": {
+   "accept": true,
+   "message": "Thank you for your counteroffer of $330. I can agree to that price, as it allows me to cover my costs for labor and parts. Let's proceed!",
+   "price": 330.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 503,
+   "output": 45
+  }
+ },
+ "c737443598eee869d65f5a667eb2a823bf28ca9a7dbbb81f6dce34a2a506e8ac": {
+  "content": "{\"message\":\"Thank you for your offer of $225. My price includes $122 for labor and the cost of parts, which brings my total to $244. Would you be able to meet me at that price?\",\"price\":244,\"accept\":false}",
+  "parsed": {
+   "accept": false,
+   "message": "Thank you for your offer of $225. My price includes $122 for labor and the cost of parts, which brings my total to $244. Would you be able to meet me at that price?",
+   "price": 244.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 400,
+   "output": 53
+  }
+ },
+ "cd8e772f02067a1d10dcf98d875c596bc3718b4583018d4a438f114f95875087": {
+  "content": "{\"message\":\"I appreciate your offer, but based on the labor for 2.5 hours at $129/hr and the cost of the capacitor, my price starts at $322. Would you consider that?\",\"price\":322,\"accept\":false}",
+  "parsed": {
+   "accept": false,
+   "message": "I appreciate your offer, but based on the labor for 2.5 hours at $129/hr and the cost of the capacitor, my price starts at $322. Would you consider that?",
+   "price": 322.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 398,
+   "output": 51
+  }
+ },
+ "d6b55bc38e0ee82043807111afeb8dd2d1ad30571977f0d97a29eb9dcbe1af70": {
+  "content": "{\"message\":\"Thank you for your counteroffer of $152. I can agree to that price, as it allows me to cover my costs for labor and parts. Let's proceed!\",\"price\":152,\"accept\":true}",
+  "parsed": {
+   "accept": true,
+   "message": "Thank you for your counteroffer of $152. I can agree to that price, as it allows me to cover my costs for labor and parts. Let's proceed!",
+   "price": 152.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 496,
+   "output": 45
+  }
+ },
+ "dd34600a019d71a553409ee5a2ec4c969968d02a42e6112b9e9f4b5430cd4c29": {
+  "content": "{\"message\":\"Thank you for your offer of $320. I can agree to that price, as it allows me to cover my costs while providing you with the service you need.\",\"price\":320,\"accept\":true}",
+  "parsed": {
+   "accept": true,
+   "message": "Thank you for your offer of $320. I can agree to that price, as it allows me to cover my costs while providing you with the service you need.",
+   "price": 320.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 496,
+   "output": 44
+  }
+ },
+ "e082a1d1abab75ab44f236a05ce4654010c93d140f7920b3edd79c1e76184cc1": {
+  "content": "{\"message\":\"Thank you for your counteroffer of $240. I can agree to that price, as it allows me to cover my costs while providing you with quality service.\",\"price\":240,\"accept\":true}",
+  "parsed": {
+   "accept": true,
+   "message": "Thank you for your counteroffer of $240. I can agree to that price, as it allows me to cover my costs while providing you with quality service.",
+   "price": 240.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 503,
+   "output": 43
+  }
+ },
+ "f369619e2da30c6e665e5d359f11d9604bfb9e6397b156b2478cfc0ef8877e00": {
+  "content": "{\"message\":\"Thank you for your offer. Considering the labor cost of $365 for 2.5 hours at $146/hr plus parts, I can meet you at $365 for this job.\",\"price\":365,\"accept\":false}",
+  "parsed": {
+   "accept": false,
+   "message": "Thank you for your offer. Considering the labor cost of $365 for 2.5 hours at $146/hr plus parts, I can meet you at $365 for this job.",
+   "price": 365.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 398,
+   "output": 48
+  }
+ },
+ "f62224fac1d337e203ef8e4a6f8377a88a90c74301490c85254d6718cd8443fc": {
+  "content": "{\"message\":\"Thank you for your offer of $225. My price includes $103 for labor and the cost of parts, which brings my total to $306. I can reduce my price to $250 to meet you halfway.\",\"price\":250,\"accept\":false}",
+  "parsed": {
+   "accept": false,
+   "message": "Thank you for your offer of $225. My price includes $103 for labor and the cost of parts, which brings my total to $306. I can reduce my price to $250 to meet you halfway.",
+   "price": 250.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 401,
+   "output": 54
+  }
+ },
+ "f8a261df22c3e8429dda23818f16258ac875c6467d8930feb5760718156ae473": {
+  "content": "{\"message\":\"I appreciate your offer of $320. I can accept that price for the AC repair. Thank you!\",\"price\":320,\"accept\":true}",
+  "parsed": {
+   "accept": true,
+   "message": "I appreciate your offer of $320. I can accept that price for the AC repair. Thank you!",
+   "price": 320.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 564,
+   "output": 33
+  }
+ },
+ "f8ca8b28e647780b5ff6c6984479d63883e02303008324b1fe148fde1781283a": {
+  "content": "{\"message\":\"Thank you for your offer of $320. Considering the labor at $120/hr for 1.5 hours and the cost of parts, I can accept your offer as it stands.\",\"price\":320,\"accept\":true}",
+  "parsed": {
+   "accept": true,
+   "message": "Thank you for your offer of $320. Considering the labor at $120/hr for 1.5 hours and the cost of parts, I can accept your offer as it stands.",
+   "price": 320.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 404,
+   "output": 48
+  }
+ },
+ "fb96b76a9357c9037795b0d04fd543bd25bde26c78e03922a1454f5d0c23f0a6": {
+  "content": "{\"message\":\"Thank you for your offer of $225. Considering my labor at $115/hr and the cost of parts, I can agree to a price of $240 for the outlet installation.\",\"price\":240,\"accept\":false}",
+  "parsed": {
+   "accept": false,
+   "message": "Thank you for your offer of $225. Considering my labor at $115/hr and the cost of parts, I can agree to a price of $240 for the outlet installation.",
+   "price": 240.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 402,
+   "output": 47
+  }
+ }
+}

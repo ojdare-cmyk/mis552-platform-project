@@ -24,7 +24,7 @@ from pathlib import Path
 from app.shared import budget
 
 MODEL = os.environ.get("FIXFAIR_MODEL", "gpt-4o-mini")
-CACHE_DIR = Path(__file__).resolve().parents[2] / "cache"
+CACHE_DIR = Path(os.environ.get("FIXFAIR_CACHE_DIR") or Path(__file__).resolve().parents[2] / "cache")
 # USD per 1M tokens (input, output). gpt-4o-mini list price; update if the model changes.
 PRICES = {"gpt-4o-mini": (0.15, 0.60), "gpt-4o": (2.50, 10.00), "gpt-4.1-mini": (0.40, 1.60)}
 
@@ -170,7 +170,8 @@ def call(feature: str, messages: list[dict], *, schema=None, tools: list[dict] |
 def _send(client, messages, schema, tools, model, temperature) -> Result:
     kwargs = {"model": model, "messages": messages, "temperature": temperature}
     if tools:
-        kwargs["tools"] = tools
+        # one tool call per step: a 5-wide fan-out of check_availability used 5 of the agent's 8 steps
+        kwargs["tools"], kwargs["parallel_tool_calls"] = tools, False
     if schema is not None:
         kwargs["response_format"] = schema
         parse = getattr(client.chat.completions, "parse", None) or client.beta.chat.completions.parse

@@ -1,0 +1,104 @@
+{
+ "315c43374d7bbfb9f74702c5ee217f0faf3fb362d7a28961c5a5dab885159b12": {
+  "content": "{\"steps\":[\"1. Search for licensed plumbing pros in the Tucson area (search_pros).\",\"2. Check the availability of the pros found (check_availability).\",\"3. Get the price range for the emergency plumbing service (get_price_range).\",\"4. Verify the licenses of the selected pros to ensure they are qualified for safety jobs (check_license).\",\"5. Hold a slot with one of the licensed pros for the emergency service (hold_slot).\"]}",
+  "parsed": {
+   "steps": [
+    "1. Search for licensed plumbing pros in the Tucson area (search_pros).",
+    "2. Check the availability of the pros found (check_availability).",
+    "3. Get the price range for the emergency plumbing service (get_price_range).",
+    "4. Verify the licenses of the selected pros to ensure they are qualified for safety jobs (check_license).",
+    "5. Hold a slot with one of the licensed pros for the emergency service (hold_slot)."
+   ]
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 302,
+   "output": 95
+  }
+ },
+ "82e32db70488d1302b02c3d90d3855e6cf75d0a9a52061ec8fc3bd88b177e4aa": {
+  "content": "{\"steps\":[\"1. Search for licensed electrical pros in the 85705 area (search_pros).\",\"2. Check the availability of the pros found (check_availability).\",\"3. Get the price range for the job from the available pros (get_price_range).\",\"4. Check the licenses of the pros to ensure they are valid (check_license).\",\"5. Hold a slot with one of the licensed pros for the emergency job (hold_slot).\"]}",
+  "parsed": {
+   "steps": [
+    "1. Search for licensed electrical pros in the 85705 area (search_pros).",
+    "2. Check the availability of the pros found (check_availability).",
+    "3. Get the price range for the job from the available pros (get_price_range).",
+    "4. Check the licenses of the pros to ensure they are valid (check_license).",
+    "5. Hold a slot with one of the licensed pros for the emergency job (hold_slot)."
+   ]
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 303,
+   "output": 95
+  }
+ },
+ "95b4d216b4d39290820ca187f2af076695565009f437554592aa713ce65bc1a0": {
+  "content": "{\"steps\":[\"1. Search for available appliance repair pros in the 85716 area (search_pros).\",\"2. Get the price range for dishwasher drain clog repairs (get_price_range).\",\"3. Check the licenses of the pros to ensure they are qualified (check_license).\",\"4. Check the availability of the licensed pros for the estimated 1-hour job (check_availability).\",\"5. Hold a slot with one of the available pros as a mock reservation (hold_slot).\"]}",
+  "parsed": {
+   "steps": [
+    "1. Search for available appliance repair pros in the 85716 area (search_pros).",
+    "2. Get the price range for dishwasher drain clog repairs (get_price_range).",
+    "3. Check the licenses of the pros to ensure they are qualified (check_license).",
+    "4. Check the availability of the licensed pros for the estimated 1-hour job (check_availability).",
+    "5. Hold a slot with one of the available pros as a mock reservation (hold_slot)."
+   ]
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 294,
+   "output": 101
+  }
+ },
+ "a7e23c733ce0874587fee92b9f24772c8a318c0f53e7700c3a2c30331392bd8a": {
+  "content": "{\"steps\":[\"1. Search for HVAC pros in the 85710 area (search_pros).\",\"2. Get the price range for AC repair services (get_price_range).\",\"3. Check the licenses of the pros to ensure they are qualified (check_license).\",\"4. Check the availability of the licensed pros for urgent service (check_availability).\",\"5. Hold a slot with one of the available pros for the job (hold_slot).\"]}",
+  "parsed": {
+   "steps": [
+    "1. Search for HVAC pros in the 85710 area (search_pros).",
+    "2. Get the price range for AC repair services (get_price_range).",
+    "3. Check the licenses of the pros to ensure they are qualified (check_license).",
+    "4. Check the availability of the licensed pros for urgent service (check_availability).",
+    "5. Hold a slot with one of the available pros for the job (hold_slot)."
+   ]
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 294,
+   "output": 93
+  }
+ },
+ "dea22d0d32a2c0f6c3a347447a2f8028054c371197dfe5732b19b3e2a319cd02": {
+  "content": "{\"steps\":[\"1. Search for plumbing pros in the 85719 area (search_pros).\",\"2. Get the price range for the plumbing job (get_price_range).\",\"3. Check the licenses of the pros to ensure they are qualified (check_license).\",\"4. Check the availability of the licensed pros for the job (check_availability).\",\"5. Hold a slot for one of the available pros as a mock reservation (hold_slot).\"]}",
+  "parsed": {
+   "steps": [
+    "1. Search for plumbing pros in the 85719 area (search_pros).",
+    "2. Get the price range for the plumbing job (get_price_range).",
+    "3. Check the licenses of the pros to ensure they are qualified (check_license).",
+    "4. Check the availability of the licensed pros for the job (check_availability).",
+    "5. Hold a slot for one of the available pros as a mock reservation (hold_slot)."
+   ]
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 300,
+   "output": 94
+  }
+ },
+ "f347000f5ff7a0a49a0bffe0a56c99fdd785901a3d2cdef885dc772f33c13747": {
+  "content": "{\"steps\":[\"1. Search for HVAC pros in the 85712 area (search_pros).\",\"2. Get the price range for AC system replacement (get_price_range).\",\"3. Check the licenses of the pros to ensure they are qualified (check_license).\",\"4. Check the availability of the licensed pros for the job (check_availability).\",\"5. Hold a slot with one of the available pros for the AC replacement (hold_slot).\"]}",
+  "parsed": {
+   "steps": [
+    "1. Search for HVAC pros in the 85712 area (search_pros).",
+    "2. Get the price range for AC system replacement (get_price_range).",
+    "3. Check the licenses of the pros to ensure they are qualified (check_license).",
+    "4. Check the availability of the licensed pros for the job (check_availability).",
+    "5. Hold a slot with one of the available pros for the AC replacement (hold_slot)."
+   ]
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 302,
+   "output": 94
+  }
+ }
+}

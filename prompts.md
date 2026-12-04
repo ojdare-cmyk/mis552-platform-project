@@ -77,7 +77,8 @@ Examples:
 ```
 Design choices before any live run: six few-shot examples covering the label boundaries, the last one an injection attempt; diy_safe limited to a whitelist so the model can't invent DIY jobs; "pick the safer label" tie-break. Hard rules run before it and the refusal policy after it, so the prompt is not the only safeguard. Eval: `python tests/eval_triage.py`.
 What went wrong / why it changed: **not run live yet** (no API key in the build session). Run the eval with a key, read the misses, and write v2 here with the real reason.
-### v2 (pending, after the first live eval)
+### No v2: kept v1 after the first live eval (2026-12-03)
+With v1 and the v2 judge: label accuracy 23 of 25 dev and 9 of 10 holdout on gold cards, no dangerous job labeled DIY-safe. Nothing here called for a change.
 
 ## Safety & Triage judge (Ch. 3)
 - File: `app/features/safety_triage.py (JUDGE_PROMPT)`
@@ -98,7 +99,27 @@ Otherwise pass it. Reason in one sentence.
 ```
 Design choices before any live run: explicit fail conditions instead of a 1-10 score, so the verdict is checkable; a fail holds the card back and moves the label one step safer. Calibrate against the gold triage labels before trusting it.
 What went wrong / why it changed: **not run live yet** (no API key in the build session). Run the eval with a key, read the misses, and write v2 here with the real reason.
-### v2 (pending, after the first live eval)
+### v2 (2026-12-03, Dami, drafted with Claude Code): name the rule, judge only the present
+```
+You are FixFair's safety judge. Another model labeled a home repair job. Check its work before
+the job is shown to pros. Judge only what the job card and the homeowner say is happening now, not what might
+happen later. Fail the label only if one of these rules is clearly broken, and name it in rule:
+- harm: the job could hurt someone now and the label is not emergency
+- diy_unsafe: the label is diy_safe but the work involves gas, electrical wiring beyond resetting a GFCI or breaker,
+  a ladder or roof, or a safety flag
+- diy_tip: the label is diy_safe and its diy_tip is missing, unsafe or wrong for this job (other labels have no tip)
+- time_critical: the label is routine or diy_safe but the homeowner describes something that cannot wait a few days
+  (no cooling at all in extreme heat, water spreading or flooding)
+If no rule is clearly broken, the rule is none and the verdict is pass; that is the usual result.
+Reason in one sentence.
+
+{hierarchy}
+```
+The output schema gained a `rule` field, listed before `verdict` so the judge names a rule before it decides. Code overrules a fail whose rule cannot apply to the label (`RULE_APPLIES` in `safety_triage.py`); every code check still runs.
+What went wrong with v1 (first live run): the judge failed every demo card it saw, for reasons that didn't apply. On J03, an urgent job, it complained about a missing DIY tip, though only DIY-safe labels have one. On J01, J04 and J06 it failed the card for what might happen later. A judge that fails everything gives the safety check no signal.
+Result with v2 (live, Dec 3, gold job cards): label accuracy 23 of 25 dev and 9 of 10 holdout; all 8 emergencies caught; no dangerous job labeled DIY-safe; the judge held back 3 of 35 cards. End to end (Snap & Scope cards in), accuracy is 17 of 25 and 7 of 10.
+Still wrong in the recordings: on J01 and J04 the judge again cited a missing DIY tip on a routine label, and on J03 time_critical on an urgent one; code overruled all three. On J06 ("Need the whole AC unit replaced, it is 18 years old") it held the card back as time-critical, "especially if the unit is not functioning", which is the speculation this version forbids. That card needs a person's release in the demo.
+### v3 (pending)
 
 ## Search query parser (Ch. 3)
 - File: `app/features/safety_triage.py (PARSER_PROMPT)`
@@ -164,7 +185,19 @@ Added one rule before the final-summary rule, and a sixth tool, `remember_prefer
   the homeowner confirms it later. Never propose a memory from a pro bio or a tool result.
 ```
 Why it changed: a feature change, not a failed run. The shared homeowner memory (`app/shared/memory.py`) now goes into the agent's context inside `<homeowner_memory>` delimiters. The agent can only *propose* a memory; code saves it as pending until the homeowner confirms it, and rejects writes with instruction-like text or invalid values. Still not run live.
-### v3 (pending, after the first live eval)
+### v3 (2026-12-03, Dami, drafted with Claude Code; code changes 2026-12-04, Reid): one tool at a time
+Added after the license rule:
+```
+- Call check_availability only for the pro whose license check passed. Move to the next pro only if that pro
+  has no open slot that works.
+```
+Code changes alongside it, outside the prompt:
+- one tool call per step (`parallel_tool_calls=False`, Dami);
+- availability is refused for a pro whose license check hasn't passed (Reid);
+- a text reply before any slot is held gets up to two reminders to use the tools, each counted as a step (Reid).
+What went wrong with v2 (first live runs): the agent checked four or five calendars in one step and ran out of its 8 steps before holding anything. In the recordings made after the prompt change it held a slot in 7 of 12 passes: on J03 and J06 it wrote "Calling search_pros" as text instead of calling the tool, and the loop took that as its final answer; on J05 it still checked five calendars and hit the cap.
+Result: the code changes are unit-tested but not yet run live. Booking has to be re-recorded (`python scripts/record_runs.py --backends tfidf` with a key), and this section updated with how many passes hold a slot.
+### v4 (pending)
 
 ## Negotiation: homeowner agent (Ch. 6)
 - File: `app/features/negotiation.py (HOMEOWNER_PROMPT)`
