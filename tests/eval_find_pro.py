@@ -47,6 +47,43 @@ def search_eval(pros):
     return out
 
 
+def retrieval_eval(pros):
+    """Proposal metrics: hit rate at 5 (a pro of the gold trade in the top 5) and mean reciprocal rank of the
+    first such pro in the top 10, for each retriever."""
+    gold = [g for g in data.gold_jobs() if g["trade"] != "unknown"]
+    out = {}
+    for mode in ("bm25", "dense", "hybrid"):
+        hit5 = rr = 0.0
+        for g in gold:
+            hits = fp.hybrid_search(g["sentence"], pros, k=10, mode=mode)
+            first = next((i for i, m in enumerate(hits, 1) if m.pro.trade == g["trade"]), None)
+            hit5 += bool(first and first <= 5)
+            rr += 1 / first if first else 0
+        out[mode] = (hit5 / len(gold), rr / len(gold), len(gold))
+    return out
+
+
+def faithfulness_eval(past):
+    """RAGAS-style faithfulness of the price explanation: share of explanations that pass the code check
+    (every cited id was retrieved, dollar figures within the evidence, at least one citation). Offline every
+    explanation is the template, so this is 100% by construction; run with a key to measure the model."""
+    cards = list(data.sample_jobs()) + [
+        JobCard(job_id=g["id"], description=g["sentence"], zip_code=g["zip_code"], trade=g["trade"], issue=g["issue"],
+                severity=g["severity"], est_hours=g["est_hours"] or 1, parts=[], safety_flags=g["safety_flags"])
+        for g in data.gold_jobs() if g["trade"] != "unknown"]
+    rows = []
+    for c in cards:
+        pr = fp.price_range(c, past)
+        if pr:
+            ex = fp.explain_range(c, pr, past)
+            rows.append((not ex["checks"], ex["source"].split(" (")[0]))
+    sources = {}
+    for _, s in rows:
+        sources[s] = sources.get(s, 0) + 1
+    return {"explained": len(rows), "of": len(cards), "faithful": sum(ok for ok, _ in rows) / max(len(rows), 1),
+            "sources": sources}
+
+
 def stub_range(card, past):
     comps = [j for j in past if j.trade == card.trade]
     if len(comps) < 2:
@@ -94,22 +131,36 @@ def price_eval(past):
 
 if __name__ == "__main__":
     pros, past = data.pros(), data.past_jobs()
-    print(f"Embedding backend: {fp.embed_backend()}")
+    be = fp.embed_backend()
+    print(f"Embedding backend: {be}   dense index: {fp.dense_index()}")
     s = search_eval(pros)
     print("\nSearch (gold sentences, trade of the returned pros)")
     for mode, (t1, p3, n) in s.items():
         print(f"  {mode:7s} top-1 {t1:.0%}   precision@3 {p3:.0%}   (n={n})")
+    r = retrieval_eval(pros)
+    print("\nRetrieval (proposal metrics)")
+    for mode, (h5, mrr, n) in r.items():
+        print(f"  {mode:7s} hit@5 {h5:.0%}   MRR {mrr:.2f}   (n={n})")
     p = price_eval(past)
     print("\nFair price, leave-one-out over past jobs")
     for name, m in p.items():
         print(f"  {name:18s} ranges {m['ranges_given']}/{m['of']}   real price within 10% of range "
               f"{m['within_10pct']:.0%}   median width {m['median_width_vs_price']:.0%} of the price")
-    with open(ROOT / "tests" / "results_find_pro.csv", "w", newline="") as f:
+    fa = faithfulness_eval(past)
+    print(f"\nExplanation faithfulness: {fa['faithful']:.0%} of {fa['explained']} explanations pass the citation and "
+          f"dollar check ({fa['explained']} of {fa['of']} jobs get a range). Sources: {fa['sources']}")
+    # bge numbers are the headline results; other backends get their own file so they never overwrite them
+    name = "results_find_pro.csv" if be == "bge" else f"results_find_pro_{be}.csv"
+    with open(ROOT / "tests" / name, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["backend", "part", "method", "metric", "value"])
         for mode, (t1, p3, n) in s.items():
-            w.writerow([fp.embed_backend(), "search", mode, "top1", f"{t1:.3f}"])
-            w.writerow([fp.embed_backend(), "search", mode, "precision_at_3", f"{p3:.3f}"])
+            w.writerow([be, "search", mode, "top1", f"{t1:.3f}"])
+            w.writerow([be, "search", mode, "precision_at_3", f"{p3:.3f}"])
+        for mode, (h5, mrr, n) in r.items():
+            w.writerow([be, "retrieval", mode, "hit_at_5", f"{h5:.3f}"])
+            w.writerow([be, "retrieval", mode, "mrr", f"{mrr:.3f}"])
+        w.writerow([be, "explain", "explain_range", "faithful", f"{fa['faithful']:.3f}"])
         for name, m in p.items():
             for k in ("ranges_given", "within_10pct", "median_width_vs_price"):
-                w.writerow([fp.embed_backend(), "price", name, k, f"{m[k]:.3f}" if isinstance(m[k], float) else m[k]])
+                w.writerow([be, "price", name, k, f"{m[k]:.3f}" if isinstance(m[k], float) else m[k]])

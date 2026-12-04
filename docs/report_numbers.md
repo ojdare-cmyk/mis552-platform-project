@@ -1,4 +1,4 @@
-# Numbers for the report (re-run Dec 4, branch `reid/record-runs`)
+# Numbers for the report (re-run Dec 4, final branch with #14 merged)
 
 Re-run on the code that has every feature and extension (memory, outside agents, Market integrity), with the Dec 3
 recordings in `cache/`. Commands are listed so anyone can reproduce them. Use these instead of the Nov 23 numbers.
@@ -12,7 +12,14 @@ recordings in `cache/`. Commands are listed so anyone can reproduce them. Use th
 
 BM25 alone with bge: 64% top-1; embeddings alone: 64%. Say which backend a number comes from.
 
-**hit@5 and MRR are not on this branch.** They come from Sharaan's PR #14, which is merged only into `integration/live-run`, a branch without the extensions. To quote them, merge #14 into the final branch first, or leave them out.
+Sharaan's #14 (FAISS index, model re-ranker, hit@5/MRR eval) is merged into the final branch as of Dec 4:
+
+| Embedding backend | Hybrid hit@5 | Hybrid MRR | BM25 MRR | Embeddings MRR |
+|---|---|---|---|---|
+| bge-small | 100% | 0.88 | 0.77 | 0.77 |
+| TF-IDF stand-in | 97% | 0.83 | 0.77 | 0.74 |
+
+The re-ranker is not in these numbers: the eval scores the fused search, and the re-ranker has no recordings yet, so in cached mode the page shows the fused order and says so.
 
 ## Fair price (same script, leave-one-out over 60 past jobs)
 
@@ -20,9 +27,9 @@ BM25 alone with bge: 64% top-1; embeddings alone: 64%. Say which backend a numbe
 - Real price within 10% of the range: 59% (TF-IDF 58%). The old stub on the same jobs: 66% (61%), with wider ranges: median 63% of the price vs 45%.
 - Scaling comparables by hours made no difference (59%), so it was not shipped.
 
-## Price explanation (recorded live runs)
+## Price explanation
 
-On all 6 sample jobs the model's explanation passed every check: cited only retrieved jobs, at least one citation, dollar figures within the evidence, no links. **That is 6 of 6.** A "33 of 33" figure is not reproducible on this branch; it likely comes from #14's eval.
+`tests/eval_find_pro.py` reports "100% of 33 explanations pass" (bge; 31 with TF-IDF). **Read it carefully:** 28 of the 33 are the fixed template, which passes by construction, and only 5 are model explanations from the recordings. All 5 model explanations pass the checks (cited only retrieved jobs, at least one citation, dollar figures within the evidence, no links). The sample-job check on the Find a pro page is 6 of 6. Quote it as "every model explanation we recorded passed (5 on the gold set, 6 on the demo jobs)", not as 33 of 33.
 
 ## Safety & Triage (live, Dec 3, `tests/results/triage_live*.csv`)
 
@@ -45,4 +52,4 @@ Trade 24 of 25 dev, 9 of 10 holdout; severity 21 of 25 and 8 of 10; no dangerous
 
 ## Recordings (`python scripts/record_runs.py --check --backends tfidf`, no key)
 
-1,179 of 1,201 model calls replay (98%). The 22 misses are booking and Negotiate-after-booking, which have to be re-recorded after the Dec 4 booking fixes. Before those fixes it was 1,203 of 1,213.
+1,179 of 1,213 model calls replay (97%). The 34 misses are booking, Negotiate-after-booking (both changed by the Dec 4 booking fixes) and the re-ranker from #14 (never recorded). Re-record once to close them. Before those changes it was 1,203 of 1,213.
