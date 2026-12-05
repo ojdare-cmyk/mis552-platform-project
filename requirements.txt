@@ -1,4 +1,5 @@
-# Starting set. Pin versions once the app runs.
+# Tested Dec 4, 2026 with Python 3.14: streamlit 1.67.0, openai 3.31, pydantic 2, mcp 2.3, sentence-transformers,
+# faiss-cpu, rank-bm25. Lower bounds are kept loose so installs work on other Python versions.
 streamlit>=1.67   # the UI uses st.title(icon=...); 1.58 fails, 1.67 passes every test
 openai>=1.40
 pydantic>=2.7

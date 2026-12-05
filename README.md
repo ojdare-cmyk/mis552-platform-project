@@ -6,7 +6,7 @@
 |---|---|
 | Team | Dami Ojo, Sruti Bandlamuri, Reid Pomerich, Sharaan Thayanithi (D2L Group 1) |
 | Course | MIS 552 AI for Digital Platforms, Fall 2026, Prof. Hong Zhang |
-| Status | Topic locked Oct 26. Proposal draft in `docs/`. App shell runs in cached mode. **Snap & Scope (#2) works**: live vision call with a key, recorded runs or a keyword baseline without. **Data (#7) done**: 40 pros, 60 past jobs, 35 cost-guide chunks, 6 license rules, 31 photos, 35 gold test jobs. **Safety & Triage (#5), Booking Agent (#6) and Governance (#8) work** on one model gateway (`app/shared/llm.py`): live with a key, recorded runs or rule/scripted fallbacks without one. |
+| Status | **Final code on `main` (Dec 4).** Five chapter features, the Ch. 7 governance layer and three extensions (Market integrity, shared homeowner memory, outside agents over MCP), plus an output sanitizer, login modes and a spend cap. The graded cached demo replays recorded gpt-4o-mini runs from `cache/` (1,271 of 1,277 model calls). Numbers for the report: `docs/report_numbers.md`. |
 | Topic status | **Locked Oct 26.** FixFair (A) over TrialBridge (B): Sharaan, Reid and Dami for A. To confirm with Prof. Zhang at office hours Wed Oct 28. |
 | Proposal | One page, required, ungraded. D2L group dropbox "Platform Project Proposal" closes **Sun Nov 8, 11:59 PM**. The brief says Nov 1. **Team target: post by Sun Nov 1.** |
 | Final | Report PDF, code and slides due **Sun Dec 13, 11:59 PM**. Presentations Mon Dec 7 or Wed Dec 9. |
@@ -29,13 +29,13 @@ People who own or rent a home often can't tell which trade they need. They don't
 
 *The stakeholder analysis is the team's own work under the course AI policy. This table is a starting draft for the team to argue with.*
 
-## 3. Five AI features, one per chapter (draft)
+## 3. Five AI features, one per chapter
 
 | Ch. | Feature | What it does | Serves |
 |---|---|---|---|
 | 2 | Snap & Scope | Vision model turns a photo plus one sentence into a structured job card (trade, issue, severity, hours, parts, safety flags). If the photo is unclear, it asks for a wider shot. | Homeowners, pros |
 | 3 | Safety & Triage | Few-shot labels (emergency, urgent, routine, DIY-safe) with JSON output, then an LLM judge. A gas smell or exposed wiring never gets DIY advice and goes to a licensed pro. Also parses search text into filters ("leaky sink, Saturday, under $250"). | Homeowners, trust team |
-| 4 | Find a Pro + Fair Price | Hybrid search (BM25 + embeddings) over about 40 synthetic pros, with a "why this match" line. RAG over about 60 synthetic past jobs gives a price range with cited comparables. | Homeowners, new pros |
+| 4 | Find a Pro + Fair Price | Hybrid search (BM25 + embeddings in a FAISS index) over 40 synthetic pros, a model re-ranker on the top five, and a "why this match" line. RAG over about 60 synthetic past jobs gives a price range with cited comparables. | Homeowners, new pros |
 | 5 | Booking Agent | Shows its plan for human approval first, then runs a ReAct loop over mock tools: search_pros, check_availability, get_price_range, check_license, hold_slot. The trace renders as a timeline. Hard step cap. | Homeowners, landlords |
 | 6 | Quote Negotiation | A homeowner agent and a pro agent trade 3+ messages over a shared deal (scope, price, time). Any deal of $1,000+ with an unlicensed pro gets blocked. An approval gate sits before the mock deposit, plus a monitoring view. | Homeowners, pros |
 
@@ -54,7 +54,7 @@ People who own or rent a home often can't tell which trade they need. They don't
 
 **Shared memory.** One homeowner memory (`app/shared/memory.py`, a mock over local files in `state/`) is read and written by Find a Pro, the booking agent and Negotiate. Only the homeowner's own clicks and verified events (a hold, an approved deposit) write directly; agent suggestions wait for the homeowner; pro bios and negotiation messages can never write (memory-poisoning defense). The homeowner can see, confirm, delete, pause or clear it from the sidebar. Demo homeowners are in `data/homeowners.json`: one returning, one new.
 
-**Governance (Ch. 7), draft:** risk register (unsafe DIY advice, price gaps by neighborhood, prompt injection hidden in pro bios, PII in addresses and phone numbers, faked portfolio photos). Two safeguards work in the demo: PII redaction before every API call, and a delimiter plus instruction-hierarchy injection defense that our own test bios attack. An output sanitizer also strips images, links, HTML and URLs from every piece of model or user text before it is stored or shown, so injected text can't leak data through an image URL or phish with a link. Never automated: refunds and disputes, bans, license verification, and any gas, electrical-panel or structural job.
+**Governance (Ch. 7):** risk register (unsafe DIY advice, price gaps by neighborhood, prompt injection hidden in pro bios, PII in addresses and phone numbers, faked portfolio photos). Two safeguards work in the demo: PII redaction before every API call, and a delimiter plus instruction-hierarchy injection defense that our own test bios attack. An output sanitizer also strips images, links, HTML and URLs from every piece of model or user text before it is stored or shown, so injected text can't leak data through an image URL or phish with a link. Never automated: refunds and disputes, bans, license verification, and any gas, electrical-panel or structural job.
 
 ## 4. Data sources (all synthetic, per the brief)
 
@@ -141,9 +141,11 @@ AI_USE_LOG.md
 
 ## 10. Run
 
+Tested with Python 3.14 and Streamlit 1.67 on macOS. Streamlit 1.58 does not work (the pages use `st.title(icon=...)`).
+
 ```bash
 pip install -r requirements.txt
-streamlit run app/app.py          # cached mode, no key needed
+streamlit run app/app.py          # cached demo mode: no key needed; replays the recorded runs in cache/
 export OPENAI_API_KEY=...          # live mode only
 python -m pytest tests/ -q             # headless check: every page, both gates, the step cap, Snap & Scope, data
 python tests/eval_snap_scope.py        # Snap & Scope accuracy on the gold set (dev and holdout splits)
@@ -165,4 +167,6 @@ In both, the homeowner id comes from the session or the identity token (a salted
 
 **Spend cap.** Every live call, the photo call included, is checked against a dollar cap first (`app/shared/budget.py`): `FIXFAIR_DAILY_USD` (default 1.00) and `FIXFAIR_CLIENT_USD` (default 0.10). Past it, the app uses recorded and offline results and says so. Raise both before recording a long batch of runs. Also set a spend limit on the OpenAI project: the ledger is a local file, so a host that wipes its disk resets it.
 
-The UI (branch `frontend-ui`) has nine pages: Start here, one per chapter from 2 to 7, then the extensions Market integrity and Outside agents. Pages call the owner's function in `app/features/` first and fall back to a cached replay in `app/ui/demo_runs.py` only while that function still raises `NotImplementedError`, so replacing a stub needs no UI change. Keep the return shapes in `app/shared/schemas.py`. What Prof. Zhang asked for and where the UI meets it: `docs/ui_requirements_checklist.md`. Design sources: `docs/inspiration.md`.
+**Cached demo mode.** With no key, every model call is looked up in `cache/`, a recording of a live gpt-4o-mini run, and replayed. A call with no recording falls back to rules or a scripted run, and each page's source line says which one you are seeing. A recording replays only for a byte-identical request, so after any prompt change run `python scripts/record_runs.py` again with a key, then `--check`. Without the bge model cached, search uses a TF-IDF stand-in, which is what the recordings were made with.
+
+The app has nine pages: Start here, one per chapter from 2 to 7, then the extensions Market integrity and Outside agents. Feature logic lives in `app/features/`, shared pieces in `app/shared/` (schemas, data, governance, memory, model gateway, spend cap, auth), and pages in `app/app_pages/`. What Prof. Zhang asked for and where the app meets it: `docs/ui_requirements_checklist.md`. Design sources: `docs/inspiration.md`.
