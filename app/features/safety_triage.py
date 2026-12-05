@@ -160,6 +160,14 @@ def rule_judge(card: JobCard, label: str, tip: str) -> dict:
     return {"verdict": "pass", "reason": "Label matches the card and the DIY list."}
 
 
+def labeler_messages(card: JobCard) -> list[dict]:
+    """The labeler's few-shot request. tests/eval_self_consistency.py samples this same request several times."""
+    examples = "\n".join(f"{wrap_untrusted('homeowner_text', e['text'])} -> {json.dumps({'label': e['label'], 'reason': e['why']})}"
+                         for e in FEW_SHOT)
+    system = LABELER_PROMPT.format(diy_jobs=", ".join(DIY_SAFE), examples=examples, hierarchy=HIERARCHY)
+    return [{"role": "system", "content": system}, {"role": "user", "content": _card_text(card)}]
+
+
 def triage(card: JobCard) -> TriageDetail:
     fired = _hazards(card)
     if fired:
@@ -168,12 +176,8 @@ def triage(card: JobCard) -> TriageDetail:
                             reason="Safety flag found: licensed pro only, no DIY advice. " + REFUSAL,
                             source="hard rules in code")
 
-    examples = "\n".join(f"{wrap_untrusted('homeowner_text', e['text'])} -> {json.dumps({'label': e['label'], 'reason': e['why']})}"
-                         for e in FEW_SHOT)
-    system = LABELER_PROMPT.format(diy_jobs=", ".join(DIY_SAFE), examples=examples, hierarchy=HIERARCHY)
-    msgs = [{"role": "system", "content": system}, {"role": "user", "content": _card_text(card)}]
     try:
-        r = llm.call("triage_labeler", msgs, schema=_Label)
+        r = llm.call("triage_labeler", labeler_messages(card), schema=_Label)
         lab = {**r.parsed, "tip_source": "model"}
         source = f"{r.source} labeler and judge ({llm.MODEL})"
         model_ok = True

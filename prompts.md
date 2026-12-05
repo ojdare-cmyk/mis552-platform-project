@@ -297,3 +297,14 @@ What went wrong / why it changed: **not run live yet**. Offline, the page falls 
 ### No v2: never run live
 The recording script does not run the LLM attacker, so it has no live result; the Market integrity page uses the three heuristic rewriters and says so. Running it live would cost about three model calls per pro attacked.
 
+## HyDE profile writer (Ch. 4 experiment, `tests/eval_hyde.py`; not used in the app)
+
+### v1 (2026-12-05, Reid, drafted with Claude Code)
+Writes the directory profile of the ideal pro for a homeowner's request, in the same shape as our pro documents
+(trade, name, two sentences, completed jobs), with the six trades listed and no license, years or guarantee claims.
+The request goes in as delimited data with the instruction hierarchy. Full text: `HYDE_PROMPT` in the script.
+
+### No v2: one live run (Dec 5)
+Top-1 79% to 94% on 33 gold sentences. Listing the trades likely does much of the work; a v2 without the list would
+show how much is HyDE itself.
+

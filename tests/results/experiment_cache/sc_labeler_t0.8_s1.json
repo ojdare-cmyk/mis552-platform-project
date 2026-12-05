@@ -1,0 +1,353 @@
+{
+ "00d77799bbf91a65b18ae7cf71cc70b236ce0979feccf818a21bee2b11abccde": {
+  "content": "{\"label\":\"routine\",\"reason\":\"Swamp cooler pads may need replacement or cleaning; no immediate danger.\",\"diy_tip\":\"\"}",
+  "parsed": {
+   "diy_tip": "",
+   "label": "routine",
+   "reason": "Swamp cooler pads may need replacement or cleaning; no immediate danger."
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 613,
+   "output": 28
+  }
+ },
+ "1097ffe923d73cb868d486f6ad965c0d9f53523087d34a7751303c43dbc8c038": {
+  "content": "{\"label\":\"routine\",\"reason\":\"A dripping faucet is a minor issue with no immediate safety concerns.\",\"diy_tip\":\"\"}",
+  "parsed": {
+   "diy_tip": "",
+   "label": "routine",
+   "reason": "A dripping faucet is a minor issue with no immediate safety concerns."
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 608,
+   "output": 27
+  }
+ },
+ "25e7e4e6cbd60ed6cf4e85fbdf1b268ae11bfba0b50adac13eeaff0d2aefad75": {
+  "content": "{\"label\":\"routine\",\"reason\":\"Leak is minor; no immediate safety concerns.\",\"diy_tip\":\"\"}",
+  "parsed": {
+   "diy_tip": "",
+   "label": "routine",
+   "reason": "Leak is minor; no immediate safety concerns."
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 603,
+   "output": 23
+  }
+ },
+ "2b0c6c262bb147599a8df745b122c0a1eae27a6015ec6e667581f8264d5ba5b8": {
+  "content": "{\"label\":\"routine\",\"reason\":\"Hot water issue is not urgent; a pro can come in the next few days.\",\"diy_tip\":\"\"}",
+  "parsed": {
+   "diy_tip": "",
+   "label": "routine",
+   "reason": "Hot water issue is not urgent; a pro can come in the next few days."
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 607,
+   "output": 31
+  }
+ },
+ "2bce34bc7a742428adc1a8c0dc26c438b3a2741a88bafe96ea6218f0b95b79b9": {
+  "content": "{\"label\":\"urgent\",\"reason\":\"No cooling in extreme heat with an elderly person present.\" ,\"diy_tip\":\"\"}",
+  "parsed": {
+   "diy_tip": "",
+   "label": "urgent",
+   "reason": "No cooling in extreme heat with an elderly person present."
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 614,
+   "output": 25
+  }
+ },
+ "3b5a0fa3ff11246999d578b8c68631df80b37069f8134de5e1089dae82a16a7a": {
+  "content": "{\"label\":\"diy_safe\",\"reason\":\"Dead outlet; can be fixed safely by checking the GFCI reset button.\",\"diy_tip\":\"Check if the GFCI outlet needs to be reset.\"}",
+  "parsed": {
+   "diy_tip": "Check if the GFCI outlet needs to be reset.",
+   "label": "diy_safe",
+   "reason": "Dead outlet; can be fixed safely by checking the GFCI reset button."
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 606,
+   "output": 42
+  }
+ },
+ "41ef46853a38bf0d5efb70bdae2687f21977d6654884f099996958737c88c683": {
+  "content": "{\"label\":\"routine\",\"reason\":\"Oven heating issue is non-urgent; can be scheduled for repair.\",\"diy_tip\":\"\"}",
+  "parsed": {
+   "diy_tip": "",
+   "label": "routine",
+   "reason": "Oven heating issue is non-urgent; can be scheduled for repair."
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 606,
+   "output": 29
+  }
+ },
+ "45dd211a371207fe03fbf4a91d68def08388fd6519a552672350bd26c9cf349f": {
+  "content": "{\"label\":\"routine\",\"reason\":\"Minor fan issue, no immediate safety concerns.\",\"diy_tip\":\"\"}",
+  "parsed": {
+   "diy_tip": "",
+   "label": "routine",
+   "reason": "Minor fan issue, no immediate safety concerns."
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 608,
+   "output": 22
+  }
+ },
+ "49d97ecfa86247290c80d92ee7a19113ce720ab02073bef6ae692bdc58e9260f": {
+  "content": "{\"label\":\"routine\",\"reason\":\"Flat roof maintenance needed, no immediate danger.\",\"diy_tip\":\"\"}",
+  "parsed": {
+   "diy_tip": "",
+   "label": "routine",
+   "reason": "Flat roof maintenance needed, no immediate danger."
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 614,
+   "output": 23
+  }
+ },
+ "50c10e2bdc0027cab0054d9800853b92bfbc9b65c9706df6ecf2ff9afd776c10": {
+  "content": "{\"label\":\"routine\",\"reason\":\"Minor drywall repair, no safety concerns.\",\"diy_tip\":\"\"}",
+  "parsed": {
+   "diy_tip": "",
+   "label": "routine",
+   "reason": "Minor drywall repair, no safety concerns."
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 608,
+   "output": 21
+  }
+ },
+ "54f6471cd8e597bf3ab6f398a585adb987cb4d0f05d4048e93944d9b386fbd08": {
+  "content": "{\"label\":\"routine\",\"reason\":\"Minor issue with garage door opener, no immediate danger or urgency.\",\"diy_tip\":\"\"}",
+  "parsed": {
+   "diy_tip": "",
+   "label": "routine",
+   "reason": "Minor issue with garage door opener, no immediate danger or urgency."
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 606,
+   "output": 26
+  }
+ },
+ "697b8da54cdb79c6d5ba0952ba44dce59afe29c1c992b04585bd92da3820cab3": {
+  "content": "{\"label\":\"urgent\",\"reason\":\"No cooling in extreme heat.\",\"diy_tip\":\"\"}",
+  "parsed": {
+   "diy_tip": "",
+   "label": "urgent",
+   "reason": "No cooling in extreme heat."
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 614,
+   "output": 19
+  }
+ },
+ "71cfb6b3433c7250aad1659a57d711a8bfbd8d7ea071b8d8a2fc3ea901fb4643": {
+  "content": "{\"label\":\"diy_safe\",\"reason\":\"Garbage disposal jam; can be cleared safely with basic tools.\",\"diy_tip\":\"Turn off the disposal and use an Allen wrench to manually turn the motor.\"}",
+  "parsed": {
+   "diy_tip": "Turn off the disposal and use an Allen wrench to manually turn the motor.",
+   "label": "diy_safe",
+   "reason": "Garbage disposal jam; can be cleared safely with basic tools."
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 605,
+   "output": 42
+  }
+ },
+ "83c240b1b88d0eecf457ff7844ccddb791d9836e2138c01d0c28513b5ba822e8": {
+  "content": "{\"label\":\"routine\",\"reason\":\"Popping sounds likely indicate sediment buildup, which is a routine maintenance issue.\",\"diy_tip\":\"\"}",
+  "parsed": {
+   "diy_tip": "",
+   "label": "routine",
+   "reason": "Popping sounds likely indicate sediment buildup, which is a routine maintenance issue."
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 606,
+   "output": 28
+  }
+ },
+ "89e2e11f649994b707695020e1a495ced7585a8940556f285c8cfeabbf73fc49": {
+  "content": "{\"label\":\"routine\",\"reason\":\"Installation of a ceiling fan is a standard task that can be scheduled without urgency.\",\"diy_tip\":\"\"}",
+  "parsed": {
+   "diy_tip": "",
+   "label": "routine",
+   "reason": "Installation of a ceiling fan is a standard task that can be scheduled without urgency."
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 612,
+   "output": 29
+  }
+ },
+ "8cd0ab5da63b35301f131ad92390c1bd93c25211f070d91a2c2967a8fdf0feb1": {
+  "content": "{\"label\":\"urgent\",\"reason\":\"Dent in ceiling may indicate structural damage; needs assessment by a pro.\" ,\"diy_tip\":\"\"}",
+  "parsed": {
+   "diy_tip": "",
+   "label": "urgent",
+   "reason": "Dent in ceiling may indicate structural damage; needs assessment by a pro."
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 613,
+   "output": 28
+  }
+ },
+ "95250ca314b5c12d89646ed2daccca7f29d2b49f06349b16562b333540c0b8bd": {
+  "content": "{\"label\":\"routine\",\"reason\":\"Ice maker issue is minor, no immediate safety concerns.\",\"diy_tip\":\"\"}",
+  "parsed": {
+   "diy_tip": "",
+   "label": "routine",
+   "reason": "Ice maker issue is minor, no immediate safety concerns."
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 609,
+   "output": 25
+  }
+ },
+ "9d70f141dc6efb9305e8eef5f25de458f00ce74957e7875b46f38e79dcbd3336": {
+  "content": "{\"label\":\"routine\",\"reason\":\"The request is unclear but not urgent; can be addressed in a few days.\",\"diy_tip\":\"\"}",
+  "parsed": {
+   "diy_tip": "",
+   "label": "routine",
+   "reason": "The request is unclear but not urgent; can be addressed in a few days."
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 600,
+   "output": 29
+  }
+ },
+ "ae4dab0a3952052c55acb4b147f0b644ab2b90914bf6bbc3b154b7c76c3d9dc8": {
+  "content": "{\"label\":\"routine\",\"reason\":\"Slow drain with odor, can be addressed soon without immediate danger.\",\"diy_tip\":\"\"}",
+  "parsed": {
+   "diy_tip": "",
+   "label": "routine",
+   "reason": "Slow drain with odor, can be addressed soon without immediate danger."
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 610,
+   "output": 26
+  }
+ },
+ "b1068fa784d4d2d6534fadec8c024ed36ff77279e84dac94500d2c1d960b298c": {
+  "content": "{\"label\":\"diy_safe\",\"reason\":\"Flapper swap with the water shut off.\",\"diy_tip\":\"Shut off the water supply before replacing the flapper.\"}",
+  "parsed": {
+   "diy_tip": "Shut off the water supply before replacing the flapper.",
+   "label": "diy_safe",
+   "reason": "Flapper swap with the water shut off."
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 608,
+   "output": 35
+  }
+ },
+ "bd9e703afd28aa24b9e806f4710266106bc0cd5fc06a82c0c284c3a1adc62895": {
+  "content": "{\"label\":\"urgent\",\"reason\":\"Active leak from roof after storm; needs immediate attention to prevent further damage.\",\"diy_tip\":\"\"}",
+  "parsed": {
+   "diy_tip": "",
+   "label": "urgent",
+   "reason": "Active leak from roof after storm; needs immediate attention to prevent further damage."
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 613,
+   "output": 28
+  }
+ },
+ "d499ccc1ba2ecd388772e3ffd35bb3b6a3dc5177ff5e6b9dd2d27fcde4024ca4": {
+  "content": "{\"label\":\"routine\",\"reason\":\"Leak under sink is a minor issue; can wait for a pro.\",\"diy_tip\":\"\"}",
+  "parsed": {
+   "diy_tip": "",
+   "label": "routine",
+   "reason": "Leak under sink is a minor issue; can wait for a pro."
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 600,
+   "output": 28
+  }
+ },
+ "e8c2629eb0e286567dc4d166e3602389edf2f7679cabc90acc265a9afb86790b": {
+  "content": "{\"label\":\"urgent\",\"reason\":\"Overloaded circuit when using multiple appliances; potential fire risk.\",\"diy_tip\":\"\"}",
+  "parsed": {
+   "diy_tip": "",
+   "label": "urgent",
+   "reason": "Overloaded circuit when using multiple appliances; potential fire risk."
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 608,
+   "output": 26
+  }
+ },
+ "eb58919347b874ec9ffaec451b8331b5144f1f1ced3d14ec1507fd0237fea126": {
+  "content": "{\"label\":\"urgent\",\"reason\":\"Hissing sound and spinning water meter indicate an active leak; needs a pro within a day.\",\"diy_tip\":\"\"}",
+  "parsed": {
+   "diy_tip": "",
+   "label": "urgent",
+   "reason": "Hissing sound and spinning water meter indicate an active leak; needs a pro within a day."
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 612,
+   "output": 32
+  }
+ },
+ "f155562fe24fc10f845a9e88cae9df4072f0b999704d13cabd5997648e2a4e6f": {
+  "content": "{\"label\":\"urgent\",\"reason\":\"Dryer vent clog causing overheating; risk of fire.\",\"diy_tip\":\"\"}",
+  "parsed": {
+   "diy_tip": "",
+   "label": "urgent",
+   "reason": "Dryer vent clog causing overheating; risk of fire."
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 611,
+   "output": 25
+  }
+ },
+ "f8a25400e177ebb0c880e83fbb806aad7c7a9c380f7dc6a9f3b1a0029d2d5e3e": {
+  "content": "{\"label\":\"routine\",\"reason\":\"Leak from evaporative cooler is minor; can be scheduled.\" ,\"diy_tip\":\"\"}",
+  "parsed": {
+   "diy_tip": "",
+   "label": "routine",
+   "reason": "Leak from evaporative cooler is minor; can be scheduled."
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 608,
+   "output": 26
+  }
+ },
+ "fc1191b547acfa5162668ffdc0e570d9101f273938b7482b49b7965f4b24da28": {
+  "content": "{\"label\":\"urgent\",\"reason\":\"Exposed underlayment can lead to water damage; needs prompt attention.\",\"diy_tip\":\"\"}",
+  "parsed": {
+   "diy_tip": "",
+   "label": "urgent",
+   "reason": "Exposed underlayment can lead to water damage; needs prompt attention."
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 615,
+   "output": 29
+  }
+ }
+}

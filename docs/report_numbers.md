@@ -40,6 +40,27 @@ The re-ranker is not in these numbers: the eval scores the fused search, and the
 
 The judge still makes mistakes, and code catches some: in the recordings it cited a missing DIY tip on routine J01 and J04, and code overruled it. It also held J06 back on speculation, so J06 needs a person's release in the demo.
 
+## Course-technique experiments (live, Dec 5; offline only, the app is unchanged)
+
+Recordings in `tests/results/experiment_cache/` (never `cache/`), so both scripts re-run with no key. Total cost $0.02.
+
+**HyDE (Ch. 4), `python tests/eval_hyde.py`, `tests/results/hyde_bge.csv`.** The model writes the profile of the ideal pro, and the app's hybrid search runs on that. Same 33 gold sentences and metrics as Find a Pro above (bge, no trade filter).
+
+| Search text | Top-1 | Hit@5 | MRR |
+|---|---|---|---|
+| Homeowner sentence (today) | 79% | 100% | 0.88 |
+| HyDE profile alone | 94% | 100% | 0.96 |
+| Sentence + profile | 91% | 100% | 0.95 |
+
+- HyDE profile alone: right first pro on 6 more jobs, 1 fewer (G09: it called a garbage disposal an appliance job). Exact McNemar p = 0.13, so with n = 33 this is a promising direction, not a proven gain.
+- It helps most where words don't match: both Spanish sentences (G02, T09: the profile starts with the trade name in English), and T07 "oven won't heat" (rank 5 to 1).
+- Caveat: the prompt lists our six trades, so much of the gain is the model naming the trade. In the app, Snap & Scope already sets the trade before search, so HyDE would mainly help free-text search. One extra model call per search.
+
+**Self-consistency (Ch. 3), `python tests/eval_self_consistency.py`, `tests/results/self_consistency.csv`.** The triage labeler's own request, 1 call at temperature 0 vs majority of 5 at 0.8, on the 27 gold cards the hard rules leave to the model.
+
+- Greedy 27 of 27 correct, voted 27 of 27; 0 unsafe DIY labels; the 5 samples agreed on every card. Voting changes nothing and costs 5 times as much.
+- Finding: the labeler is not where triage goes wrong. All 3 misses on gold cards in the table above (G19, G24, T06) are the judge holding a correct label back and moving it one step safer. The next fix is the judge, not the labeler.
+
 ## Snap & Scope (live, Dec 3, `tests/results/snap_scope_live.csv`)
 
 Trade 24 of 25 dev, 9 of 10 holdout; severity 21 of 25 and 8 of 10; no dangerous job missed. The holdout hazard result is not a clean estimate: the hazard rules were widened after the T03 and T05 misses were known (see `tests/gold_jobs.json`).
