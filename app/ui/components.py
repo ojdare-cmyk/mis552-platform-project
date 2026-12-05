@@ -173,7 +173,10 @@ def job_card(card: JobCard, live: bool | None = None, compact: bool = False) -> 
             c1, c2, c3 = st.columns(3)
             c1.metric("Estimated time", f"{card.est_hours:g} h")
             c2.metric("Parts", len(card.parts), help=", ".join(card.parts) or "none")
-            c3.metric("Job ID", card.job_id)
+            if annotations_on():
+                c3.metric("Job ID", card.job_id)
+            else:
+                c3.metric("Urgency", card.severity.replace("_", " ").capitalize())
             if card.parts:
                 st.caption("Parts: " + ", ".join(card.parts))
 
@@ -183,9 +186,22 @@ def initials(name: str) -> str:
     return "".join(w[0] for w in words[:2]).upper()
 
 
+def stars(rating: float) -> str:
+    """4.6 -> '★★★★★ 4.6' (rounded to the nearest whole star, with the number for precision)."""
+    full = int(round(rating))
+    return "★" * full + "☆" * (5 - full) + f" {rating:.1f}"
+
+
+def pick_pro(job_id: str, pro_id: str) -> None:
+    """'Book this pro': remember the homeowner's pick for this job and open the booking page."""
+    st.session_state.setdefault("picked_pro", {})[job_id] = pro_id
+    st.switch_page("app_pages/booking.py")
+
+
 def pro_card(pro: Pro, why: str, rank: int | None = None, flagged: str | None = None,
-             typical: float | None = None) -> None:
-    """A pro with rating, rate, license badge and a grounded 'why this match' line."""
+             typical: float | None = None, book_for: str | None = None) -> None:
+    """A pro with rating, rate, license badge and a grounded 'why this match' line. book_for=job_id adds a
+    'Book this pro' button that opens the booking page with this pro noted as the homeowner's pick."""
     with st.container(border=True):
         left, mid, right = st.columns([0.9, 5, 1.6], vertical_alignment="center")
         with left:
@@ -193,7 +209,8 @@ def pro_card(pro: Pro, why: str, rank: int | None = None, flagged: str | None = 
         with mid:
             title = f"**{pro.name}**" + (f"  ·  #{rank}" if rank else "")
             st.markdown(title)
-            st.caption(md(f":material/star: {pro.rating}  ·  ${pro.hourly_rate:,.0f}/hr  ·  ZIP {pro.zip_code}  ·  {pro.pro_id}"))
+            meta = f"{stars(pro.rating)}  ·  ${pro.hourly_rate:,.0f}/hr  ·  ZIP {pro.zip_code}"
+            st.caption(md(meta + (f"  ·  {pro.pro_id}" if annotations_on() else "")))
             with st.container(horizontal=True, gap="small"):
                 if pro.licensed_roc:
                     st.badge("ROC licensed", icon=":material/verified:", color="green")
@@ -204,6 +221,10 @@ def pro_card(pro: Pro, why: str, rank: int | None = None, flagged: str | None = 
         with right:
             if typical:
                 st.metric("Typical quote", f"${typical:,.0f}")
+            if book_for:
+                if st.button("Book", key=f"book_{book_for}_{pro.pro_id}", type="primary", width="stretch",
+                             icon=":material/event_available:", help=f"Book {pro.name} with the booking agent"):
+                    pick_pro(book_for, pro.pro_id)
         st.caption(md(f":material/lightbulb: **Why this match:** {clean(why)}"))
 
 

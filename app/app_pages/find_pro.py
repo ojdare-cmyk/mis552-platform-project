@@ -5,8 +5,9 @@ import streamlit as st
 from app.features import find_pro
 from app.features.safety_triage import parse_query
 from app.shared import memory
-from app.ui.components import (chapter_footer, comparables_table, current_job, interactions_row, load_all,
-                               mark_visited, md, memory_store, next_step_link, price_band_chart, pro_card, require_released, safe_md)
+from app.ui.components import (annotations_on, chapter_footer, comparables_table, course_caption, current_job,
+                               interactions_row, label, load_all, mark_visited, md, memory_store, next_step_link,
+                               price_band_chart, pro_card, require_released, safe_md)
 
 PAGE = "app_pages/find_pro.py"
 mark_visited(PAGE)
@@ -14,9 +15,10 @@ jobs, pros, past = load_all()
 card = current_job()
 
 st.title("Find a pro", icon=":material/travel_explore:")
-with st.container(horizontal=True, gap="small"):
-    st.badge("Ch. 4: retrieval and RAG", icon=":material/school:", color="primary")
-    st.badge("Hybrid search: BM25 + embeddings, fused with RRF", icon=":material/join_inner:", color="violet")
+if annotations_on():
+    with st.container(horizontal=True, gap="small"):
+        st.badge("Ch. 4: retrieval and RAG", icon=":material/school:", color="primary")
+        st.badge("Hybrid search: BM25 + embeddings, fused with RRF", icon=":material/join_inner:", color="violet")
 st.caption("Type what you need and the matching pros come back from our data right away, each with the reason it "
            "matched. The price range on the right is built only from similar past Tucson jobs, and every one is cited.")
 interactions_row([(2, "the search is prefilled from the job card"),
@@ -68,16 +70,16 @@ with left:
     results = reranked[:4]
     backend = {"bge": "bge-small embeddings (local)", "tfidf": "TF-IDF + LSA stand-in (embedding model not found)"}
     index = {"faiss": "a FAISS inner-product index", "numpy": "numpy (faiss-cpu not installed)"}
-    st.caption(f"Ranked by BM25 and {backend[find_pro.embed_backend()]} searched with "
-               f"{index[find_pro.dense_index()]}, fused with reciprocal rank fusion, then re-ranked. "
-               "Bios are screened for injection before they are indexed.")
-    st.caption(safe_md(f"Re-rank: {rr_source}"))
+    course_caption(f"Ranked by BM25 and {backend[find_pro.embed_backend()]} searched with "
+                   f"{index[find_pro.dense_index()]}, fused with reciprocal rank fusion, then re-ranked. "
+                   "Bios are screened for injection before they are indexed.")
+    course_caption(safe_md(f"Re-rank: {rr_source}"))
     if not results:
         st.info("No pro matched those words. Try a trade or a fixture, for example 'dishwasher' or 'breaker'.",
                 icon=":material/search_off:")
     for i, m in enumerate(results, 1):
-        pro_card(m.pro, m.why, rank=i, typical=m.pro.hourly_rate * card.est_hours)
-    if results:
+        pro_card(m.pro, m.why, rank=i, typical=m.pro.hourly_rate * card.est_hours, book_for=card.job_id)
+    if results and annotations_on():
         with st.expander("How each retriever ranked them", icon=":material/compare_arrows:"):
             st.dataframe([{"Pro": m.pro.name, "BM25 rank": m.bm25_rank or "no word match",
                            "Embedding rank": m.dense_rank, "Fused score": round(m.score, 4),
@@ -107,10 +109,14 @@ with right:
                            icon=":material/rule:")
             ex = find_pro.explain_range(card, pr, past)
             st.write(safe_md(ex["text"]))
-            st.caption(f"Explanation: {ex['source']}" + (f" ({'; '.join(ex['checks'])})" if ex["checks"] else ""))
+            if ex["checks"]:                       # a failed check is a safeguard: shown in both modes
+                st.caption(f"Explanation: {ex['source']} ({'; '.join(ex['checks'])})")
+            else:
+                course_caption(f"Explanation: {ex['source']}")
         with st.expander(f"Cited comparables ({len(comps)})", icon=":material/format_quote:", expanded=False):
             comparables_table(comps)
-            st.caption("Every number above traces back to one of these rows in data/past_jobs.json.")
+            st.caption(label("Every number above traces back to one of these rows in data/past_jobs.json.",
+                             "Every number above traces back to one of these past Tucson jobs."))
 
 next_step_link(PAGE)
 chapter_footer()
