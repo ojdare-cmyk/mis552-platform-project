@@ -17,9 +17,11 @@ import streamlit as st
 
 from app.shared import auth, budget
 from app.shared.memory import homeowners, state_dir
-from app.ui.components import STEPS, all_jobs, load_all, memory_panel
+from app.ui.components import ANNOTATIONS_KEY, STEPS, all_jobs, annotations_on, label, load_all, memory_panel
 
-st.set_page_config(page_title="FixFair", page_icon=":material/home_repair_service:", layout="wide")
+UI = Path(__file__).resolve().parent / "ui"
+st.set_page_config(page_title="FixFair", page_icon=str(UI / "logo_icon.svg"), layout="wide")
+st.logo(str(UI / "logo.svg"), icon_image=str(UI / "logo_icon.svg"), size="large")
 
 # ---- session state, initialised once, shared by every page ---------------------------------
 jobs, pros, past = load_all()
@@ -31,6 +33,7 @@ st.session_state.setdefault("holds", [])            # mock slot holds (never rea
 st.session_state.setdefault("deals", {})            # job_id -> negotiation result
 st.session_state.setdefault("deposits", [])         # mock deposits, only after a person approves
 st.session_state.setdefault("custom_cards", {})     # job_id -> SnapCard scoped by the user on Snap & scope
+st.session_state.setdefault(ANNOTATIONS_KEY, True)    # course annotations on by default (grading view)
 
 # ---- who is using FixFair (app/shared/auth.py). The homeowner id decides whose memory, hold requests and audit
 # rows every page reads. In guest and login mode it comes only from the session or the identity token, never from
@@ -78,7 +81,6 @@ for (f, *_), pg in zip(STEPS, pages[1:]):     # mark the page being opened now, 
 
 # ---- sidebar: app identity, mode, and the one global choice (which job we are following) ---
 with st.sidebar:
-    st.markdown("## :material/home_repair_service: FixFair")
     st.caption("Tucson home repair, scoped and priced fairly")
     if LIVE:
         spend = budget.status()
@@ -88,6 +90,8 @@ with st.sidebar:
             st.badge("Live mode: key found in environment", icon=":material/bolt:", color="orange")
     else:
         st.badge("Cached demo mode: no API key", icon=":material/cloud_off:", color="gray")
+    st.toggle("Course annotations", key=ANNOTATIONS_KEY, help="On: chapter and interaction badges and technical "
+              "notes for grading. Off: the same app as a homeowner would see it. Safeguards show either way.")
 
     followable = all_jobs()
     st.selectbox(
@@ -114,14 +118,15 @@ with st.sidebar:
             st.button("Log out", icon=":material/logout:", on_click=st.logout, type="tertiary")
     memory_panel()
 
-    st.markdown("**Demo path**")
+    st.markdown(label("**Demo path**", "**Your repair, step by step**"))
     visited = st.session_state.visited
     for f, t, ch, ic in STEPS:
         done = f in visited
-        st.page_link(f, label=f"{ch}  {t}", icon=":material/check_circle:" if done else ic)
+        st.page_link(f, label=label(f"{ch}  {t}", t), icon=":material/check_circle:" if done else ic)
     st.progress(len([s for s in STEPS if s[0] in visited]) / len(STEPS),
                 text=f"{len([s for s in STEPS if s[0] in visited])} of {len(STEPS)} steps visited")
 
-    st.caption("MIS 552 Group 1: Dami, Sruti, Reid, Sharaan. Synthetic data and mock tools only.")
+    if annotations_on():
+        st.caption("MIS 552 Group 1: Dami, Sruti, Reid, Sharaan. Synthetic data and mock tools only.")
 
 nav.run()

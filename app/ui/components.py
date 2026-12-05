@@ -1,4 +1,5 @@
 """Reusable FixFair UI pieces. Native Streamlit only (no custom CSS), so light and dark both work.
+Pages follow the "Course annotations" switch through annotations_on(), course_caption() and label().
 
 Every page uses the same header, the same job card and the same pro card, so the six feature
 owners' work looks like one product (brief section 7: "one design language").
@@ -46,6 +47,28 @@ INTERACTIONS = {
 }
 
 
+# ---- course annotations ------------------------------------------------------------------------
+# The sidebar switch "Course annotations" (on by default). On: chapter badges, interaction badges and technical
+# notes stay visible for grading, as today. Off: the same pages read like a product, for the pitch. Safeguards
+# (redaction notices, judge verdicts, refusals, approval gates) show in both modes.
+ANNOTATIONS_KEY = "course_annotations"
+
+
+def annotations_on() -> bool:
+    return bool(st.session_state.get(ANNOTATIONS_KEY, True))
+
+
+def course_caption(text: str) -> None:
+    """A caption only graders need (chapter, technique, issue numbers). Hidden when annotations are off."""
+    if annotations_on():
+        st.caption(text)
+
+
+def label(course_text: str, product_text: str) -> str:
+    """Pick the wording for the current mode: course_text when annotations are on, product_text when off."""
+    return course_text if annotations_on() else product_text
+
+
 def md(text: str) -> str:
     """Escape dollar signs so Streamlit markdown does not read "$300 to $400" as LaTeX math."""
     return str(text).replace("$", "\\$")
@@ -88,6 +111,9 @@ def page_header(title: str, chapter: str, icon: str, pitch: str, owner_issue: in
                 status: str = "cached") -> None:
     """Title, chapter badge and a one-line explanation of what this page proves."""
     st.title(title, icon=icon)
+    if not annotations_on():
+        st.caption(pitch)
+        return
     with st.container(horizontal=True, gap="small"):
         st.badge(chapter, icon=":material/school:", color="primary")
         if status == "placeholder":
@@ -101,7 +127,9 @@ def page_header(title: str, chapter: str, icon: str, pitch: str, owner_issue: in
 
 
 def interactions_row(items: list[tuple[int, str]]) -> None:
-    """Row of interaction badges with their plain-language meaning."""
+    """Row of interaction badges with their plain-language meaning. Hidden when annotations are off."""
+    if not annotations_on():
+        return
     with st.container(horizontal=True, gap="small"):
         for n, label in items:
             st.badge(f"Interaction {n}: {label}", icon=":material/hub:", color="violet", help=INTERACTIONS[n])
@@ -219,13 +247,15 @@ def next_step_link(current_file: str) -> None:
         if i + 1 < len(STEPS):
             f, t, ch, ic = STEPS[i + 1]
             st.space("small")
-            st.page_link(f, label=f"Next on the demo path: {t} ({ch})", icon=":material/arrow_forward:")
+            st.page_link(f, label=label(f"Next on the demo path: {t} ({ch})", f"Next: {t}"),
+                         icon=":material/arrow_forward:")
         else:
             st.page_link("app_pages/home.py", label="Back to the start", icon=":material/home:")
 
 
 def chapter_footer() -> None:
-    st.caption("Synthetic data, mock tools, no real bookings, messages or payments. MIS 552 Group 1.")
+    st.caption(label("Synthetic data, mock tools, no real bookings, messages or payments. MIS 552 Group 1.",
+                     "Demo data only: no real bookings, messages or payments."))
 
 
 # ---- homeowner memory (app/shared/memory.py) -------------------------------------------------

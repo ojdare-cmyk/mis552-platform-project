@@ -3,6 +3,10 @@
 [server]
 maxUploadSize = 10
 
+# Product look: no Deploy button or developer menu in the top bar.
+[client]
+toolbarMode = "minimal"
+
 # FixFair theme: Tucson desert palette (terracotta, saguaro green, adobe sand, monsoon sky).
 # Light and dark are both defined, so the viewer can switch in Settings.
 # Fonts load from Google Fonts: Fraunces for headings, Inter for body, JetBrains Mono for code.
