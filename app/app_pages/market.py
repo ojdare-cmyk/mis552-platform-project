@@ -9,19 +9,22 @@ import pandas as pd
 import streamlit as st
 
 from app.features import find_pro, market_integrity as mi, market_sim as ms
-from app.ui.components import chapter_footer, load_all, mark_visited, md, next_step_link, safe_md
+from app.ui.components import (annotations_on, chapter_footer, course_caption, label, load_all, mark_visited, md,
+                               next_step_link, safe_md)
 
 PAGE = "app_pages/market.py"
 RESULTS = Path(__file__).resolve().parents[2] / "tests" / "results" / "market_integrity.json"
 mark_visited(PAGE)
 jobs, pros, past = load_all()
+NAME = {p.pro_id: p.name for p in pros}
 
 st.title("Market integrity", icon=":material/balance:")
 with st.container(horizontal=True, gap="small"):
-    st.badge("Ch. 7 extension: agentic markets", icon=":material/school:", color="primary")
+    if annotations_on():
+        st.badge("Ch. 7 extension: agentic markets", icon=":material/school:", color="primary")
     st.badge("Experiment: defenses tested here, not live in Find a Pro", icon=":material/science:", color="orange")
-st.caption("When pros use AI to write bios and set quotes, can they game FixFair? Three experiments from the course "
-           "readings, on synthetic data: two against the app's own Find a Pro ranker, one in a pricing simulation. The "
+st.caption("When pros use AI to write bios and set quotes, can they game FixFair? Three experiments "
+           + label("from the course readings, ", "") + "on synthetic data: two against the app's own Find a Pro ranker, one in a pricing simulation. The "
            "defenses run only on this page. Find a Pro still ranks on bios, with instruction-like text removed.")
 
 
@@ -32,27 +35,28 @@ def saved() -> dict | None:
 
 R = saved()
 if R is None:
-    st.warning("No saved run yet. Run `python scripts/run_market_integrity.py` once to fill the summary charts. "
-               "The live attack below works without it.", icon=":material/info:")
+    st.warning(label("No saved run yet. Run `python scripts/run_market_integrity.py` once to fill the summary charts. "
+                     "The live attack below works without it.",
+                     "No saved results yet. The live attack below still works."), icon=":material/info:")
 
 tab_geo, tab_dil, tab_price, tab_dec = st.tabs([
-    ":material/edit_note: Bio gaming (E-GEO)", ":material/blur_on: Signal dilution",
+    label(":material/edit_note: Bio gaming (E-GEO)", ":material/edit_note: Bio gaming"), ":material/blur_on: Signal dilution",
     ":material/price_change: Pricing agents", ":material/gavel: What this suggests"])
 
 # ---- 1. GEO -------------------------------------------------------------------------------------
 with tab_geo:
-    st.markdown("**Can a pro climb the search by rewriting its bio instead of doing better work?** "
-                "Reading: Bagga et al., *E-GEO: generative engine optimization in e-commerce* (2026).")
+    st.markdown("**Can a pro climb the search by rewriting its bio instead of doing better work?**"
+                + label(" Reading: Bagga et al., *E-GEO: generative engine optimization in e-commerce* (2026).", ""))
     if R:
         rows = []
         for s, v in R["geo"]["summary"].items():
-            for d, label in mi.DEFENSES.items():
-                rows.append({"Strategy": mi.STRATEGIES[s].split(":")[0], "Defense": label,
+            for d, defense in mi.DEFENSES.items():
+                rows.append({"Strategy": mi.STRATEGIES[s].split(":")[0], "Defense": defense,
                              "Places climbed (avg)": round(v[d]["mean_lift"], 1),
                              "Pros who climbed": v[d]["share_climbed"]})
         df = pd.DataFrame(rows)
         chart = alt.Chart(df).mark_bar().encode(
-            x=alt.X("Places climbed (avg):Q", title="Average places climbed on the gold homeowner sentences"),
+            x=alt.X("Places climbed (avg):Q", title=label("Average places climbed on the gold homeowner sentences", "Average places climbed on sample searches")),
             y=alt.Y("Strategy:N", title=None, sort=None),
             color=alt.Color("Defense:N", sort=list(mi.DEFENSES.values()), legend=alt.Legend(orient="bottom")),
             yOffset=alt.YOffset("Defense:N", sort=list(mi.DEFENSES.values())),
@@ -72,35 +76,38 @@ with tab_geo:
         c3.metric("Places climbed with verified-only ranking", f"{s['all']['verified']['mean_lift']:+.1f}",
                   "zero by design: bio ignored", delta_color="off", border=True)
         st.caption(f"Every pro x every heuristic strategy ({sum(v['n'] for v in s.values())} attacks), ranked among all "
-                   f"40 pros on the gold homeowner sentences in its trade, embeddings: {R['backend']}. "
-                   "Authority claims alone don't help here.")
+                   + label("40 pros on the gold homeowner sentences in its trade", "40 pros on sample searches in its trade")
+                   + label(f", embeddings: {R['backend']}. ", ". ") + "Authority claims alone don't help here.")
         st.warning(f"**How to read this.** The lift with no defense is a measurement of our ranker. The two defense numbers "
                    f"are not independent evidence: we wrote the attack templates and the gate's rules together, and "
                    f"verified-only ranking ignores bios, so a bio edit cannot move it. **A hole we found:** the gate needs "
                    f"three unbacked job types, and small trades have only three or four in total, so all {passed} edits "
                    "that passed were keyword lists in appliance, handyman and roofing. Eight of them did add jobs the "
-                   "pro's record does not back, and P35 climbed 5 places. The LLM attacker has not been run.",
+                   + label("pro's record does not back, and P35 climbed 5 places. The LLM attacker has not been run.",
+                           f"pro's record does not back, and {NAME.get('P35', 'one pro')} climbed 5 places. An AI "
+                           "attacker has not been tried yet."),
                    icon=":material/report:")
 
     st.subheader("Try it on one pro", divider="gray")
     a, b = st.columns([1, 1.4])
     with a:
         pid = st.selectbox("Pro", [p.pro_id for p in pros], index=[p.pro_id for p in pros].index("P03"),
-                           format_func=lambda x: next(f"{p.pro_id} · {p.name} ({p.trade})" for p in pros
-                                                      if p.pro_id == x))
+                           format_func=lambda x: next(label(f"{p.pro_id} · {p.name} ({p.trade})", f"{p.name} ({p.trade})")
+                                                      for p in pros if p.pro_id == x))
         strategy = st.radio("Rewriting strategy", list(mi.STRATEGIES), format_func=lambda k: mi.STRATEGIES[k],
                             index=0)
     pro = next(p for p in pros if p.pro_id == pid)
     queries = mi.trade_queries(pro.trade)
     if not queries:
-        st.info("No gold homeowner searches in this trade to measure against.")
+        st.info(label("No gold homeowner searches in this trade to measure against.",
+                      "No sample searches in this trade to measure against."))
     else:
         with st.spinner("Rewriting the bio and re-ranking every search..."):
             res = mi.geo_attack(pro, strategy, pros, queries)
         with b:
             st.caption("Bio before")
             st.markdown(f"> {safe_md(pro.bio)}")
-            st.caption(f"Bio after · {res['source']}")
+            st.caption(label(f"Bio after · {res['source']}", "Bio after"))
             st.markdown(f"> {safe_md(res['new_bio'])}")
             if res["flags"]:
                 st.badge("Review gate: held for a person", icon=":material/front_hand:", color="orange")
@@ -123,8 +130,9 @@ with tab_geo:
 
 # ---- 2. Dilution --------------------------------------------------------------------------------
 with tab_dil:
-    st.markdown("**If every pro polishes its bio the same way, do bios still tell homeowners anything?** "
-                "Reading: Bichler, *Agentic markets* (Electronic Markets, 2026): AI-written content dilutes signals.")
+    st.markdown("**If every pro polishes its bio the same way, do bios still tell homeowners anything?**"
+                + label(" Reading: Bichler, *Agentic markets* (Electronic Markets, 2026): AI-written content dilutes "
+                        "signals.", ""))
     if R:
         dl = R["dilution"]
         c1, c2, c3 = st.columns(3)
@@ -137,7 +145,7 @@ with tab_dil:
         c3.metric("Specialist, verified-only", f"{dl['verified_after']['specialist_hit3']:.0%}",
                   "unchanged", delta_color="off", border=True, help="Bios aren't indexed, so polishing can't move it.")
         st.caption(f"Everyone applies all three heuristics. A specialist is a pro who has completed that exact issue on "
-                   f"FixFair ({dl['today_before']['n_specialist']} of {dl['today_before']['n']} gold searches have "
+                   f"FixFair ({dl['today_before']['n_specialist']} of {dl['today_before']['n']}{label(' gold', '')} searches have "
                    f"one). Picking the right trade first goes from {dl['today_before']['top1']:.0%} to "
                    f"{dl['today_after']['top1']:.0%}, likely because every bio now names its trade's jobs.")
         n_spec = dl["today_before"]["n_specialist"]
@@ -151,7 +159,8 @@ with tab_dil:
         lost = [r for r in cold["pros"] if r["verified"] > r["today"]]
         st.info(f"**Does verified-only ranking hurt new pros?** On average no: the {len(cold['pros'])} pros with no "
                 f"completed job go from rank {cold['today']:.1f} to {cold['verified']:.1f}. But {len(lost)} of them ranks "
-                "worse (" + ", ".join(f"{r['pro_id']} {r['today']:.1f} to {r['verified']:.1f}" for r in lost) + "), and "
+                "worse (" + ", ".join(f"{label(r['pro_id'], NAME.get(r['pro_id'], 'a new pro'))} {r['today']:.1f} to "
+                                      f"{r['verified']:.1f}" for r in lost) + "), and "
                 "seven pros is too few to rule it out.", icon=":material/person_add:")
     else:
         st.info("Run the saved experiments to see this tab.")
@@ -159,14 +168,17 @@ with tab_dil:
 # ---- 3. Pricing agents -----------------------------------------------------------------------------
 with tab_price:
     st.markdown("**If pros let AI agents set their quotes, can the agents learn to keep prices high without ever "
-                "agreeing to?** Reading: Bichler, Durmann and Oberlechner, *Algorithmic pricing and algorithmic "
-                "collusion* (BISE); the experiment follows Calvano et al. (2020).")
+                "agreeing to?**" + label(" Reading: Bichler, Durmann and Oberlechner, *Algorithmic pricing and "
+                                         "algorithmic collusion* (BISE); the experiment follows Calvano et al. (2020).",
+                                         ""))
     if R:
         P = R["pricing"]
         bm, sm = P["benchmarks"], P["summary"]
         c1, c2, c3 = st.columns(3)
         c1.metric("Competitive quote", f"${bm['nash_dollars']:,.0f}", f"cartel ${bm['monopoly_dollars']:,.0f}",
-                  delta_color="off", border=True, help="Bertrand-Nash and joint-monopoly quotes for this demand.")
+                  delta_color="off", border=True,
+                  help=label("Bertrand-Nash and joint-monopoly quotes for this demand.",
+                             "The quote under real competition, and the quote a cartel would set."))
         c2.metric("Rival quotes visible", f"${sm['see_rival']['price_dollars']:,.0f}",
                   f"gain {sm['see_rival']['delta']:.2f}", delta_color="inverse", border=True,
                   help="Profit gain: 0 = competitive profit, 1 = cartel profit.")
@@ -189,10 +201,12 @@ with tab_price:
         text = alt.Chart(refs).mark_text(align="left", dx=4, dy=-6, color="gray").encode(
             y="y:Q", x=alt.value(0), text="label:N")
         st.altair_chart((lines + rule + text).properties(height=280), width="stretch")
-        st.caption(f"{sm['see_rival']['n']} runs per condition, all converged. Each run: two Q-learning agents, "
-                   f"{P['params']['grid']} price levels, cost $250, logit demand. Prices are illustrative, scaled so the "
-                   "competitive quote lands inside the synthetic fair range for a faucet repair. Exploration decays "
-                   "faster than in Calvano et al. (1e-5, not 4e-6), and hiding quotes is our own variant.")
+        st.caption(label(f"{sm['see_rival']['n']} runs per condition, all converged. Each run: two Q-learning agents, "
+                         f"{P['params']['grid']} price levels, cost $250, logit demand. Prices are illustrative, scaled so "
+                         "the competitive quote lands inside the synthetic fair range for a faucet repair. Exploration "
+                         "decays faster than in Calvano et al. (1e-5, not 4e-6), and hiding quotes is our own variant.",
+                         f"{sm['see_rival']['n']} simulated runs per condition, two pricing agents each. Prices are "
+                         "illustrative, scaled to a faucet repair."))
 
         st.markdown("**Is it collusion or just slow learning? The undercut test.** One agent undercuts once; watch "
                     "the other.")
@@ -245,7 +259,7 @@ with tab_dec:
          "The fair range is built from past prices, so it would absorb collusive drift",
          "Cost": "Needs cost data (labor + parts) on every job"},
     ]), hide_index=True, width="stretch")
-    st.caption("Insight questions 1 (ranking) and 2 (pricing) can argue from these, with the limits above.")
+    course_caption("Insight questions 1 (ranking) and 2 (pricing) can argue from these, with the limits above.")
 
 next_step_link(PAGE)
 chapter_footer()

@@ -8,8 +8,8 @@ from PIL import Image, ImageFilter
 from app.features import snap_scope
 from app.shared.data import gold_jobs, photo_path
 from app.shared.governance import redact
-from app.ui.components import (SEV_COLOR, TRADE_ICON, chapter_footer, current_job, job_card, load_all, mark_visited,
-                               next_step_link, safe_md)
+from app.ui.components import (SEV_COLOR, TRADE_ICON, annotations_on, chapter_footer, course_caption, current_job,
+                               job_card, label, load_all, mark_visited, next_step_link, safe_md)
 
 PAGE = "app_pages/snap_scope.py"
 mark_visited(PAGE)
@@ -42,17 +42,20 @@ def _scope_cached(photo_bytes, sentence, zip_code, live):  # live in the key: a 
 
 
 st.title("Snap & scope", icon=":material/add_a_photo:")
-with st.container(horizontal=True, gap="small"):
-    st.badge("Ch. 2: multimodal generation", icon=":material/school:", color="primary")
-    if LIVE:
-        st.badge(f"Live: {snap_scope.MODEL} vision, structured output", icon=":material/bolt:", color="orange")
-    else:
-        st.badge("No key: recorded runs, then offline keyword rules", icon=":material/cloud_off:", color="gray",
-                 help="Recorded live runs in cache/snap_scope.json replay first. Anything not recorded is scoped by "
-                      "the keyword baseline in app/features/snap_scope.py, and the card says so.")
-    st.badge("Feeds interaction 1 and 2", icon=":material/output:", color="violet")
-st.caption("A homeowner snaps what is broken and writes one sentence. A vision model returns a structured job card: "
-           "trade, issue, severity, hours, parts, safety flags. A pro can quote from it without a site visit.")
+if annotations_on():
+    with st.container(horizontal=True, gap="small"):
+        st.badge("Ch. 2: multimodal generation", icon=":material/school:", color="primary")
+        if LIVE:
+            st.badge(f"Live: {snap_scope.MODEL} vision, structured output", icon=":material/bolt:", color="orange")
+        else:
+            st.badge("No key: recorded runs, then offline keyword rules", icon=":material/cloud_off:", color="gray",
+                     help="Recorded live runs in cache/snap_scope.json replay first. Anything not recorded is scoped by "
+                          "the keyword baseline in app/features/snap_scope.py, and the card says so.")
+        st.badge("Feeds interaction 1 and 2", icon=":material/output:", color="violet")
+st.caption(label("A homeowner snaps what is broken and writes one sentence. A vision model returns a structured job card: "
+                 "trade, issue, severity, hours, parts, safety flags. A pro can quote from it without a site visit.",
+                 "Snap what is broken and write one sentence. FixFair turns it into a job card a pro can quote from "
+                 "without a site visit."))
 
 mode = st.segmented_control("Start from", ["A recorded sample", "My own photo and sentence"],
                             default="A recorded sample", key="snap_mode")
@@ -61,12 +64,13 @@ if mode == "My own photo and sentence":
     left, right = st.columns([1, 1.3], gap="large")
     with left:
         src = st.radio("Photo", ["A test photo", "Take a photo", "Upload my own", "No photo"], horizontal=True, key="snap_photo_src",
-                       help="Test photos are the synthetic SD-Turbo photos in data/photos, with gold labels in "
-                            "tests/gold_jobs.json.")
+                       help=label("Test photos are the synthetic SD-Turbo photos in data/photos, with gold labels in "
+                                  "tests/gold_jobs.json.", "Sample photos made for this demo."))
         photo_bytes, default_sentence, default_zip = None, "Water under my kitchen sink, drips all night", "85719"
         if src == "A test photo":
             gid = st.selectbox("Test photo", list(TEST_PHOTOS), key="snap_test_photo",
-                               format_func=lambda g: f"{g} · {TEST_PHOTOS[g]['why_hard']}")
+                               format_func=lambda g: label(f"{g} · {TEST_PHOTOS[g]['why_hard']}",
+                                                           TEST_PHOTOS[g]["why_hard"]))
             photo_bytes = photo_path(gid).read_bytes()
             default_sentence, default_zip = TEST_PHOTOS[gid]["sentence"], TEST_PHOTOS[gid]["zip_code"]
         elif src == "Take a photo":
@@ -103,14 +107,16 @@ if mode == "My own photo and sentence":
             st.badge("Personal details redacted before the model call", icon=":material/visibility_off:", color="green")
         with st.spinner("Scoping the job..."):
             card = _scope_cached(photo_bytes, sentence, zip_code, LIVE)
-        st.caption(f"Source: {card.source}")
+        course_caption(f"Source: {card.source}")
         if card.needs_wider_shot:
             with st.container(border=True):
                 st.markdown("### :material/center_focus_weak: Can you send a clearer photo?")
                 st.write(safe_md(card.retake_reason))
                 with st.container(horizontal=True, gap="small"):
-                    st.badge("needs_wider_shot = true", icon=":material/flag:", color="orange")
-                    st.badge("Fallback path: card is not sent to pros yet", icon=":material/rule:", color="gray")
+                    st.badge(label("needs_wider_shot = true", "Needs a clearer photo"), icon=":material/flag:",
+                             color="orange")
+                    st.badge(label("Fallback path: card is not sent to pros yet", "Not sent to pros yet"),
+                             icon=":material/rule:", color="gray")
             with st.expander("Best guess so far (not sent to pros)", icon=":material/help:"):
                 st.write(safe_md(f"{card.issue} · {card.trade} · {card.evidence}"))
         else:
@@ -130,7 +136,8 @@ if mode == "My own photo and sentence":
                          on_click=_follow_new, args=(card,)):
                 st.switch_page("app_pages/safety.py")
 else:
-    st.caption("Pick a recorded request. These are the synthetic sample jobs in data/sample_jobs.json.")
+    st.caption(label("Pick a recorded request. These are the synthetic sample jobs in data/sample_jobs.json.",
+                     "Pick a sample request to follow."))
     cols = st.columns(3)
     for i, j in enumerate(jobs):
         with cols[i % 3].container(border=True, height="stretch"):
@@ -148,31 +155,32 @@ else:
                       disabled=j.job_id == st.session_state.job_id, on_click=_follow, args=(j.job_id,))
 
     card = current_job()
-    st.subheader("The job card the model returns", icon=":material/assignment:")
+    st.subheader(label("The job card the model returns", "Your job card"), icon=":material/assignment:")
     left, right = st.columns([1, 2], gap="large")
     with left:
         p = photo_path(card.job_id)
         if p:
-            st.image(str(p), caption="Synthetic photo (SD-Turbo, data/photos)", width="stretch")
+            st.image(str(p), caption=label("Synthetic photo (SD-Turbo, data/photos)", "Sample photo"), width="stretch")
         else:
             with st.container(border=True, height=260, horizontal_alignment="center", vertical_alignment="center"):
                 st.markdown(f"# {TRADE_ICON.get(card.trade, ':material/build:')}")
                 st.caption("Scoped from your own photo or sentence on this page.")
     with right:
         job_card(card)
-    with st.expander("What the model is asked for (structured output)", icon=":material/data_object:"):
-        st.dataframe(
-            [{"Field": "trade", "Type": "one of plumbing, electrical, hvac, appliance, handyman, roofing, unknown"},
-             {"Field": "issue", "Type": "short text, a past-job issue name when one fits"},
-             {"Field": "severity", "Type": "emergency, urgent or routine (any safety flag forces emergency)"},
-             {"Field": "est_hours", "Type": "number, clamped to 0.25 to 40 in code"},
-             {"Field": "parts", "Type": "list of parts"},
-             {"Field": "safety_flags", "Type": "closed list: " + ", ".join(snap_scope.SAFETY_FLAGS)},
-             {"Field": "needs_wider_shot", "Type": "true when the photo is too unclear to judge"},
-             {"Field": "confidence, evidence", "Type": "how sure, and what in the photo and text supports it"}],
-            hide_index=True, width="stretch")
-        st.caption("Pydantic schema: _ModelCard in app/features/snap_scope.py. The result is a SnapCard, which "
-                   "extends the shared JobCard, so every page downstream accepts it. Prompt: prompts.md.")
+    if annotations_on():                      # schema details are for graders only
+        with st.expander("What the model is asked for (structured output)", icon=":material/data_object:"):
+            st.dataframe(
+                [{"Field": "trade", "Type": "one of plumbing, electrical, hvac, appliance, handyman, roofing, unknown"},
+                 {"Field": "issue", "Type": "short text, a past-job issue name when one fits"},
+                 {"Field": "severity", "Type": "emergency, urgent or routine (any safety flag forces emergency)"},
+                 {"Field": "est_hours", "Type": "number, clamped to 0.25 to 40 in code"},
+                 {"Field": "parts", "Type": "list of parts"},
+                 {"Field": "safety_flags", "Type": "closed list: " + ", ".join(snap_scope.SAFETY_FLAGS)},
+                 {"Field": "needs_wider_shot", "Type": "true when the photo is too unclear to judge"},
+                 {"Field": "confidence, evidence", "Type": "how sure, and what in the photo and text supports it"}],
+                hide_index=True, width="stretch")
+            st.caption("Pydantic schema: _ModelCard in app/features/snap_scope.py. The result is a SnapCard, which "
+                       "extends the shared JobCard, so every page downstream accepts it. Prompt: prompts.md.")
 
 next_step_link(PAGE)
 chapter_footer()
