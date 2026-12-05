@@ -68,3 +68,46 @@ def test_safeguards_still_show_with_annotations_off():
     finally:
         safety_triage.triage = real
     assert any("Held back" in w.value for w in at.warning)
+
+
+# ---- Reid's pages (home, find_pro, booking) ---------------------------------------------------------
+@pytest.mark.parametrize("page", ["app_pages/home.py", "app_pages/find_pro.py", "app_pages/booking.py"])
+def test_core_pages_off_show_no_course_wording(page):
+    at = run(page, annotations=False)
+    out = text(at)
+    for word in ("school: Ch.", "Ch. 2", "Ch. 4", "Ch. 5", "BM25", "RRF", "FAISS", "ReAct", "data/", "app/shared",
+                 "Chapter 5", "team draft"):
+        assert word not in out, (page, word)
+
+
+@pytest.mark.parametrize("page", ["app_pages/home.py", "app_pages/find_pro.py", "app_pages/booking.py"])
+def test_core_pages_on_keep_the_grading_view(page):
+    out = text(run(page))
+    assert "school: Ch." in out or page.endswith("home.py") and "Ch. 2" in out
+
+
+def test_pro_cards_show_stars_and_hide_ids_when_off():
+    out = text(run("app_pages/find_pro.py", annotations=False))
+    import re
+    assert "★" in out and not re.search(r"·\s+P\d\d", out)
+    assert re.search(r"·\s+P\d\d", text(run("app_pages/find_pro.py")))
+
+
+def test_book_this_pro_opens_booking_with_the_pick():
+    at = run("app_pages/find_pro.py", annotations=False)
+    books = [b for b in at.button if b.label == "Book"]
+    assert len(books) >= 3
+    books[0].click().run()
+    assert not at.exception
+    picked = at.session_state["picked_pro"][at.session_state["job_id"]]
+    assert any("Your pick from Find a pro" in i.value for i in at.info), picked
+
+
+def test_booking_trace_uses_plain_labels_when_off_and_keeps_tool_names():
+    at = run("app_pages/booking.py", annotations=False)
+    next(b for b in at.button if b.label == "Approve plan").click().run()
+    out = text(at)
+    assert "**Why.**" in out and "**Thought.**" not in out and "`search_pros`" in out
+    on = run("app_pages/booking.py")
+    next(b for b in on.button if b.label == "Approve plan").click().run()
+    assert "**Thought.**" in text(on)
