@@ -1,7 +1,7 @@
 """Quote Negotiation (Ch. 6, issue #4): a homeowner agent and a pro agent trade offers over one shared Deal.
 
 negotiate(deal, price_anchor, rounds, ...) -> list of chat turns
-    {"round", "side": homeowner | pro | system, "text", "price", "agreed"?, "guardrail"?, "source"}
+    {"round", "side": homeowner | pro | system, "text", "price", "agreed"?, "guardrail"?, "overridden"?, "words_disagree"?, "source"}
 
 How a round works:
 1. The homeowner agent sees the job, the shared deal and the transcript so far, plus its own private limit
@@ -102,6 +102,29 @@ def _clamp(side: str, price: float, last_mine: float | None, limit: float) -> tu
     return p, "; ".join(notes)
 
 
+def _explain(side: str, own: int, final: int, theirs: float | None, cap: float, *, refused: bool,
+             crossed: bool) -> tuple[str, bool] | None:
+    """A plain sentence for the chat when code changed an agent's move, and whether the agent's own words now
+    disagree with the real price (then the page strikes them). None when the move stood as the agent made it."""
+    pro = side == "pro"
+    word = "below the pro's floor" if pro else "above the homeowner's limit"
+    if crossed and own != final:
+        if pro:
+            return (f"Code changed this move. The agent offered ${own:,}, less than the homeowner was already "
+                    f"offering, so the deal settles at the homeowner's ${final:,}.", True)
+        return (f"Code changed this move. The agent offered ${own:,}, more than the pro was asking, so the deal "
+                f"settles at the pro's ${final:,}. The homeowner pays ${final:,}, not ${own:,}.", True)
+    if refused:
+        if own != final:                      # its words name the refused price
+            return (f"Code changed this move. The agent wrote that it accepts ${theirs:,.0f}, but that is {word} "
+                    f"(${cap:,.0f}), so its real offer is ${final:,}.", True)
+        return (f"The agent also marked this as accepting ${theirs:,.0f}, which is {word} (${cap:,.0f}). Code "
+                f"ignored that, so this stands as a counteroffer at ${final:,}.", False)
+    if own != final and not crossed:          # clamped to its own limit or its last offer
+        return f"Code changed this move. The agent offered ${own:,}; code made it ${final:,}.", True
+    return None
+
+
 def _context(deal: Deal, card: JobCard | None, pro: Pro | None):
     from app.shared import data
 
@@ -179,6 +202,10 @@ def negotiate(deal: Deal, price_anchor: float, rounds: int = ROUNDS, *, ceiling:
                         turn.update(price=last[other], agreed=True)
                         turn["guardrail"] = "; ".join(filter(None, [note, "offers crossed: settled at the "
                                                                            "other side's standing price"]))
+                    why = _explain(side, round(move["price"]), turn["price"], theirs, caps[side],
+                                   refused=bool(move["accept"] and theirs is not None), crossed=crossed)
+                    if why:
+                        turn["overridden"], turn["words_disagree"] = why
                 last[side] = turn["price"]
                 turns.append(turn)
                 if turn.get("agreed"):

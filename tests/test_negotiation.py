@@ -172,6 +172,66 @@ def test_pro_cannot_accept_below_its_floor(monkeypatch):
     assert not any(t.get("agreed") for t in turns) and turns[1]["price"] == floor
 
 
+def test_a_refused_accept_says_so_and_keeps_the_agents_words(monkeypatch):
+    """The pro writes 'I agree to $X' below its floor: the turn carries a plain note with the real offer, so the chat
+    does not show one price in words and another in the badge. The words stay as written for the other agent, so
+    the recorded requests (and the cached demo) do not change."""
+    card, pro, deal = setup()
+    limit, floor = negotiation.limits(card, pro, 320, 346)
+    sent = fake_calls(monkeypatch, {"negotiation_homeowner": [move("open", floor - 4), move("ok", floor, accept=True)],
+                                    "negotiation_pro": [move("I can agree to that!", floor - 4, accept=True)]})
+    turns = run(deal, card, pro, low=320, high=346, rounds=2)
+    pro_turn = turns[1]
+    assert pro_turn["price"] == floor and not pro_turn.get("agreed")
+    assert f"accepts ${floor - 4:,}" in pro_turn["overridden"] and f"real offer is ${floor:,}" in pro_turn["overridden"]
+    assert pro_turn["text"] == "I can agree to that!"
+    assert sent[-1][0] == "negotiation_homeowner" and "I can agree to that!" in sent[-1][1][1]["content"]
+    assert not any(t.get("overridden") for t in turns if t is not pro_turn)
+
+
+@pytest.mark.parametrize("theirs", [347, 5000])
+def test_a_refused_homeowner_accept_is_explained_too(monkeypatch, theirs):
+    card, pro, deal = setup()
+    limit, floor = negotiation.limits(card, pro, 320, 346)
+    fake_calls(monkeypatch, {"negotiation_homeowner": [move("open", floor), move("Deal!", theirs, accept=True)],
+                             "negotiation_pro": [move("mine", theirs), move("no", theirs)]})
+    turns = run(deal, card, pro, low=320, high=346, rounds=2)
+    assert "above the homeowner's limit" in turns[2]["overridden"] and f"${limit:,}" in turns[2]["overridden"]
+
+
+def test_an_accept_flag_on_a_counter_is_explained_without_striking_the_words(monkeypatch):
+    """Seen live: the pro's words counter at its floor but it also sets accept. Its words are right, so they stay."""
+    card, pro, deal = setup()
+    limit, floor = negotiation.limits(card, pro, 320, 346)
+    fake_calls(monkeypatch, {"negotiation_homeowner": [move("open", floor - 8)],
+                             "negotiation_pro": [move(f"I can do {floor}.", floor, accept=True)]})
+    turns = run(deal, card, pro, low=320, high=346, rounds=1)
+    t = turns[1]
+    assert t["price"] == floor and t["words_disagree"] is False
+    assert f"accepting ${floor - 8:,}" in t["overridden"] and "counteroffer" in t["overridden"]
+
+
+def test_a_homeowner_offer_above_the_ask_settles_at_the_ask_and_says_so(monkeypatch):
+    """Seen live: the homeowner agent offered more than the pro was asking. Code settles at the ask."""
+    card, pro, deal = setup()
+    limit, floor = negotiation.limits(card, pro, 320, 346)
+    fake_calls(monkeypatch, {"negotiation_homeowner": [move("open", floor - 8), move("ok, more", floor + 2)],
+                             "negotiation_pro": [move("my floor", floor)]})
+    turns = run(deal, card, pro, low=320, high=346, rounds=2)
+    t = turns[2]
+    assert t["agreed"] and t["price"] == floor and t["words_disagree"] is True
+    assert f"offered ${floor + 2:,}" in t["overridden"] and f"pays ${floor:,}, not ${floor + 2:,}" in t["overridden"]
+
+
+def test_moves_that_stand_get_no_note(monkeypatch):
+    card, pro, deal = setup()
+    limit, floor = negotiation.limits(card, pro, 320, 346)
+    fake_calls(monkeypatch, {"negotiation_homeowner": [move("open", floor - 8), move("deal", floor, accept=True)],
+                             "negotiation_pro": [move("counter", floor + 6), move("no", floor)]})
+    turns = run(deal, card, pro, low=320, high=346, rounds=3)
+    assert not any(t.get("overridden") for t in turns)
+
+
 def test_an_accept_exactly_at_the_limit_still_closes(monkeypatch):
     card, pro, deal = setup()
     limit, floor = negotiation.limits(card, pro, 320, 346)
