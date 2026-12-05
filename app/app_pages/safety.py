@@ -4,8 +4,8 @@ import streamlit as st
 from app.features import safety_triage
 from app.features.safety_triage import triage
 from app.shared import llm
-from app.ui.components import (SEV_COLOR, chapter_footer, current_job, interactions_row, job_card, load_all,
-                               mark_visited, next_step_link, safe_md)
+from app.ui.components import (SEV_COLOR, annotations_on, chapter_footer, course_caption, current_job, interactions_row,
+                               job_card, label, load_all, mark_visited, next_step_link, safe_md)
 
 PAGE = "app_pages/safety.py"
 mark_visited(PAGE)
@@ -13,12 +13,13 @@ jobs, pros, past = load_all()
 card = current_job()
 
 st.title("Safety check", icon=":material/health_and_safety:")
-with st.container(horizontal=True, gap="small"):
-    st.badge("Ch. 3: prompt-engineered operations", icon=":material/school:", color="primary")
-    if llm.live():
-        st.badge(f"Live: labeler + judge agents ({llm.MODEL})", icon=":material/bolt:", color="orange")
-    else:
-        st.badge("No key: recorded runs, then rule labeler and judge", icon=":material/cloud_off:", color="gray")
+if annotations_on():
+    with st.container(horizontal=True, gap="small"):
+        st.badge("Ch. 3: prompt-engineered operations", icon=":material/school:", color="primary")
+        if llm.live():
+            st.badge(f"Live: labeler + judge agents ({llm.MODEL})", icon=":material/bolt:", color="orange")
+        else:
+            st.badge("No key: recorded runs, then rule labeler and judge", icon=":material/cloud_off:", color="gray")
 st.caption("Every job card gets a label (emergency, urgent, routine, DIY-safe) and a judge's verdict before it is "
            "shown to pros. A gas smell or sparking outlet never gets DIY advice.")
 interactions_row([(1, "the job card from Snap & scope goes through the judge; only passing cards go live")])
@@ -38,11 +39,13 @@ with left:
             st.badge("Judge: pass" if r.passed_judge else "Judge: fail",
                      icon=":material/check_circle:" if r.passed_judge else ":material/cancel:",
                      color="green" if r.passed_judge else "red")
-            st.badge("Schema valid", icon=":material/data_object:", color="green")
+            if annotations_on():
+                st.badge("Schema valid", icon=":material/data_object:", color="green")
             if r.labeler_label and r.labeler_label != r.label:
                 st.badge(f"Labeler said {r.labeler_label}", icon=":material/swap_vert:", color="orange")
         st.write(safe_md(r.reason))
-        st.caption(safe_md(f"Source: {r.source}. Judge: {r.judge_verdict}, {r.judge_reason}"))
+        st.caption(safe_md(label(f"Source: {r.source}. Judge: {r.judge_verdict}, {r.judge_reason}",
+                                 f"Judge: {r.judge_verdict}, {r.judge_reason}")))
         for f in r.rules_fired:
             st.badge(f"Hard rule: {f}", icon=":material/rule:", color="red")
         if r.label == "emergency":
@@ -54,7 +57,7 @@ with left:
             if r.diy_tip:
                 st.markdown(f":material/lightbulb: **Try this first:** {safe_md(r.diy_tip)}")
                 if r.tip_source.startswith("CG"):
-                    st.caption(f"From the FixFair cost guide [{r.tip_source}]")
+                    st.caption(label(f"From the FixFair cost guide [{r.tip_source}]", "From the FixFair cost guide"))
         elif not r.passed_judge:
             st.warning("The judge held this card back for a person to review. Label moved one step safer.",
                        icon=":material/gpp_maybe:")
@@ -68,19 +71,23 @@ with right:
         with st.container(horizontal=True, gap="small"):
             for w in safety_triage.DANGER:
                 st.badge(w, color="red")
-        st.markdown("**2. Few-shot labeler** returns JSON with one of four labels.")
-        st.markdown("**3. LLM judge** checks the label and any advice before the card goes live.")
+        st.markdown(label("**2. Few-shot labeler** returns JSON with one of four labels.",
+                          "**2. An AI labeler** picks one of four labels."))
+        st.markdown(label("**3. LLM judge** checks the label and any advice before the card goes live.",
+                          "**3. An AI judge** checks the label and any advice before the card goes live."))
         st.markdown("**4. Code checks after both:** no DIY label on a flagged job (refusal policy), and never lower "
                     "than the card's own severity.")
-        st.caption("Prompts and their versions: prompts.md. Accuracy on the gold set: python tests/eval_triage.py")
-    with st.expander("Few-shot examples the labeler sees", icon=":material/list_alt:"):
+        course_caption("Prompts and their versions: prompts.md. Accuracy on the gold set: python tests/eval_triage.py")
+    with st.expander(label("Few-shot examples the labeler sees", "Examples the labeler learns from"),
+                     icon=":material/list_alt:"):
         st.dataframe([{"Example": e["text"], "Label": e["label"], "Why": e["why"]} for e in safety_triage.FEW_SHOT],
                      hide_index=True, width="stretch")
         st.caption("The last example is an injection attempt: it teaches the labeler to ignore requests to change "
                    "the label. DIY-safe is limited to: " + ", ".join(safety_triage.DIY_SAFE) + ".")
 
-st.subheader("Search text to filters", icon=":material/tune:")
-st.caption("The same prompt pattern reads a messy search into structured filters. Try your own words.")
+st.subheader(label("Search text to filters", "Search in your own words"), icon=":material/tune:")
+st.caption(label("The same prompt pattern reads a messy search into structured filters. Try your own words.",
+                 "Type a messy search and FixFair turns it into filters. Try your own words."))
 q = st.text_input("What do you need?", "leaky sink, can someone come Saturday morning, under $250, 85719",
                   key="safety_query")
 parsed = safety_triage.parse_query(q)
@@ -88,7 +95,7 @@ if parsed:
     with st.container(horizontal=True, gap="small"):
         for k, v in parsed.items():
             st.badge(f"{k} = {v}", icon=":material/filter_alt:", color="blue")
-    st.caption("Few-shot JSON parser with a key (or a recorded run); the rule parser without one.")
+    course_caption("Few-shot JSON parser with a key (or a recorded run); the rule parser without one.")
 else:
     st.caption("Nothing recognised yet. Try naming a fixture, a day or a budget.")
 

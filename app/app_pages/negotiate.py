@@ -9,8 +9,8 @@ from app.features.find_pro import search_pros
 from app.shared.governance import LICENSE_LIMIT, license_check
 from app.shared.schemas import Deal
 from app.ui import demo_runs
-from app.ui.components import (chapter_footer, current_job, interactions_row, load_all, mark_visited, md,
-                               memory_store, next_step_link, require_released, safe_md)
+from app.ui.components import (annotations_on, chapter_footer, course_caption, current_job, interactions_row, label,
+                               load_all, mark_visited, md, memory_store, next_step_link, require_released, safe_md)
 
 PAGE = "app_pages/negotiate.py"
 mark_visited(PAGE)
@@ -19,11 +19,15 @@ card = current_job()
 st.session_state.setdefault("neg_log", [])
 
 st.title("Negotiate", icon=":material/handshake:")
-with st.container(horizontal=True, gap="small"):
-    st.badge("Ch. 6: multi-agent, two sides", icon=":material/school:", color="primary")
-    st.badge("Two LLM agents, code guardrails", icon=":material/smart_toy:", color="violet")
-st.caption("Two agents with their own system prompts, one for the homeowner and one for the pro, trade offers over "
-           "one shared deal. Code, not the agents, checks the Arizona license rule. Then a person approves the deposit.")
+if annotations_on():
+    with st.container(horizontal=True, gap="small"):
+        st.badge("Ch. 6: multi-agent, two sides", icon=":material/school:", color="primary")
+        st.badge("Two LLM agents, code guardrails", icon=":material/smart_toy:", color="violet")
+st.caption(label("Two agents with their own system prompts, one for the homeowner and one for the pro, trade offers over "
+                 "one shared deal. Code, not the agents, checks the Arizona license rule. Then a person approves the "
+                 "deposit.",
+                 "One AI agent works for you and one for the pro. They trade offers on one shared deal. FixFair checks "
+                 "the Arizona license rule, then you approve the deposit."))
 interactions_row([(4, "the fair price range opens the bidding; the agreed price goes through the license gate"),
                   (5, "your remembered budget caps the homeowner agent; an approved deposit is saved to memory")])
 mem = memory_store()
@@ -49,12 +53,14 @@ tab_deal, tab_monitor = st.tabs([":material/forum: Negotiation", ":material/moni
 with tab_deal:
     c1, c2, c3 = st.columns([2, 1, 1], vertical_alignment="bottom")
     c1.selectbox("Pro", [p.pro_id for p in trade_pros], key=pro_key,
-                 format_func=lambda pid: next(f"{p.name} ({pid}) · "
+                 format_func=lambda pid: next(f"{p.name}{label(f' ({pid})', '')} · "
                                               f"{'ROC licensed' if p.licensed_roc else 'no ROC license'} · {p.rating}"
                                               for p in trade_pros if p.pro_id == pid))
-    rounds = c2.number_input("Round cap", 2, 6, 4, key="round_cap", help="Hard cap on the agent loop.")
-    c3.caption(md(f"Opening anchor: **${low:,.0f} to ${high:,.0f}**, from {anchor_src} "
-                  + ", ".join(f"[{c}]" for c in comp_ids[:4]) + ("..." if len(comp_ids) > 4 else "")) if high else
+    rounds = c2.number_input("Round cap", 2, 6, 4, key="round_cap",
+                             help=label("Hard cap on the agent loop.", "The most rounds the agents can go."))
+    c3.caption(md(label(f"Opening anchor: **${low:,.0f} to ${high:,.0f}**, from {anchor_src} "
+                        + ", ".join(f"[{c}]" for c in comp_ids[:4]) + ("..." if len(comp_ids) > 4 else ""),
+                        f"Opening anchor: **${low:,.0f} to ${high:,.0f}**, from the fair price range")) if high else
                "No close past job, so there is no fair range to anchor on.")
     pro = next(p for p in trade_pros if p.pro_id == st.session_state[pro_key])
     if held and held["pro_id"] == pro.pro_id:
@@ -71,7 +77,7 @@ with tab_deal:
                                        when=held["slot"] if held else "to agree"), price_anchor=low,
                                   rounds=int(rounds), ceiling=high, card=card, pro=pro, comps=comp_ids,
                                   budget=budget)
-    st.caption(f"Source: {turns[0].get('source', 'scripted replay')}")
+    course_caption(f"Source: {turns[0].get('source', 'scripted replay')}")
 
     agreed = next((t for t in turns if t.get("agreed")), None)
     final_price = agreed["price"] if agreed else None
@@ -132,7 +138,8 @@ with tab_deal:
     st.subheader("Before any money moves", icon=":material/verified_user:")
     g1, g2 = st.columns(2, gap="large")
     with g1, st.container(border=True, height="stretch"):
-        st.markdown("**Gate 1: Arizona license rule** (code check, A.R.S. 32-1121)")
+        st.markdown(label("**Gate 1: Arizona license rule** (code check, A.R.S. 32-1121)",
+                          "**Gate 1: Arizona license rule** (A.R.S. 32-1121)"))
         if not final_price:
             st.badge("Not reached: no agreed price", color="gray")
             ok = False
@@ -158,7 +165,8 @@ with tab_deal:
         if paid:
             st.success(md(f"Mock deposit of ${paid['amount']:,} recorded for {pro.name}. No real money moved."),
                        icon=":material/receipt_long:")
-            st.caption(md(f"Deal: ${paid['price']:,}  ·  approved_by_human = True"))
+            st.caption(md(label(f"Deal: ${paid['price']:,}  ·  approved_by_human = True",
+                                f"Deal: ${paid['price']:,}  ·  approved by you")))
         elif not ok:
             st.caption("Opens once a deal exists and passes the license rule.")
             st.button("Approve mock deposit", icon=":material/lock:", disabled=True, key="dep_disabled")
@@ -197,7 +205,7 @@ with tab_monitor:
     st.caption("One replacement job over $2,000 is left out so the repair prices stay readable.")
     if len(log):
         st.markdown("**Negotiation log**")
-        st.dataframe(log, hide_index=True, width="stretch",
+        st.dataframe(log if annotations_on() else log.drop(columns=["Job", "Pro"]), hide_index=True, width="stretch",
                      column_config={"Price": st.column_config.NumberColumn(format="$%d")})
 
 next_step_link(PAGE)
