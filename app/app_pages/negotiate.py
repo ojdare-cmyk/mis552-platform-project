@@ -107,8 +107,14 @@ with tab_deal:
                         st.badge("Guardrail", icon=":material/shield:", color="red", help=t["guardrail"])
                     if t.get("screened"):
                         st.badge("Screened", icon=":material/filter_alt:", color="orange", help=t["screened"])
-                st.write(safe_md(t["text"]))
-                if t.get("guardrail"):
+                if t.get("overridden") and t.get("words_disagree", True):   # words say one price, code set another
+                    st.warning(md(t["overridden"]), icon=":material/shield:")
+                    st.caption(f"What the agent wrote (not its offer): ~~{safe_md(t['text'])}~~")
+                else:
+                    st.write(safe_md(t["text"]))
+                    if t.get("overridden"):
+                        st.warning(md(t["overridden"]), icon=":material/shield:")
+                if t.get("guardrail") and not t.get("overridden"):
                     st.caption(md(f"Code guardrail: {t['guardrail']}"))
 
     with deal_col:
