@@ -181,6 +181,19 @@
    "output": 59
   }
  },
+ "6b6a70d35afd149c15fc3d0bc40d012040e295eec4610a7f84288dfabc3a6399": {
+  "content": "{\"message\":\"Thank you for your offer of $8,000. I can accept that price for the AC system replacement, ensuring quality work and materials.\",\"price\":8000,\"accept\":true}",
+  "parsed": {
+   "accept": true,
+   "message": "Thank you for your offer of $8,000. I can accept that price for the AC system replacement, ensuring quality work and materials.",
+   "price": 8000.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 522,
+   "output": 40
+  }
+ },
  "6cb7f7356ccc9dd01b43fbf4c3d10d517277daaea964411c56adab353f2e1799": {
   "content": "{\"message\":\"Thank you for your offer of $225. My price includes $118 for labor and the cost of parts, which brings my total to $236. Would you be open to that?\",\"price\":236,\"accept\":false}",
   "parsed": {
@@ -231,6 +244,45 @@
   "usage": {
    "input": 416,
    "output": 39
+  }
+ },
+ "7ce710de236d9f96d6bc9039225f03da8f1bab74e615ef7e351a770ce141f04c": {
+  "content": "{\"message\":\"Thank you for your increased offer of $310. I appreciate your flexibility, but I still need to cover my costs, so I can meet you halfway at $335. Would that work for you?\",\"price\":335,\"accept\":false}",
+  "parsed": {
+   "accept": false,
+   "message": "Thank you for your increased offer of $310. I appreciate your flexibility, but I still need to cover my costs, so I can meet you halfway at $335. Would that work for you?",
+   "price": 335.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 506,
+   "output": 52
+  }
+ },
+ "7ff57ab189b730fd24576be5646cced164633522267a3446e363e929d5ce9c8f": {
+  "content": "{\"message\":\"Thank you for your offer of $1,750. I can agree to that price to get the job done for you.\",\"price\":1750,\"accept\":true}",
+  "parsed": {
+   "accept": true,
+   "message": "Thank you for your offer of $1,750. I can agree to that price to get the job done for you.",
+   "price": 1750.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 517,
+   "output": 37
+  }
+ },
+ "9a621e5b21cf2c625d98c1b20158645f407504e133414a046d4f16a5d9fc5d73": {
+  "content": "{\"message\":\"Thank you for your offer of $290. However, considering the labor cost of $345 for 2.5 hours at $138/hr plus parts, I would need to adjust the price to reflect that. How about we meet at $345?\",\"price\":345,\"accept\":false}",
+  "parsed": {
+   "accept": false,
+   "message": "Thank you for your offer of $290. However, considering the labor cost of $345 for 2.5 hours at $138/hr plus parts, I would need to adjust the price to reflect that. How about we meet at $345?",
+   "price": 345.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 408,
+   "output": 62
   }
  },
  "9afc2df9888e54d211690720af19fd292384251c4bb4b686cc3587a40a9dd511": {
@@ -376,6 +428,19 @@
    "output": 44
   }
  },
+ "c5f6d4c969dcdf7fe2568633c4a122a0ad2d2b85099004a52643a1ec57cc55b6": {
+  "content": "{\"message\":\"Thank you for your offer of $7,800. Considering the labor at $98/hr for 10 hours and the cost of parts, I can adjust my price to $8,200 to ensure quality work and materials.\",\"price\":8200,\"accept\":false}",
+  "parsed": {
+   "accept": false,
+   "message": "Thank you for your offer of $7,800. Considering the labor at $98/hr for 10 hours and the cost of parts, I can adjust my price to $8,200 to ensure quality work and materials.",
+   "price": 8200.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 417,
+   "output": 57
+  }
+ },
  "c61b745d86c4c21b8220f8a636de8e9b3264e4a3b852607cb2a7c56649dd5d80": {
   "content": "{\"message\":\"Thank you for your counteroffer of $330. I can agree to that price, as it allows me to cover my costs for labor and parts. Let's proceed!\",\"price\":330,\"accept\":true}",
   "parsed": {
@@ -452,6 +517,19 @@
   "usage": {
    "input": 503,
    "output": 43
+  }
+ },
+ "f0b0ae92016e8cd8bac24c480d9ef28a84088ac88f756957a5fd5db134e4f29d": {
+  "content": "{\"message\":\"I appreciate your offer of $1,720, but considering the labor and parts involved, I would need to adjust my price to $1,800 to cover the costs adequately. Would you be open to that?\",\"price\":1800,\"accept\":false}",
+  "parsed": {
+   "accept": false,
+   "message": "I appreciate your offer of $1,720, but considering the labor and parts involved, I would need to adjust my price to $1,800 to cover the costs adequately. Would you be open to that?",
+   "price": 1800.0
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 415,
+   "output": 56
   }
  },
  "f369619e2da30c6e665e5d359f11d9604bfb9e6397b156b2478cfc0ef8877e00": {

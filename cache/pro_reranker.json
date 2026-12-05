@@ -1,0 +1,110 @@
+{
+ "1ed3b97c1c47153612d81b6456d52b3c6a76459b2ebad08b74fc5fc1be74799e": {
+  "content": "{\"order\":[\"P15\",\"P02\",\"P01\",\"P16\",\"P18\"],\"reason\":\"P15 is prioritized first due to its completed job specifically addressing a leaking sink trap, which directly matches the homeowner's request.\"}",
+  "parsed": {
+   "order": [
+    "P15",
+    "P02",
+    "P01",
+    "P16",
+    "P18"
+   ],
+   "reason": "P15 is prioritized first due to its completed job specifically addressing a leaking sink trap, which directly matches the homeowner's request."
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 702,
+   "output": 47
+  }
+ },
+ "ae7467e45eb8751a05bcf2bf375786e904f2cbad6fc2765c0669575b042ce682": {
+  "content": "{\"order\":[\"P07\",\"P09\",\"P24\",\"P28\",\"P25\"],\"reason\":\"Desert Bloom HVAC Co. is prioritized first due to their specific experience with 'AC not cooling', followed by Sabino HVAC Co. which also specializes in AC repair, while the others have less relevant completed jobs.\"}",
+  "parsed": {
+   "order": [
+    "P07",
+    "P09",
+    "P24",
+    "P28",
+    "P25"
+   ],
+   "reason": "Desert Bloom HVAC Co. is prioritized first due to their specific experience with 'AC not cooling', followed by Sabino HVAC Co. which also specializes in AC repair, while the others have less relevant completed jobs."
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 674,
+   "output": 65
+  }
+ },
+ "c25883da1b61ea30f89804d798a2181e0b78b5c9259fc6f4fe2d5047ec24fdff": {
+  "content": "{\"order\":[\"P05\",\"P06\",\"P04\",\"P21\",\"P23\"],\"reason\":\"P05 is prioritized for having completed a job specifically related to a sparking outlet, followed by P06 who specializes in sparking outlet repair.\"}",
+  "parsed": {
+   "order": [
+    "P05",
+    "P06",
+    "P04",
+    "P21",
+    "P23"
+   ],
+   "reason": "P05 is prioritized for having completed a job specifically related to a sparking outlet, followed by P06 who specializes in sparking outlet repair."
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 645,
+   "output": 51
+  }
+ },
+ "e60b5831fc03363c6da0926f8e7ff6edc775f669df054480c57afe4a1ce2f96c": {
+  "content": "{\"order\":[\"P02\",\"P01\",\"P19\",\"P16\",\"P15\"],\"reason\":\"P02 is prioritized for its expertise in gas lines, which is crucial for a potential gas leak, followed by P01 for its strong focus on water heaters and leak repair.\"}",
+  "parsed": {
+   "order": [
+    "P02",
+    "P01",
+    "P19",
+    "P16",
+    "P15"
+   ],
+   "reason": "P02 is prioritized for its expertise in gas lines, which is crucial for a potential gas leak, followed by P01 for its strong focus on water heaters and leak repair."
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 705,
+   "output": 57
+  }
+ },
+ "f6007170e34db066bb45d9b03f6328194ce50afc3fb56774dccffece1efb429a": {
+  "content": "{\"order\":[\"P29\",\"P31\",\"P11\",\"P12\",\"P30\"],\"reason\":\"P29 and P31 have completed jobs specifically related to dishwasher drain clogs, making them the best fit for the homeowner's request.\"}",
+  "parsed": {
+   "order": [
+    "P29",
+    "P31",
+    "P11",
+    "P12",
+    "P30"
+   ],
+   "reason": "P29 and P31 have completed jobs specifically related to dishwasher drain clogs, making them the best fit for the homeowner's request."
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 639,
+   "output": 49
+  }
+ },
+ "fd00d27bac4ef22207fded54713c5f8816300fd55f563e369ae4de7dbc666fc3": {
+  "content": "{\"order\":[\"P28\",\"P09\",\"P08\",\"P24\",\"P07\"],\"reason\":\"P28 is prioritized for its specific experience with AC system replacement and completed jobs, followed by P09 for similar reasons, while P08, P24, and P07 have less relevant completed jobs.\"}",
+  "parsed": {
+   "order": [
+    "P28",
+    "P09",
+    "P08",
+    "P24",
+    "P07"
+   ],
+   "reason": "P28 is prioritized for its specific experience with AC system replacement and completed jobs, followed by P09 for similar reasons, while P08, P24, and P07 have less relevant completed jobs."
+  },
+  "tool_calls": [],
+  "usage": {
+   "input": 665,
+   "output": 62
+  }
+ }
+}

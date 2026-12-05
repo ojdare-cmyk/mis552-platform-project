@@ -52,4 +52,7 @@ Trade 24 of 25 dev, 9 of 10 holdout; severity 21 of 25 and 8 of 10; no dangerous
 
 ## Recordings (`python scripts/record_runs.py --check --backends tfidf`, no key)
 
-1,179 of 1,213 model calls replay (97%). The 34 misses are booking, Negotiate-after-booking (both changed by the Dec 4 booking fixes) and the re-ranker from #14 (never recorded). Re-record once to close them. Before those changes it was 1,203 of 1,213.
+After the Dec 4 re-record: **1,271 of 1,277 model calls replay (99.5%).** Booking in cached mode, per demo job:
+- J01, J04 and J05: the recorded model run, and it holds a slot. Use these in the demo.
+- J02: the recorded run hits the 8-step cap with nothing held. The agent keeps checking availability before the license check, and the guard refuses it each time.
+- J03 and J06: one call after the license check was not recorded (it likely failed during the live run), so the page falls back to the scripted agent, which holds a slot, and says "scripted replay". Negotiate after that booking on J03 also falls back (the other 2 misses).
