@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 84 1160 686" font-family="Inter, Helvetica Neue, Arial, sans-serif" role="img" aria-label="FixFair system architecture">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#22303F"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2F6B4F"/></marker>
+    <marker id="ahv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6B46A8"/></marker>
+    <style>
+      .t{font-weight:700;font-size:15px;fill:#22303F}
+      .s{font-size:11.5px;fill:#5C574F}
+      .ch{font-size:10.5px;font-weight:700;letter-spacing:.08em;fill:#3A6EA5}
+      .lbl{font-size:11px;fill:#5C574F;font-style:italic}
+      .n{font-size:12px;font-weight:700;fill:#fff}
+      .feat{fill:#FFFFFF;stroke:#3A6EA5;stroke-width:2}
+      .person{fill:#EAF3EE;stroke:#2F6B4F;stroke-width:2}
+      .mem{fill:#F3EEFA;stroke:#6B46A8;stroke-width:2}
+      .line{stroke:#22303F;stroke-width:1.8;fill:none}
+    </style>
+  </defs>
+  <rect width="1160" height="770" fill="#FBF7F0"/>
+  <text x="580" y="38" display="none" text-anchor="middle" font-size="24" font-weight="800" fill="#22303F" font-family="Bricolage Grotesque, Avenir Next, Arial, sans-serif">FixFair: how the system fits together</text>
+  <text x="580" y="62" display="none" text-anchor="middle" class="s">One job flows left to right. Purple numbers are the seven cross-component interactions (the violet "Interaction" badges in the app).</text>
+
+  <!-- Row 1: people and outside agents -->
+  <rect x="300" y="96" width="210" height="84" rx="12" class="person"/>
+  <text x="405" y="124" text-anchor="middle" class="t">Human review</text>
+  <text x="405" y="145" text-anchor="middle" class="s">held cards, licenses, refunds,</text>
+  <text x="405" y="161" text-anchor="middle" class="s">bans, gas and panel jobs</text>
+
+  <rect x="560" y="96" width="250" height="84" rx="12" class="mem"/>
+  <text x="685" y="124" text-anchor="middle" class="t">Outside agents (MCP)</text>
+  <text x="685" y="145" text-anchor="middle" class="s">a homeowner's own assistant uses</text>
+  <text x="685" y="161" text-anchor="middle" class="s">our tools, under our rules</text>
+
+  <!-- Row 2: the pipeline -->
+  <rect x="20" y="268" width="130" height="118" rx="12" fill="#F4EBDD" stroke="#8A8275" stroke-width="2"/>
+  <text x="85" y="304" text-anchor="middle" class="t">Homeowner</text>
+  <text x="85" y="328" text-anchor="middle" class="s">photo +</text>
+  <text x="85" y="344" text-anchor="middle" class="s">one sentence</text>
+
+  <g>
+    <rect x="182" y="258" width="140" height="138" rx="12" class="feat"/>
+    <text x="252" y="282" text-anchor="middle" class="ch">CH. 2</text>
+    <text x="252" y="302" text-anchor="middle" class="t">Snap &amp; Scope</text>
+    <text x="252" y="326" text-anchor="middle" class="s">vision model turns</text>
+    <text x="252" y="342" text-anchor="middle" class="s">it into a JSON</text>
+    <text x="252" y="358" text-anchor="middle" class="s">job card</text>
+  </g>
+  <g>
+    <rect x="344" y="258" width="140" height="138" rx="12" class="feat"/>
+    <text x="414" y="282" text-anchor="middle" class="ch">CH. 3</text>
+    <text x="414" y="302" text-anchor="middle" class="t">Safety &amp; Triage</text>
+    <text x="414" y="326" text-anchor="middle" class="s">few-shot labels +</text>
+    <text x="414" y="342" text-anchor="middle" class="s">LLM judge; gas and</text>
+    <text x="414" y="358" text-anchor="middle" class="s">sparks set by code</text>
+  </g>
+  <g>
+    <rect x="506" y="258" width="140" height="138" rx="12" class="feat"/>
+    <text x="576" y="282" text-anchor="middle" class="ch">CH. 4</text>
+    <text x="576" y="302" text-anchor="middle" class="t">Find a Pro</text>
+    <text x="576" y="320" text-anchor="middle" class="t">+ Fair Price</text>
+    <text x="576" y="342" text-anchor="middle" class="s">hybrid search, re-</text>
+    <text x="576" y="358" text-anchor="middle" class="s">ranker, cited price</text>
+    <text x="576" y="374" text-anchor="middle" class="s">range (RAG)</text>
+  </g>
+  <g>
+    <rect x="668" y="258" width="140" height="138" rx="12" class="feat"/>
+    <text x="738" y="282" text-anchor="middle" class="ch">CH. 5</text>
+    <text x="738" y="302" text-anchor="middle" class="t">Booking Agent</text>
+    <text x="738" y="326" text-anchor="middle" class="s">plan, then ReAct</text>
+    <text x="738" y="342" text-anchor="middle" class="s">tool calls; license</text>
+    <text x="738" y="358" text-anchor="middle" class="s">first; max 8 steps</text>
+  </g>
+  <g>
+    <rect x="830" y="258" width="140" height="138" rx="12" class="feat"/>
+    <text x="900" y="282" text-anchor="middle" class="ch">CH. 6</text>
+    <text x="900" y="302" text-anchor="middle" class="t">Negotiation</text>
+    <text x="900" y="326" text-anchor="middle" class="s">homeowner agent</text>
+    <text x="900" y="342" text-anchor="middle" class="s">vs. pro agent; code</text>
+    <text x="900" y="358" text-anchor="middle" class="s">holds the limits</text>
+  </g>
+  <rect x="992" y="258" width="148" height="138" rx="12" class="person"/>
+  <text x="1066" y="300" text-anchor="middle" class="t">Approval gate</text>
+  <text x="1066" y="326" text-anchor="middle" class="s">a person approves</text>
+  <text x="1066" y="342" text-anchor="middle" class="s">before any (mock)</text>
+  <text x="1066" y="358" text-anchor="middle" class="s">money moves</text>
+
+  <!-- pipeline arrows + badges 1-4 -->
+  <path d="M150 327 H180" class="line" marker-end="url(#ah)"/>
+  <path d="M322 327 H342" class="line" marker-end="url(#ah)"/>
+  <path d="M484 327 H504" class="line" marker-end="url(#ah)"/>
+  <path d="M646 327 H666" class="line" marker-end="url(#ah)"/>
+  <path d="M808 327 H828" class="line" marker-end="url(#ah)"/>
+  <path d="M970 327 H990" class="line" marker-end="url(#ah)"/>
+  <g><circle cx="333" cy="240" r="11" fill="#6B46A8"/><text x="333" y="244" text-anchor="middle" class="n">1</text></g>
+  <g><circle cx="495" cy="240" r="11" fill="#6B46A8"/><text x="495" y="244" text-anchor="middle" class="n">2</text></g>
+  <g><circle cx="657" cy="240" r="11" fill="#6B46A8"/><text x="657" y="244" text-anchor="middle" class="n">3</text></g>
+  <g><circle cx="819" cy="240" r="11" fill="#6B46A8"/><text x="819" y="244" text-anchor="middle" class="n">4</text></g>
+
+  <!-- up to human review and down from MCP -->
+  <path d="M414 258 V182" stroke="#2F6B4F" stroke-width="1.8" fill="none" marker-end="url(#ahg)"/>
+  <text x="422" y="226" class="lbl" fill="#2F6B4F">held card</text>
+  <path d="M640 180 Q630 218 600 256" stroke="#6B46A8" stroke-width="1.8" fill="none" marker-end="url(#ahv)"/>
+  <g><circle cx="642" cy="214" r="11" fill="#6B46A8"/><text x="642" y="218" text-anchor="middle" class="n">7</text></g>
+
+  <!-- Row 3: memory -->
+  <rect x="506" y="452" width="634" height="70" rx="12" class="mem"/>
+  <text x="823" y="480" text-anchor="middle" class="t">Shared homeowner memory</text>
+  <text x="823" y="502" text-anchor="middle" class="s">written by holds, approved deposits and confirmed suggestions; pro bios can never write to it</text>
+  <path d="M1066 398 V450" stroke="#6B46A8" stroke-width="1.8" fill="none" marker-end="url(#ahv)"/>
+  <g><circle cx="1066" cy="424" r="11" fill="#6B46A8"/><text x="1066" y="428" text-anchor="middle" class="n">5</text></g>
+  <path d="M576 450 V398" stroke="#6B46A8" stroke-width="1.8" fill="none" marker-end="url(#ahv)"/>
+  <text x="584" y="430" class="lbl">personalizes search</text>
+  <path d="M738 398 V450" stroke="#6B46A8" stroke-width="1.8" fill="none" marker-end="url(#ahv)"/>
+  <g><circle cx="738" cy="424" r="11" fill="#6B46A8"/><text x="738" y="428" text-anchor="middle" class="n">6</text></g>
+
+  <rect x="20" y="452" width="462" height="70" rx="12" fill="#F7F3EC" stroke="#8A8275" stroke-width="2"/>
+  <text x="36" y="478" class="ch" fill="#8A8275">CH. 1  MODEL CHOICES</text>
+  <text x="36" y="500" class="s">gpt-4o-mini at runtime, bge-small embeddings and SD-Turbo photos</text>
+  <text x="36" y="516" class="s">run locally. About 2 cents for six full jobs. All data synthetic.</text>
+
+  <!-- Interaction legend -->
+  <g font-size="11.5" fill="#22303F">
+    <text x="20" y="560" font-weight="700">The seven interactions</text>
+    <text x="20" y="580"><tspan font-weight="700" fill="#6B46A8">1</tspan>  Job card goes to the judge; only passing cards go live</text>
+    <text x="20" y="598"><tspan font-weight="700" fill="#6B46A8">2</tspan>  Card fields become the search query</text>
+    <text x="20" y="616"><tspan font-weight="700" fill="#6B46A8">3</tspan>  Search and price range are the agent's tools</text>
+    <text x="20" y="634"><tspan font-weight="700" fill="#6B46A8">4</tspan>  The fair range opens the bidding; terms go to the license check</text>
+    <text x="590" y="580"><tspan font-weight="700" fill="#6B46A8">5</tspan>  Holds and deposits write memory; memory personalizes search and budget</text>
+    <text x="590" y="598"><tspan font-weight="700" fill="#6B46A8">6</tspan>  The agent proposes a memory; the homeowner confirms it</text>
+    <text x="590" y="616"><tspan font-weight="700" fill="#6B46A8">7</tspan>  An outside agent uses our tools; the homeowner approves the hold</text>
+  </g>
+
+  <!-- Bands -->
+  <rect x="20" y="652" width="1120" height="44" rx="10" fill="#EEF1F5" stroke="#8A97A8" stroke-width="1.5"/>
+  <text x="36" y="679" font-size="13" font-weight="700" fill="#22303F">Model gateway</text>
+  <text x="160" y="679" class="s">one front desk for every AI call: cached replay (1,271 of 1,277 calls), live gpt-4o-mini, offline fallback, cost log and spend cap</text>
+  <rect x="20" y="706" width="1120" height="50" rx="10" fill="#FBEDE6" stroke="#C2582F" stroke-width="2"/>
+  <text x="36" y="736" font-size="13" font-weight="700" fill="#C2582F">CH. 7  Governance</text>
+  <text x="182" y="736" class="s">PII redaction before every call  ·  injection screen + delimiters  ·  output sanitizer  ·  refusal policy  ·  review queue  ·  price monitor</text>
+</svg>
