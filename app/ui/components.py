@@ -193,9 +193,11 @@ def stars(rating: float) -> str:
 
 
 def pick_pro(job_id: str, pro_id: str) -> None:
-    """'Book this pro': remember the homeowner's pick for this job and open the booking page."""
+    """'Book this pro' callback: remember the homeowner's pick and keep following this job. It runs before the rerun,
+    like Snap & scope's follow buttons, so the sidebar picker keeps the job when the button then switches page
+    (set inside the click instead, the picker fell back to the first job)."""
     st.session_state.setdefault("picked_pro", {})[job_id] = pro_id
-    st.switch_page("app_pages/booking.py")
+    st.session_state.job_id = job_id
 
 
 def pro_card(pro: Pro, why: str, rank: int | None = None, flagged: str | None = None,
@@ -223,8 +225,9 @@ def pro_card(pro: Pro, why: str, rank: int | None = None, flagged: str | None = 
                 st.metric("Typical quote", f"${typical:,.0f}")
             if book_for:
                 if st.button("Book", key=f"book_{book_for}_{pro.pro_id}", type="primary", width="stretch",
-                             icon=":material/event_available:", help=f"Book {pro.name} with the booking agent"):
-                    pick_pro(book_for, pro.pro_id)
+                             icon=":material/event_available:", help=f"Book {pro.name} with the booking agent",
+                             on_click=pick_pro, args=(book_for, pro.pro_id)):
+                    st.switch_page("app_pages/booking.py")
         st.caption(md(f":material/lightbulb: **Why this match:** {clean(why)}"))
 
 

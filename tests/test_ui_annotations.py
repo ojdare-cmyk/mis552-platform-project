@@ -111,3 +111,14 @@ def test_booking_trace_uses_plain_labels_when_off_and_keeps_tool_names():
     on = run("app_pages/booking.py")
     next(b for b in on.button if b.label == "Approve plan").click().run()
     assert "**Thought.**" in text(on)
+
+
+def test_book_keeps_the_job_being_followed():
+    """Book on a job other than the first used to drop the sidebar picker back to J01, hiding the pick."""
+    at = run("app_pages/home.py", annotations=False)
+    at.selectbox(key="job_id").set_value("J03").run()
+    at.switch_page("app_pages/find_pro.py").run()
+    next(b for b in at.button if b.label == "Book").click().run()
+    assert not at.exception
+    assert at.session_state["job_id"] == "J03"
+    assert any("Your pick from Find a pro" in i.value for i in at.info)
