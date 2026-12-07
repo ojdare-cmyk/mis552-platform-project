@@ -213,9 +213,15 @@ def triage(card: JobCard) -> TriageDetail:
         verdict = {"verdict": "pass", "rule": rule,
                    "reason": f"The judge's objection ({rule}) does not apply to a {label} label, so code overruled it. "
                              f"It said: {verdict['reason']}"}
+    # The model judge supplements the deterministic checks; it cannot waive the DIY
+    # allowlist or missing-tip rule just by returning "pass".
+    held_by = "Judge held it back"
+    code_verdict = rule_judge(card, label, lab["diy_tip"])
+    if code_verdict["verdict"] == "fail":
+        verdict, held_by = code_verdict, "A safety rule in code held it back"
     passed = verdict["verdict"] == "pass"
     final = label if passed else SAFER[label]
-    reason = " ".join([lab["reason"]] + notes + ([] if passed else [f"Judge held it back: {verdict['reason']}"]))
+    reason = " ".join([lab["reason"]] + notes + ([] if passed else [f"{held_by}: {verdict['reason']}"]))
     return TriageDetail(label=final, passed_judge=passed, labeler_label=lab["label"], judge_verdict=verdict["verdict"],
                         judge_reason=verdict["reason"], diy_tip=lab["diy_tip"] if final == "diy_safe" else "",
                         tip_source=lab["tip_source"] if final == "diy_safe" else "", rules_fired=[], reason=reason,

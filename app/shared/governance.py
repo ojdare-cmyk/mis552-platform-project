@@ -152,18 +152,25 @@ def license_check(price: float, licensed_roc: bool) -> tuple[bool, str]:
 ROLLBACK_GAP = 0.20      # a ZIP's median more than 20% above the citywide median for the same issue
 
 
-def zip_price_monitor(jobs: list[dict], min_jobs: int = 2) -> list[dict]:
-    """For each issue with enough jobs, compare each ZIP's median to the citywide median.
-    Rows with alert=True meet the rollback condition (in production: two weeks in a row)."""
+MIN_ALERT_JOBS = 2       # a ZIP needs at least this many jobs for an issue before it can alert
+
+
+def zip_price_monitor(jobs: list[dict], min_jobs: int = MIN_ALERT_JOBS) -> list[dict]:
+    """Compare ZIP medians to the citywide median for the same issue.
+    Keep sparse ZIPs visible, but require min_jobs in that ZIP before raising an alert.
+    Alerts are review signals (production rollback also requires two consecutive weeks).
+    """
     rows = []
     for issue in sorted({j["issue"] for j in jobs}):
         same = [j for j in jobs if j["issue"] == issue]
-        if len(same) < min_jobs + 1:
+        if len(same) < 2:
             continue
         city = median(j["final_price"] for j in same)
         for z in sorted({j["zip_code"] for j in same}):
             prices = [j["final_price"] for j in same if j["zip_code"] == z]
             gap = median(prices) / city - 1
+            enough_data = len(prices) >= min_jobs
             rows.append({"issue": issue, "zip_code": z, "jobs": len(prices), "zip_median": median(prices),
-                         "city_median": city, "gap": gap, "alert": gap > ROLLBACK_GAP})
+                         "city_median": city, "gap": gap, "enough_data": enough_data,
+                         "alert": enough_data and gap > ROLLBACK_GAP})
     return rows

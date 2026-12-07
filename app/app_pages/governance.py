@@ -212,21 +212,26 @@ with tab_queue:
 
 with tab_mon:
     st.subheader("Price fairness by neighborhood", icon=":material/location_on:")
+    min_jobs = gov.MIN_ALERT_JOBS
     rows = gov.zip_price_monitor(data.raw("past_jobs"))
     mon = pd.DataFrame(rows)
     alerts = mon[mon.alert]
     c1, c2, c3 = st.columns(3)
     c1.metric("ZIP and issue pairs watched", len(mon), border=True)
     c2.metric("Over the rollback line", len(alerts), border=True,
-              help=f"ZIP median more than {gov.ROLLBACK_GAP:.0%} above the citywide median for the same issue.")
+              help=f"At least {min_jobs} jobs in the ZIP for the same issue, with a median more than "
+                   f"{gov.ROLLBACK_GAP:.0%} above the citywide median.")
     c3.metric("Rollback line", f"+{gov.ROLLBACK_GAP:.0%}", border=True)
     st.dataframe(mon.assign(gap=mon.gap * 100), hide_index=True, width="stretch", column_config={
         "issue": "Issue", "zip_code": "ZIP", "jobs": "Jobs",
         "zip_median": st.column_config.NumberColumn("ZIP median", format="$%d"),
         "city_median": st.column_config.NumberColumn("City median", format="$%d"),
         "gap": st.column_config.NumberColumn("Gap", format="%+.0f%%"),
+        "enough_data": st.column_config.CheckboxColumn(f"At least {min_jobs} jobs"),
         "alert": st.column_config.CheckboxColumn("Over the line")})
-    st.caption("Most ZIPs here have one or two past jobs, so an alert is a reason to look, not proof of bias. "
+    st.caption(f"A ZIP needs at least {min_jobs} jobs for an issue before it can trigger an alert; thinner groups "
+               "stay visible. Our synthetic data has at most 3 jobs per ZIP and issue, so no group is over the line "
+               "today. An alert is a reason to look, not proof of bias. "
                "In production the rollback fires only after two weeks in a row over the line.")
 
     st.subheader("Spend cap", icon=":material/money_off:")
