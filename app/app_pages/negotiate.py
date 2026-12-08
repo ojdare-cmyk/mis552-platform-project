@@ -173,6 +173,7 @@ with tab_deal:
                        icon=":material/receipt_long:")
             st.caption(md(label(f"Deal: ${paid['price']:,}  ·  approved_by_human = True",
                                 f"Deal: ${paid['price']:,}  ·  approved by you")))
+            st.page_link("app_pages/feedback.py", label="Job done? Rate it", icon=":material/reviews:")
         elif not ok:
             st.caption("Opens once a deal exists and passes the license rule.")
             st.button("Approve mock deposit", icon=":material/lock:", disabled=True, key="dep_disabled")
