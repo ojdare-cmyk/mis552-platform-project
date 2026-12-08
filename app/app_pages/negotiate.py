@@ -183,6 +183,7 @@ with tab_deal:
 
             def _approve() -> None:
                 st.session_state.deposits.append({"job_id": card.job_id, "pro_id": pro.pro_id,
+                                                  "homeowner_id": st.session_state.get("homeowner_id", "HO1"),
                                                   "price": final_price, "amount": deposit})
                 memory_store().write("deal", pro.pro_id, f"{card.issue.lower()}, ${final_price:,} agreed with {pro.name}",
                                      "platform", {"job_id": card.job_id, "price": final_price})

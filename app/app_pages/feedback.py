@@ -34,7 +34,7 @@ tab_rate, tab_trust = st.tabs([":material/rate_review: Rate your job", ":materia
 
 # ---- rate your job ------------------------------------------------------------------------------------------------
 with tab_rate:
-    deposit = fb.verified_booking(st.session_state.get("deposits", []), card.job_id)
+    deposit = fb.verified_booking(st.session_state.get("deposits", []), card.job_id, hid)
     mine = fb.mine(hid, card.job_id)
     left, right = st.columns([1.4, 1], gap="large")
     with right:

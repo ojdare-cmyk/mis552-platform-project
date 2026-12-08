@@ -24,6 +24,8 @@ DEP = {"job_id": "J01", "pro_id": "P01", "price": 330, "amount": 33}
 
 
 def send(hid="HO1", card=J01, deposit=DEP, fixed="yes", price=330, rating=5, urgency="as_said", comment=""):
+    """The deposit belongs to whoever sends, unless the test says otherwise."""
+    deposit = None if deposit is None else {"homeowner_id": hid, **deposit}
     return fb.submit(hid, card, deposit, fixed, price, rating, urgency, comment, PAST)
 
 
@@ -63,8 +65,8 @@ def test_clean_feedback_counts_right_away():
 def test_flags_send_it_to_review():
     pr = fp.price_range(J01, PAST)
     far = send(hid="A", price=pr.high * 3)
-    assert far.status == "needs_review" and any("far from the fair range" in f for f in far.flags)
-    over = send(hid="B", price=430)                        # 30% over the agreed $330, still inside 2x the range
+    assert far.status == "needs_review" and any("outside the expected band" in f for f in far.flags)
+    over = send(hid="B", price=430)                        # 30% over the agreed $330, still inside 1.33x the high
     assert any("more than the agreed" in f for f in over.flags)
     miss = send(hid="C", urgency="more")                   # J01 is routine: possible triage miss
     assert any("triage miss" in f for f in miss.flags)
@@ -90,7 +92,7 @@ def test_comment_is_redacted_and_screened_before_storage():
 # ---- what feedback changes ------------------------------------------------------------------------------------------
 def test_counted_price_shows_in_the_preview_but_not_the_live_range():
     live = fp.price_range(J01, PAST)
-    send(price=400)                                        # inside 2x the high, 21% over agreed: counted
+    send(price=340)                                        # inside the live range: counted
     before, after, joined = fb.range_preview(J01, PAST, fb.load())
     assert before == live and len(joined) == 1 and after.comparables != live.comparables
     assert fp.price_range(J01, data.past_jobs()) == live     # the live range never moves
@@ -142,7 +144,7 @@ def test_page_is_locked_without_a_booking():
 
 
 def test_page_submits_and_shows_what_changes():
-    at = page(deposits=[DEP])
+    at = page(deposits=[{**DEP, "homeowner_id": "HO1"}])
     at.radio(key="fb_rating_J01").set_value(4)
     at.text_area[0].input("Quick and tidy.")
     next(b for b in at.button if b.label == "Send feedback").click().run()
@@ -154,7 +156,7 @@ def test_page_submits_and_shows_what_changes():
 
 
 def test_page_with_annotations_off_has_no_course_wording():
-    at = page(deposits=[DEP], annotations=False)
+    at = page(deposits=[{**DEP, "homeowner_id": "HO1"}], annotations=False)
     out = "\n".join(str(m.value) for m in list(at.markdown) + list(at.caption))
     for word in ("Ch. 7", "state/", "app/features", "hub: Interaction"):
         assert word not in out
