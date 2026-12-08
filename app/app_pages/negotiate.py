@@ -173,6 +173,7 @@ with tab_deal:
                        icon=":material/receipt_long:")
             st.caption(md(label(f"Deal: ${paid['price']:,}  ·  approved_by_human = True",
                                 f"Deal: ${paid['price']:,}  ·  approved by you")))
+            st.page_link("app_pages/feedback.py", label="Job done? Rate it", icon=":material/reviews:")
         elif not ok:
             st.caption("Opens once a deal exists and passes the license rule.")
             st.button("Approve mock deposit", icon=":material/lock:", disabled=True, key="dep_disabled")
@@ -182,6 +183,7 @@ with tab_deal:
 
             def _approve() -> None:
                 st.session_state.deposits.append({"job_id": card.job_id, "pro_id": pro.pro_id,
+                                                  "homeowner_id": st.session_state.get("homeowner_id", "HO1"),
                                                   "price": final_price, "amount": deposit})
                 memory_store().write("deal", pro.pro_id, f"{card.issue.lower()}, ${final_price:,} agreed with {pro.name}",
                                      "platform", {"job_id": card.job_id, "price": final_price})
