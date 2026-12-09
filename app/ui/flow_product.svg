@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 330" font-family="Inter, Helvetica Neue, Arial, sans-serif" role="img" aria-label="From photo to booked pro: your photo and one sentence, job card, safety check, matched pros and a fair price, booking agent holds a slot, agents settle the quote, license rule, you approve the deposit">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2A211B"/></marker>
+    <style>
+      .b{fill:#FFFFFF;stroke:#B5502B;stroke-width:2}
+      .g{fill:#EAF3EE;stroke:#3D7A55;stroke-width:2}
+      .d{fill:#FBF0D6;stroke:#C77700;stroke-width:2}
+      .t{font-size:16px;font-weight:600;fill:#2A211B}
+      .s{font-size:12.5px;fill:#6E6158}
+      .l{font-size:12px;fill:#6E6158;font-style:italic}
+      .n{font-size:12px;font-weight:700;fill:#FFFFFF}
+      .ln{stroke:#2A211B;stroke-width:1.8;fill:none}
+    </style>
+  </defs>
+  <rect width="1000" height="330" rx="16" fill="#FFFCF7"/>
+
+  <!-- row 1 -->
+  <g><circle cx="38" cy="40" r="12" fill="#B5502B"/><text x="38" y="44" text-anchor="middle" class="n">1</text></g>
+  <rect x="24" y="62" width="200" height="74" rx="12" class="b"/>
+  <text x="124" y="93" text-anchor="middle" class="t">Your photo</text>
+  <text x="124" y="115" text-anchor="middle" class="s">plus one sentence</text>
+
+  <g><circle cx="282" cy="40" r="12" fill="#B5502B"/><text x="282" y="44" text-anchor="middle" class="n">2</text></g>
+  <rect x="268" y="62" width="200" height="74" rx="12" class="b"/>
+  <text x="368" y="93" text-anchor="middle" class="t">Job card</text>
+  <text x="368" y="115" text-anchor="middle" class="s">trade, problem, urgency</text>
+
+  <g><circle cx="526" cy="40" r="12" fill="#B5502B"/><text x="526" y="44" text-anchor="middle" class="n">3</text></g>
+  <rect x="512" y="62" width="200" height="74" rx="12" class="d"/>
+  <text x="612" y="93" text-anchor="middle" class="t">Safety check</text>
+  <text x="612" y="115" text-anchor="middle" class="s">gas, sparks, structural?</text>
+
+  <g><circle cx="770" cy="40" r="12" fill="#B5502B"/><text x="770" y="44" text-anchor="middle" class="n">4</text></g>
+  <rect x="756" y="62" width="220" height="74" rx="12" class="b"/>
+  <text x="866" y="93" text-anchor="middle" class="t">Matched pros</text>
+  <text x="866" y="115" text-anchor="middle" class="s">and a fair price, with sources</text>
+
+  <path d="M224 99 H266" class="ln" marker-end="url(#a)"/>
+  <path d="M468 99 H510" class="ln" marker-end="url(#a)"/>
+  <path d="M712 99 H754" class="ln" marker-end="url(#a)"/>
+  <text x="733" y="90" text-anchor="middle" class="l">safe</text>
+  <!-- risky branch -->
+  <path d="M612 136 V156 H866 V138" class="ln" marker-end="url(#a)" stroke-dasharray="5 4"/>
+  <text x="739" y="174" text-anchor="middle" class="l">risky jobs: licensed pros only</text>
+
+  <!-- turn to row 2 -->
+  <path d="M940 136 V206 H124 V226" class="ln" marker-end="url(#a)"/>
+
+  <!-- row 2 -->
+  <g><circle cx="38" cy="216" r="12" fill="#B5502B"/><text x="38" y="220" text-anchor="middle" class="n">5</text></g>
+  <rect x="24" y="230" width="200" height="74" rx="12" class="b"/>
+  <text x="124" y="261" text-anchor="middle" class="t">Booking agent</text>
+  <text x="124" y="283" text-anchor="middle" class="s">holds a time slot</text>
+
+  <g><circle cx="282" cy="216" r="12" fill="#B5502B"/><text x="282" y="220" text-anchor="middle" class="n">6</text></g>
+  <rect x="268" y="230" width="200" height="74" rx="12" class="b"/>
+  <text x="368" y="261" text-anchor="middle" class="t">Agents settle</text>
+  <text x="368" y="283" text-anchor="middle" class="s">the quote for you</text>
+
+  <g><circle cx="526" cy="216" r="12" fill="#B5502B"/><text x="526" y="220" text-anchor="middle" class="n">7</text></g>
+  <rect x="512" y="230" width="200" height="74" rx="12" class="d"/>
+  <text x="612" y="261" text-anchor="middle" class="t">License rule</text>
+  <text x="612" y="283" text-anchor="middle" class="s">$1,000+ needs a license</text>
+
+  <g><circle cx="770" cy="216" r="12" fill="#3D7A55"/><text x="770" y="220" text-anchor="middle" class="n">8</text></g>
+  <rect x="756" y="230" width="220" height="74" rx="12" class="g"/>
+  <text x="866" y="261" text-anchor="middle" class="t">You approve</text>
+  <text x="866" y="283" text-anchor="middle" class="s">the deposit. Nothing moves before.</text>
+
+  <path d="M224 267 H266" class="ln" marker-end="url(#a)"/>
+  <path d="M468 267 H510" class="ln" marker-end="url(#a)"/>
+  <path d="M712 267 H754" class="ln" marker-end="url(#a)"/>
+  <text x="733" y="258" text-anchor="middle" class="l">passes</text>
+</svg>

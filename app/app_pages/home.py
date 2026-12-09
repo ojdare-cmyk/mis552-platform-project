@@ -1,4 +1,6 @@
 """Landing page: the pitch, the guided demo path, and the integration map."""
+from pathlib import Path
+
 import pandas as pd
 import streamlit as st
 
@@ -63,55 +65,26 @@ for row in rows:
             st.caption(blurbs[t])
             st.page_link(f, label=f"Open {t.lower()}", icon=ic)
 
+# Fixed SVG diagrams (st.mermaid_chart drew one long line that shrank to unreadable text on narrow screens).
+DIAGRAMS = Path(__file__).resolve().parents[1] / "ui"
 if not ON:
     st.subheader("From photo to booked pro", icon=":material/hub:")
-    st.mermaid_chart(
-        """
-        flowchart LR
-            A[Your photo and one sentence] --> B[Job card]
-            B --> C{Safety check}
-            C -- safe to list --> D[Matched pros + fair price]
-            C -- gas, sparks, structural --> L[Licensed pros only]
-            L --> D
-            D --> E[Booking agent holds a slot]
-            E --> F[Agents settle the quote]
-            F --> G{License rule}
-            G -- passes --> H[You approve the deposit]
-        """,
-    )
+    st.image(str(DIAGRAMS / "flow_product.svg"), width="stretch")
 if ON:                                   # grading view: chapter-labeled map and the interaction list
-    left, right = st.columns([1.15, 1])
-    with left:
-        st.subheader("How the pieces feed each other", icon=":material/hub:")
-        st.mermaid_chart(
-            """
-            flowchart LR
-                A[Snap & scope<br/>Ch. 2] -- job card --> B[Safety judge<br/>Ch. 3]
-                B -- passing cards only --> C[Find a pro + fair price<br/>Ch. 4]
-                C -- search and price tools --> D[Booking agent<br/>Ch. 5]
-                C -- price anchor --> E[Negotiation<br/>Ch. 6]
-                D -- held pro and slot --> E
-                E -- agreed terms --> F{License gate}
-                F -- passes --> G[Your approval]
-                G --> H[(Mock deposit)]
-                X[Governance layer, Ch. 7: PII redaction, injection screen, review boundary] -.-> B
-                X -.-> C
-                X -.-> E
-            """,
-        )
-    with right:
-        st.subheader("Cross-component interactions", icon=":material/link:")
-        st.caption("The brief needs three or more. Each one shows up as a purple badge on the page where it fires.")
-        st.dataframe(
-            pd.DataFrame([{"#": n, "What feeds what": t,
-                           "Where to watch it": w}
-                          for (n, t), w in zip(INTERACTIONS.items(),
-                                               ["Safety check page: Live badge on the card",
-                                                "Find a pro page: query prefilled from the card",
-                                                "Booking agent page: tool steps in the trace",
-                                                "Negotiate page: opening offer and license gate"])]),
-            hide_index=True, width="stretch",
-        )
+    st.subheader("How the pieces feed each other", icon=":material/hub:")
+    st.image(str(DIAGRAMS / "flow_system.svg"), width="stretch")
+    st.subheader("Cross-component interactions", icon=":material/link:")
+    st.caption("The brief needs three or more. Each one shows up as a purple badge on the page where it fires.")
+    st.dataframe(
+        pd.DataFrame([{"#": n, "What feeds what": t,
+                       "Where to watch it": w}
+                      for (n, t), w in zip(INTERACTIONS.items(),
+                                           ["Safety check page: Live badge on the card",
+                                            "Find a pro page: query prefilled from the card",
+                                            "Booking agent page: tool steps in the trace",
+                                            "Negotiate page: opening offer and license gate"])]),
+        hide_index=True, width="stretch",
+    )
 
 st.subheader(label("The request we are following", "Your request"), icon=":material/assignment:")
 job_card(card, compact=True)
